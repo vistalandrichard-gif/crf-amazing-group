@@ -33,6 +33,96 @@ def check_contacts(page, label):
         if href not in html:
             ISSUES.append(f"{label}: missing {href}")
 
+def check_filters(page, label):
+    items = page.locator("#project-dir .dir-item")
+    all_count = items.count()
+    print(f"{label} Projects all: {all_count}")
+    if all_count != 18:
+        ISSUES.append(f"{label} Projects: expected 18, got {all_count}")
+        return False
+    catalog = []
+    for i in range(all_count):
+        el = items.nth(i)
+        catalog.append({
+            "city": el.get_attribute("data-city") or "",
+            "type": el.get_attribute("data-type") or "",
+            "name": (el.locator(".dir-name").inner_text() if el.locator(".dir-name").count() else el.inner_text()).strip(),
+        })
+    cities = sorted({c["city"] for c in catalog if c["city"]})
+    types = ["condo", "house-and-lot"]
+
+    def apply_and_assert(city, typ):
+        loc_nav = page.get_by_role("navigation", name="Filter by location")
+        typ_nav = page.get_by_role("navigation", name="Filter by type")
+        loc_nav.get_by_role("link", name="All locations" if city == "all" else city, exact=True).click()
+        page.wait_for_timeout(150)
+        typ_label = "All types" if typ == "all" else ("Condominiums" if typ == "condo" else "House and lot")
+        typ_nav.get_by_role("link", name=typ_label, exact=True).click()
+        page.wait_for_timeout(150)
+        expected = [c for c in catalog if (city == "all" or c["city"] == city) and (typ == "all" or c["type"] == typ)]
+        visible_els = page.locator("#project-dir .dir-item:not([hidden])")
+        visible_n = visible_els.count()
+        hidden_n = page.locator("#project-dir .dir-item[hidden]").count()
+        count_txt = page.locator("#filter-count").inner_text()
+        url = page.url
+        ok = True
+        if visible_n != len(expected):
+            ISSUES.append(f"{label} filter {city}+{typ}: expected {len(expected)} visible, got {visible_n}")
+            ok = False
+        if hidden_n != all_count - len(expected):
+            ISSUES.append(f"{label} filter {city}+{typ}: hidden count {hidden_n} expected {all_count - len(expected)}")
+            ok = False
+        word = "project" if len(expected) == 1 else "projects"
+        if count_txt.strip() != f"{len(expected)} {word}":
+            ISSUES.append(f"{label} filter {city}+{typ}: count text {count_txt!r} expected '{len(expected)} {word}'")
+            ok = False
+        if city != "all" and f"location={city.replace(' ', '%20')}" not in url and f"location={city}" not in url:
+            # accept either raw or encoded
+            from urllib.parse import unquote, urlparse, parse_qs
+            q = parse_qs(urlparse(url).query)
+            if q.get("location", [None])[0] != city:
+                ISSUES.append(f"{label} filter {city}+{typ}: URL missing location, got {url}")
+                ok = False
+        if typ != "all" and f"type={typ}" not in url:
+            from urllib.parse import urlparse, parse_qs
+            q = parse_qs(urlparse(url).query)
+            if q.get("type", [None])[0] != typ:
+                ISSUES.append(f"{label} filter {city}+{typ}: URL missing type, got {url}")
+                ok = False
+        # Visual: hidden cards must not be visible; visible cards must match
+        for i in range(all_count):
+            el = items.nth(i)
+            is_hidden = el.get_attribute("hidden") is not None
+            shown = el.is_visible()
+            name = catalog[i]["name"]
+            if is_hidden and shown:
+                ISSUES.append(f"{label} filter {city}+{typ}: {name} has [hidden] but is still visible")
+                ok = False
+            if (not is_hidden) and (not shown):
+                ISSUES.append(f"{label} filter {city}+{typ}: {name} should be visible")
+                ok = False
+            if shown:
+                if city != "all" and catalog[i]["city"] != city:
+                    ISSUES.append(f"{label} filter {city}+{typ}: visible card {name} has city {catalog[i]['city']}")
+                    ok = False
+                if typ != "all" and catalog[i]["type"] != typ:
+                    ISSUES.append(f"{label} filter {city}+{typ}: visible card {name} has type {catalog[i]['type']}")
+                    ok = False
+        return ok
+
+    # Every location (all types), every type (all locations), plus Pasig + condo combo
+    apply_and_assert("all", "all")
+    for city in cities:
+        apply_and_assert(city, "all")
+    for typ in types:
+        apply_and_assert("all", typ)
+    if "Pasig City" in cities:
+        apply_and_assert("Pasig City", "condo")
+    print(f"{label} filter sweep done")
+    return True
+
+
+
 def run():
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
@@ -47,13 +137,17 @@ def run():
         expect(page.get_by_role("link", name="Browse projects")).to_be_visible()
         expect(page.get_by_role("heading", name="Global CRF teams")).to_be_visible()
         expect(page.get_by_text("independent", exact=False)).to_be_visible()
-        logo = page.locator(".site-header .logo-img")
+        logo = page.locator(".site-header .brand-logo")
         if logo.count() < 1:
             ISSUES.append("Home: header logo missing")
         else:
             src = logo.first.get_attribute("src") or logo.first.get_attribute("srcset") or ""
-            if "logo-header" not in src and "logo-full" not in src and "/brand/logo" not in src:
+            if "rlc-logo-colored" not in src:
                 ISSUES.append(f"Home: unexpected header logo src {src}")
+        if page.locator(".site-header .brand-subtitle", has_text="Authorized Seller").count() < 1:
+            ISSUES.append("Home: missing authorized-seller subtitle in the header")
+        if "not the official RLC website" not in page.locator("footer").inner_text():
+            ISSUES.append("Home: footer missing authorized-seller disclaimer")
         page.screenshot(path=str(SHOTS / "home-desktop-fold.png"), full_page=False)
         rfo = page.locator(".release-card")
         count = rfo.count()
@@ -77,49 +171,49 @@ def run():
         # News teaser + nav
         if page.locator("nav[aria-label='Primary'] a", has_text="News").count() < 1:
             ISSUES.append("Home: missing News & Events nav item")
+        if page.locator("nav[aria-label='Primary'] a", has_text="Find your project").count() < 1:
+            ISSUES.append("Home: missing Find your project nav item")
         if page.get_by_role("heading", name="News & Events").count() < 1:
             ISSUES.append("Home: missing News & Events teaser")
         if page.get_by_role("link", name="Singapore Exclusive Property Preview").count() < 1:
             ISSUES.append("Home: news teaser missing the Singapore preview article")
+        if "ofw" in page.inner_text("body").lower():
+            ISSUES.append("Home: contains the word OFW")
         check_contacts(page, "Home")
         collect_a11y_issues(page, "Home desktop")
         shot(page, "home-desktop.png")
 
-        # Projects
+        # Projects + exhaustive filters
         page.goto(f"{BASE}/projects", wait_until="networkidle")
         expect(page.get_by_role("heading", name="Projects")).to_be_visible()
-        items = page.locator("#project-dir .dir-item")
-        all_count = items.count()
-        print(f"Projects all: {all_count}")
-        if all_count != 18:
-            ISSUES.append(f"Projects: expected 18, got {all_count}")
-        # Filter Pasig City
+        if not check_filters(page, "desktop"):
+            pass
+        # Filtered screenshot: Pasig City + Condominiums
         page.get_by_role("navigation", name="Filter by location").get_by_role("link", name="Pasig City").click()
         page.wait_for_timeout(200)
-        visible = page.locator("#project-dir .dir-item:not([hidden])").count()
-        print(f"Pasig filter visible: {visible}")
-        if visible != 5:
-            ISSUES.append(f"Projects Pasig filter: expected 5, got {visible}")
-        # House and lot from all locations
-        page.get_by_role("navigation", name="Filter by location").get_by_role("link", name="All locations").click()
-        page.get_by_role("navigation", name="Filter by type").get_by_role("link", name="House and lot").click()
+        page.get_by_role("navigation", name="Filter by type").get_by_role("link", name="Condominiums").click()
         page.wait_for_timeout(200)
-        visible = page.locator("#project-dir .dir-item:not([hidden])").count()
-        print(f"House-and-lot visible: {visible}")
-        if visible != 4:
-            ISSUES.append(f"Projects house-and-lot filter: expected 4, got {visible}")
+        shot(page, "projects-filtered-desktop.png")
+        page.get_by_role("navigation", name="Filter by location").get_by_role("link", name="All locations").click()
         page.get_by_role("navigation", name="Filter by type").get_by_role("link", name="All types").click()
         page.wait_for_timeout(200)
         shot(page, "projects-desktop.png")
 
-        # Project page
+        # Project page (rich + decluttered contact)
         page.goto(f"{BASE}/projects/aurora-escalades", wait_until="networkidle")
         expect(page.get_by_role("heading", name="Aurora Escalades", exact=True)).to_be_visible()
         expect(page.get_by_role("heading", name="Gallery")).to_be_visible()
-        expect(page.get_by_role("link", name="Inquire on WhatsApp")).to_be_visible()
-        wa = page.get_by_role("link", name="Inquire on WhatsApp").get_attribute("href") or ""
-        if "wa.me/639776821438" not in wa or "Aurora" not in wa:
-            ISSUES.append(f"Project inquire WhatsApp href unexpected: {wa}")
+        if page.get_by_role("link", name="Inquire on WhatsApp").count() > 0:
+            ISSUES.append("Project: large Inquire on WhatsApp button should have been removed")
+        expect(page.get_by_role("link", name="Ask about this project")).to_be_visible()
+        expect(page.get_by_role("heading", name="Why invest here")).to_be_visible()
+        expect(page.get_by_role("heading", name="Location")).to_be_visible()
+        if page.locator("iframe[title='Map of Aurora Escalades']").count() < 1:
+            ISSUES.append("Project: missing map embed")
+        if page.get_by_role("link", name="Open in Google Maps").count() < 1:
+            ISSUES.append("Project: missing Open in Google Maps link")
+        if "Prices are estimates for reference only" not in page.inner_text("article"):
+            ISSUES.append("Project: missing price disclaimer")
         check_contacts(page, "Project")
         selected = page.locator("#project-lead-form-project").input_value()
         if selected != "Aurora Escalades":
@@ -127,6 +221,39 @@ def run():
         else:
             print("project form preselect ok")
         shot(page, "project-aurora-escalades-desktop.png")
+
+        page.goto(f"{BASE}/projects/sync", wait_until="networkidle")
+        expect(page.get_by_role("heading", name="SYNC", exact=True)).to_be_visible()
+        expect(page.get_by_role("heading", name="Amenities")).to_be_visible()
+        shot(page, "project-sync-desktop.png")
+
+        # Finder
+        page.goto(f"{BASE}/finder", wait_until="networkidle")
+        expect(page.get_by_role("heading", name="Find your project")).to_be_visible()
+        if "ofw" in page.inner_text("body").lower():
+            ISSUES.append("Finder: contains the word OFW")
+        expect(page.get_by_text("Where are you based now?", exact=False)).to_be_visible()
+        expect(page.get_by_text("Philippines", exact=True).first).to_be_visible()
+        page.locator('input[name="base"][value="Philippines"]').check()
+        page.get_by_role("button", name="Next").click()
+        page.locator('input[name="purpose"][value="live"]').check()
+        page.get_by_role("button", name="Next").click()
+        page.locator('input[name="region"][value="metro-manila"]').check()
+        page.get_by_role("button", name="Next").click()
+        page.locator('input[name="type"][value="condo"]').check()
+        page.get_by_role("button", name="Next").click()
+        page.locator('input[name="budget"][value="5to10"]').check()
+        page.get_by_role("button", name="Next").click()
+        page.locator('input[name="timing"][value="preok"]').check()
+        page.get_by_role("button", name="Next").click()
+        page.locator('input[name="priority"][value="malls"]').check()
+        page.get_by_role("button", name="See matching projects").click()
+        page.wait_for_timeout(300)
+        if page.locator(".finder-card").count() < 1:
+            ISSUES.append("Finder: no result cards after completing the quiz")
+        expect(page.get_by_role("heading", name="Buying guide")).to_be_visible()
+        expect(page.get_by_role("heading", name="If you’re buying from abroad")).to_be_visible()
+        shot(page, "finder-desktop.png")
 
         # About / Careers / Contact
         page.goto(f"{BASE}/about", wait_until="networkidle")
@@ -229,7 +356,7 @@ def run():
         page.fill("#careers-form-location", "Dubai")
         page.select_option("#careers-form-role", "Global Marketing Partner")
         page.select_option("#careers-form-experience", "1–3 years")
-        page.fill("#careers-form-message", "I have been helping OFW buyers from the UAE.")
+        page.fill("#careers-form-message", "I have been helping buyers from the UAE.")
         page.get_by_role("button", name="Send application").click()
         page.wait_for_selector(".form-success.is-visible, .form-wrap.is-sent", timeout=5000)
         if (posted.get("data") or {}).get("_subject") != "New careers application – Global Marketing Partner":
@@ -257,12 +384,13 @@ def run():
         )
         m = mobile.new_page()
         m.goto(f"{BASE}/", wait_until="networkidle")
-        expect(m.get_by_role("button", name="Contact Crystal")).to_be_visible()
-        # sticky should be visible; header call buttons hidden
+        fab = m.get_by_role("link", name="Message Global CRF on Messenger")
+        expect(fab).to_be_visible()
+        href = fab.get_attribute("href") or ""
+        if "m.me/crystal.flores.12935" not in href:
+            ISSUES.append(f"Mobile: Messenger href unexpected: {href}")
         if m.locator(".header-actions").is_visible():
             ISSUES.append("Mobile: header-actions still visible (should hide under 720px)")
-        m.locator("#sticky-toggle").click(force=True)
-        expect(m.locator("#sticky-panel").get_by_role("link", name="Viber")).to_be_visible()
         collect_a11y_issues(m, "Home mobile")
         shot(m, "home-mobile.png")
         m.screenshot(path=str(SHOTS / "home-mobile-fold.png"), full_page=False)
@@ -281,9 +409,20 @@ def run():
         shot(m, "admin-login-mobile.png")
 
         m.goto(f"{BASE}/projects", wait_until="networkidle")
+        check_filters(m, "mobile")
+        m.get_by_role("navigation", name="Filter by location").get_by_role("link", name="Pasig City").click()
+        m.wait_for_timeout(200)
+        m.get_by_role("navigation", name="Filter by type").get_by_role("link", name="Condominiums").click()
+        m.wait_for_timeout(200)
+        shot(m, "projects-filtered-mobile.png")
         shot(m, "projects-mobile.png")
         m.goto(f"{BASE}/projects/aurora-escalades", wait_until="networkidle")
         shot(m, "project-aurora-escalades-mobile.png")
+        m.goto(f"{BASE}/projects/sync", wait_until="networkidle")
+        shot(m, "project-sync-mobile.png")
+        m.goto(f"{BASE}/finder", wait_until="networkidle")
+        expect(m.get_by_role("heading", name="Find your project")).to_be_visible()
+        shot(m, "finder-mobile.png")
         mobile.close()
         browser.close()
 

@@ -7,6 +7,7 @@ const {
   heading = "Send an inquiry",
   intro = "Share your details and how we can reach you. We’ll get back to you about the home you have in mind.",
   id = "lead-form",
+  message = "",
 } = Astro.props;
 
 const selected = project;
@@ -70,7 +71,7 @@ const selected = project;
 
     <div class="field">
       <label for={`${id}-message`}>Your inquiry</label>
-      <textarea id={`${id}-message`} name="message" rows={compact ? 5 : 8}></textarea>
+      <textarea id={`${id}-message`} name="message" rows={compact ? 5 : 8}>{message}</textarea>
       <p class="field-error" id={`${id}-message-error`}></p>
     </div>
 

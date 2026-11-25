@@ -1,7 +1,8 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { projects, imgSrc, inquireHref, typeLabel, bySlug, rfoLabel } from "../../data/catalog.js";
+import { projects, imgSrc, typeLabel, bySlug, rfoLabel, mapEmbedSrc, mapOpenHref } from "../../data/catalog.js";
 import LeadForm from "../../components/LeadForm.astro";
+import { withBase } from "../../utils/paths.js";
 
 export function getStaticPaths() {
   return projects.map((p) => ({ params: { slug: p.slug } }));
@@ -12,10 +13,39 @@ const p = bySlug(slug);
 if (!p) throw new Error("Unknown project");
 
 const facts = p.facts || {};
+const details = p.details || {};
 const gallery = (p.gallery || []).filter((i) => (i.bytes || 0) > 8000);
 const plans = p.plans || [];
+const amenities = details.amenities || [];
+const landmarks = details.landmarks || [];
+const units = details.units || [];
+const why = details.why_invest || [];
+const sources = details.sources || [];
+const price = details.price_range || facts.price;
+const sizeRange = details.unit_size_range && !/^[0-9]+(?:\.[0-9]+)?$/.test(String(details.unit_size_range).trim())
+  ? details.unit_size_range
+  : facts.sizes && !/^[0-9]+(?:\.[0-9]+)?$/.test(String(facts.sizes).trim())
+    ? facts.sizes
+    : details.unit_size_range;
+
+const inquiryHref = `${withBase("/projects/" + p.slug)}#project-inquire`;
+const PRICE_DISCLAIMER =
+  "Prices are estimates for reference only, may change without notice, and are not official. Message us for the latest price list.";
+
+const landmarkGroups = [];
+for (const lm of landmarks) {
+  const cat = lm.category || "Nearby";
+  let group = landmarkGroups.find((g) => g.category === cat);
+  if (!group) {
+    group = { category: cat, items: [] };
+    landmarkGroups.push(group);
+  }
+  group.items.push(lm);
+}
+
+const overview = details.overview;
 ---
-<Base title={p.name} description={`${p.name} in ${p.location}. Talk to Crystal Flores about this ${typeLabel(p.type).toLowerCase()}.`}>
+<Base title={p.name} description={`${p.name} in ${details.address || p.location}. An RLC Residences project presented by CRF Amazing Group, an authorized seller.`}>
   <article>
     <div class="wrap proj-hero">
       <div>
@@ -26,40 +56,176 @@ const plans = p.plans || [];
       <div>
         <p class="kicker">{p.location} · {typeLabel(p.type)}</p>
         <h1>{p.name}</h1>
-        {p.is_rfo && <p><strong>Ready now:</strong> {rfoLabel(p.status)}</p>}
-        {p.is_preselling && (
-          <p>{p.is_rfo ? "Some towers are still pre-selling. Message Crystal for what’s available now." : "This project is currently pre-selling. Message Crystal for the latest release."}</p>
+        {details.turnover_status ? (
+          <p><strong>{details.turnover_status}</strong>{details.towers_or_floors ? ` · ${details.towers_or_floors}` : ""}</p>
+        ) : (
+          <>
+            {p.is_rfo && <p><strong>Ready now:</strong> {rfoLabel(p.status)}</p>}
+            {p.is_preselling && (
+              <p>{p.is_rfo ? "Some towers are still pre-selling." : "This project is currently pre-selling."}</p>
+            )}
+          </>
         )}
-        <p>
-          Crystal can walk you through this project and check what’s available now.
-        </p>
-        <ul class="facts">
-          {facts.unit_types?.length ? <li><strong>Unit types:</strong> {facts.unit_types.join(", ")}</li> : null}
-          {facts.sizes ? <li><strong>Sizes:</strong> {facts.sizes}</li> : null}
-          {facts.price ? <li><strong>Price range:</strong> {facts.price}</li> : null}
-        </ul>
-        <div class="hero-actions">
-          <a class="btn btn-navy" href={inquireHref(p.name, "whatsapp")}>Inquire on WhatsApp</a>
-          <a class="btn btn-line" href={`viber://chat?number=%2B639776821438`}>Viber</a>
-          <a class="btn btn-line" href="tel:+639776821438">Call</a>
-          <a class="btn btn-line" href={inquireHref(p.name, "email")}>Email</a>
-        </div>
+        {overview && <p class="lede proj-overview">{overview}</p>}
+        <a class="inquire-subtle" href={inquiryHref}>Ask about this project</a>
         {p.source_url && (
-          <p class="kicker" style="margin-top:1.2rem;">
-            Developer listing: <a href={p.source_url} rel="noopener noreferrer">{p.name}</a>
+          <p class="kicker" style="margin-top:1rem;">
+            Official developer listing: <a href={p.source_url} rel="noopener noreferrer">{p.name} on rlcresidences.com</a>
           </p>
         )}
       </div>
     </div>
 
+    <section class="proj-section" aria-labelledby="overview-title">
+      <div class="wrap">
+        <h2 id="overview-title">Overview</h2>
+        <dl class="spec-list">
+          {details.developer && (
+            <>
+              <dt>Developer</dt>
+              <dd>{details.developer}</dd>
+            </>
+          )}
+          {(details.address || p.location) && (
+            <>
+              <dt>Address</dt>
+              <dd>{details.address || p.location}</dd>
+            </>
+          )}
+          <dt>Project type</dt>
+          <dd>{details.project_type || typeLabel(p.type)}</dd>
+          {details.towers_or_floors && (
+            <>
+              <dt>Towers</dt>
+              <dd>{details.towers_or_floors}</dd>
+            </>
+          )}
+          {details.turnover_status && (
+            <>
+              <dt>Turnover / RFO</dt>
+              <dd>{details.turnover_status}</dd>
+            </>
+          )}
+          {sizeRange && (
+            <>
+              <dt>Unit or lot size range</dt>
+              <dd>{sizeRange}</dd>
+            </>
+          )}
+          {price && (
+            <>
+              <dt>Price range</dt>
+              <dd>
+                {price}
+                <p class="price-disclaimer">{PRICE_DISCLAIMER}</p>
+              </dd>
+            </>
+          )}
+        </dl>
+      </div>
+    </section>
+
+    {why.length > 0 && (
+      <section class="proj-section" aria-labelledby="why-title">
+        <div class="wrap">
+          <h2 id="why-title">Why invest here</h2>
+          <p class="lede">General information from the official project listing and published nearby places — not a forecast or a guarantee.</p>
+          <ol class="why-list">
+            {why.map((point) => <li>{point}</li>)}
+          </ol>
+        </div>
+      </section>
+    )}
+
+    {amenities.length > 0 && (
+      <section class="proj-section" aria-labelledby="amenities-title">
+        <div class="wrap">
+          <h2 id="amenities-title">Amenities</h2>
+          <ul class="amenity-list">
+            {amenities.map((a) => <li>{a}</li>)}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    {landmarks.length > 0 && (
+      <section class="proj-section" aria-labelledby="nearby-title">
+        <div class="wrap">
+          <h2 id="nearby-title">Nearby</h2>
+          <p class="lede">Places listed on the official project page. Distances are shown only when that page states them.</p>
+          <div class="landmark-groups">
+            {landmarkGroups.map((g) => (
+              <div>
+                <h3 class="landmark-cat">{g.category}</h3>
+                <ul class="landmark-list">
+                  {g.items.map((lm) => (
+                    <li>
+                      <span>{lm.name}</span>
+                      {lm.distance ? <span class="landmark-dist">{lm.distance}</span> : lm.note ? <span class="landmark-dist">{lm.note}</span> : null}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    {units.length > 0 && (
+      <section class="proj-section" aria-labelledby="units-title">
+        <div class="wrap">
+          <h2 id="units-title">Unit types</h2>
+          <table class="unit-table">
+            <thead>
+              <tr>
+                <th scope="col">Type</th>
+                <th scope="col">Size</th>
+                <th scope="col">Estimated price</th>
+              </tr>
+            </thead>
+            <tbody>
+              {units.map((u) => (
+                <tr>
+                  <td>{u.type}{u.bedrooms ? ` · ${u.bedrooms} bedrooms` : ""}</td>
+                  <td>{u.size || "—"}</td>
+                  <td>{u.price || "Ask for the latest price list"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {price && <p class="kicker" style="margin-top:0.8rem;">Published project range: {price}</p>}
+          <p class="price-disclaimer">{PRICE_DISCLAIMER}</p>
+        </div>
+      </section>
+    )}
+
+    <section class="proj-section" aria-labelledby="map-title">
+      <div class="wrap">
+        <h2 id="map-title">Location</h2>
+        <div class="map-embed">
+          <iframe
+            title={`Map of ${p.name}`}
+            src={mapEmbedSrc(p)}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <p style="margin-top:0.8rem;">
+          <a href={mapOpenHref(p)} rel="noopener noreferrer">Open in Google Maps</a>
+        </p>
+      </div>
+    </section>
+
     {gallery.length > 0 && (
-      <section>
+      <section class="proj-section">
         <div class="wrap">
           <h2>Gallery</h2>
           <div class="gallery">
             {gallery.map((im) => (
               <figure>
-                <img src={imgSrc(im.file)} alt={`${p.name} gallery`} width={im.width} height={im.height} />
+                <img src={imgSrc(im.file)} alt={im.alt || `${p.name} gallery`} width={im.width} height={im.height} loading="lazy" />
               </figure>
             ))}
           </div>
@@ -68,14 +234,14 @@ const plans = p.plans || [];
     )}
 
     {plans.length > 0 && (
-      <section style="padding-top:0;">
+      <section class="proj-section">
         <div class="wrap">
           <h2>Plans and site layouts</h2>
-          <p class="lede">Ask Crystal to walk you through the current layouts and options.</p>
+          <p class="lede">Ask us to walk you through the current layouts and options.</p>
           <div class="plans">
             {plans.map((im) => (
               <figure>
-                <img src={imgSrc(im.file)} alt={`${p.name} plan`} width={im.width} height={im.height} />
+                <img src={imgSrc(im.file)} alt={`${p.name} plan`} width={im.width} height={im.height} loading="lazy" />
               </figure>
             ))}
           </div>
@@ -83,25 +249,30 @@ const plans = p.plans || [];
       </section>
     )}
 
-    <section style="background:var(--navy);color:var(--ivory);">
+    <section id="project-inquire" class="proj-section proj-inquire" style="background:var(--ivory);">
       <div class="wrap">
-        <h2 style="color:var(--ivory);">Inquire about {p.name}</h2>
-        <p style="color:var(--gold-light);">Send Crystal a message about this project.</p>
-        <div class="hero-actions">
-          <a class="btn" href={inquireHref(p.name, "whatsapp")}>WhatsApp</a>
-          <a class="btn btn-ghost" href="viber://chat?number=%2B639776821438">Viber</a>
-          <a class="btn btn-ghost" href="tel:+639776821438">Call 0977 682 1438</a>
-          <a class="btn btn-ghost" href={inquireHref(p.name, "email")}>Email</a>
-        </div>
-        <div class="form-panel" style="margin-top:1.5rem;">
+        <h2>Ask about {p.name}</h2>
+        <p class="lede">Send a short note and how we can reach you. This project is already selected.</p>
+        <div class="form-panel" style="margin-top:1rem;">
           <LeadForm
             compact={true}
             id="project-lead-form"
             project={p.name}
             heading=""
-            intro="Leave your details and a short note. This project is already selected."
+            intro=""
           />
         </div>
+        {sources.length > 0 && (
+          <p class="kicker" style="margin-top:1.2rem;">
+            Sources: {sources.map((s, i) => (
+              <>
+                {i > 0 ? " · " : ""}
+                <a href={s.url} rel="noopener noreferrer">{s.label}</a>
+              </>
+            ))}
+            {details.retrieved ? ` · retrieved ${details.retrieved}` : ""}
+          </p>
+        )}
       </div>
     </section>
   </article>

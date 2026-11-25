@@ -1,22 +1,14 @@
 ---
+import { MESSENGER_URL } from "../data/contact.js";
 ---
-<div class="sticky-contact" id="sticky-contact">
-  <div class="sticky-panel" id="sticky-panel">
-    <a class="btn" href="tel:+639776821438">Call 0977 682 1438</a>
-    <a class="btn" href="viber://chat?number=%2B639776821438">Viber</a>
-    <a class="btn" href="https://wa.me/639776821438">WhatsApp</a>
-    <a class="btn btn-navy" href="mailto:crystalflores.rpmmc@gmail.com">Email</a>
-  </div>
-  <button class="btn" type="button" id="sticky-toggle" aria-expanded="false" aria-controls="sticky-panel">
-    Contact Crystal
-  </button>
-</div>
-<script>
-  const root = document.getElementById("sticky-contact");
-  const btn = document.getElementById("sticky-toggle");
-  btn?.addEventListener("click", () => {
-    const open = root?.classList.toggle("is-open");
-    btn.setAttribute("aria-expanded", String(!!open));
-    btn.textContent = open ? "Close" : "Contact Crystal";
-  });
-</script>
+<a
+  class="messenger-fab"
+  href={MESSENGER_URL}
+  rel="noopener noreferrer"
+  aria-label="Message Global CRF on Messenger"
+>
+  <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path fill="currentColor" d="M12 2C6.5 2 2 6.1 2 11.2c0 2.9 1.4 5.5 3.7 7.2V22l3.4-1.9c.9.2 1.9.4 2.9.4 5.5 0 10-4.1 10-9.3S17.5 2 12 2zm1 12.5-2.6-2.8-5 2.8L11 9.2l2.7 2.8 5-2.8-5.7 5.3z"/>
+  </svg>
+  <span class="messenger-fab-text">Messenger</span>
+</a>

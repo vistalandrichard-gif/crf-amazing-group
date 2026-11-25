@@ -125,3 +125,70 @@ export function bySlug(slug) {
 export function typeLabel(type) {
   return type === "house-and-lot" ? "House and lot" : "Condominium";
 }
+
+
+export function mapEmbedSrc(project) {
+  const m = project?.details?.map || {};
+  if (m.lat != null && m.lng != null) {
+    return `https://www.google.com/maps?q=${m.lat},${m.lng}&hl=en&z=15&output=embed`;
+  }
+  const q = encodeURIComponent(m.query || `${project.name}, ${project.location}, Philippines`);
+  return `https://www.google.com/maps?q=${q}&hl=en&z=15&output=embed`;
+}
+
+export function mapOpenHref(project) {
+  const m = project?.details?.map || {};
+  if (m.lat != null && m.lng != null) {
+    return `https://www.google.com/maps/search/?api=1&query=${m.lat},${m.lng}`;
+  }
+  const q = encodeURIComponent(m.query || `${project.name}, ${project.location}, Philippines`);
+  return `https://www.google.com/maps/search/?api=1&query=${q}`;
+}
+
+export function parsePriceRange(price) {
+  if (!price) return { min: null, max: null };
+  const nums = [...String(price).matchAll(/([0-9]+(?:\.[0-9]+)?)\s*M/gi)].map((m) =>
+    Math.round(parseFloat(m[1]) * 1_000_000)
+  );
+  if (!nums.length) return { min: null, max: null };
+  return { min: Math.min(...nums), max: Math.max(...nums) };
+}
+
+export const REGION_BY_CITY = {
+  "Pasig City": "metro-manila",
+  "Quezon City": "metro-manila",
+  "Mandaluyong City": "metro-manila",
+  "Taguig City": "metro-manila",
+  "Parañaque City": "metro-manila",
+  Cainta: "metro-manila",
+  "Cebu City": "cebu",
+  "Mandaue City": "cebu",
+  "Lapu-Lapu City": "cebu",
+  "General Santos City": "mindanao",
+  "Capas, Tarlac": "north-luzon",
+  "Baliwag City": "north-luzon",
+  "Lipa City": "south-luzon",
+};
+
+export function regionOf(project) {
+  return REGION_BY_CITY[project.city] || "other";
+}
+
+export function finderTags(project) {
+  const tags = new Set();
+  const landmarks = project.details?.landmarks || [];
+  for (const lm of landmarks) {
+    const cat = `${lm.category || ""} ${lm.name || ""}`.toLowerCase();
+    if (cat.includes("school")) tags.add("schools");
+    if (cat.includes("hospital")) tags.add("hospitals");
+    if (cat.includes("commercial") || cat.includes("mall") || cat.includes("estancia") || cat.includes("megamall")) {
+      tags.add("malls");
+    }
+    if (cat.includes("airport")) tags.add("airport");
+  }
+  const blob = `${project.location || ""} ${project.details?.address || ""} ${project.details?.overview || ""}`.toLowerCase();
+  if (blob.includes("bridgetowne") || blob.includes("bgc") || blob.includes("bonifacio global") || blob.includes("ortigas")) {
+    tags.add("hotspot");
+  }
+  return [...tags];
+}

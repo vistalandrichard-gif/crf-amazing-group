@@ -4,6 +4,7 @@ import TeamList from "../components/TeamList.astro";
 import { getCollection, render } from "astro:content";
 import { publishedOnly, sortTeam } from "../utils/content.js";
 import { withBase } from "../utils/paths.js";
+import Logo from "../components/Logo.astro";
 
 const members = sortTeam(publishedOnly(await getCollection("team")));
 const withBio = await Promise.all(members.map(async (entry) => {
@@ -15,7 +16,7 @@ const withBio = await Promise.all(members.map(async (entry) => {
   <section class="page-intro">
     <div class="wrap">
       <p class="kicker">Commit, Raise and Forward</p>
-      <h1>About Crystal Flores</h1>
+      <div class="about-brand"><Logo variant="header" /><h1>About Crystal Flores</h1></div>
       <p>
         Crystal Flores is the founder of CRF Amazing Group and of Global CRF Amazing —
         Global Real Estate Ambassadors and Global Marketing Partners.
@@ -29,7 +30,7 @@ const withBio = await Promise.all(members.map(async (entry) => {
         “Driven by passion and built on innovation. We create with purpose to help you shape a better future today.”
       </blockquote>
       <p>
-        Crystal helps Filipino homebuyers, OFWs, and international clients consider homes under
+        Crystal helps Filipino homebuyers in the Philippines and abroad, and international clients, consider homes under
         RLC Residences — with a direct line on Viber, WhatsApp, a call, or email, not a ticket queue.
       </p>
     </div>

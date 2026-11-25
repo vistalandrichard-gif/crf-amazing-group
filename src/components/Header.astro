@@ -1,10 +1,11 @@
 ---
-import Logo from "./Logo.astro";
 import { withBase, pagePath } from "../utils/paths.js";
 const path = pagePath(Astro.url.pathname);
+const logo = withBase("/images/brand/rlc-logo-colored.png");
 const links = [
   { href: "/", label: "Home" },
   { href: "/projects", label: "Projects" },
+  { href: "/finder", label: "Find your project" },
   { href: "/news", label: "News & Events" },
   { href: "/about", label: "About Us" },
   { href: "/careers", label: "Careers" },
@@ -14,8 +15,9 @@ const links = [
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href={withBase("/")} aria-label="CRF Amazing Group home">
-      <Logo variant="header" />
+    <a class="brand" href={withBase("/")} aria-label="CRF Amazing Group, authorized seller of RLC Residences">
+      <img class="brand-logo" src={logo} alt="RLC Residences" width="138" height="96" />
+      <span class="brand-subtitle">CRF Amazing Group · Authorized Seller</span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" id="nav-toggle">
       Menu
@@ -30,9 +32,9 @@ const links = [
       </nav>
     </div>
     <div class="header-actions">
-      <a class="btn" href="tel:+639776821438">Call</a>
-      <a class="btn btn-ghost" href="viber://chat?number=%2B639776821438">Viber</a>
-      <a class="btn btn-ghost" href="https://wa.me/639776821438">WhatsApp</a>
+      <a class="btn btn-line" href="tel:+639776821438">Call</a>
+      <a class="btn btn-line" href="viber://chat?number=%2B639776821438">Viber</a>
+      <a class="btn btn-line" href="https://wa.me/639776821438">WhatsApp</a>
     </div>
   </div>
 </header>

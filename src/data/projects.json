@@ -6,7 +6,7 @@
       "location": "Mactan, Lapu-Lapu City",
       "city": "Lapu-Lapu City",
       "type": "condo",
-      "status": "City of Lapu-Lapu Tower D — Pre-selling; City of Lapu-Lapu Tower A — Ready for Occupancy",
+      "status": "Pre-selling: 1 tower; Ready for occupancy: 3 towers",
       "is_rfo": true,
       "is_preselling": true,
       "facts": {
@@ -16,15 +16,15 @@
           "Studio"
         ],
         "price": "PHP 9.0M - 54.6M",
-        "as_shown_on": "rlcresidences.com listing and/or project page, retrieved 14 November 2026"
+        "as_shown_on": "rlcresidences.com project page, retrieved 25 November 2026"
       },
       "source_url": "https://www.rlcresidences.com/properties/amisa-private-residences",
       "hero": {
         "file": "amisa-private-residences/hero.webp",
         "role": "hero",
-        "width": 524,
-        "height": 508,
-        "bytes": 56512,
+        "width": 1600,
+        "height": 900,
+        "bytes": 189976,
         "alt": "AmiSa Private Residences — hero"
       },
       "gallery": [
@@ -67,6 +67,30 @@
           "height": 787,
           "bytes": 143476,
           "alt": "AmiSa Private Residences — gallery or amenity"
+        },
+        {
+          "file": "amisa-private-residences/official-Amisa_Lobby-Lounge.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 218006,
+          "alt": "AmiSa Private Residences — official photo"
+        },
+        {
+          "file": "amisa-private-residences/official-Amisa_Private-Theater.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 188656,
+          "alt": "AmiSa Private Residences — official photo"
+        },
+        {
+          "file": "amisa-private-residences/official-Amisa_Work-Lounge-1.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 154406,
+          "alt": "AmiSa Private Residences — official photo"
         }
       ],
       "plans": [],
@@ -74,9 +98,9 @@
         {
           "file": "amisa-private-residences/hero.webp",
           "role": "hero",
-          "width": 524,
-          "height": 508,
-          "bytes": 56512,
+          "width": 1600,
+          "height": 900,
+          "bytes": 189976,
           "alt": "AmiSa Private Residences — hero"
         },
         {
@@ -118,8 +142,146 @@
           "height": 787,
           "bytes": 143476,
           "alt": "AmiSa Private Residences — gallery or amenity"
+        },
+        {
+          "file": "amisa-private-residences/official-Amisa_Lobby-Lounge.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 218006,
+          "alt": "AmiSa Private Residences — official photo",
+          "source": "https://rlcresidences.com/properties/amisa-private-residences"
+        },
+        {
+          "file": "amisa-private-residences/official-Amisa_Private-Theater.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 188656,
+          "alt": "AmiSa Private Residences — official photo",
+          "source": "https://rlcresidences.com/properties/amisa-private-residences"
+        },
+        {
+          "file": "amisa-private-residences/official-Amisa_Work-Lounge-1.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 154406,
+          "alt": "AmiSa Private Residences — official photo",
+          "source": "https://rlcresidences.com/properties/amisa-private-residences"
         }
-      ]
+      ],
+      "details": {
+        "developer": "RLC Residences, Residential Division of Robinsons Land Corporation",
+        "address": "Mactan, City of Lapu-Lapu",
+        "project_type": "Condominium",
+        "towers_or_floors": "4 towers on site",
+        "turnover_status": "Pre-selling: 1 tower; Ready for occupancy: 3 towers",
+        "unit_size_range": null,
+        "overview": "Wake up to breathtaking sea views at AmiSa Private Residences! With resort-style amenities catering to your every need and smart home features for ultimate ease, your daily life feels like a holiday in your own home.",
+        "amenities": [
+          "Main Lobby",
+          "Private Theatre",
+          "Work Lounge"
+        ],
+        "landmarks": [
+          {
+            "name": "Marina Mall",
+            "distance": "9.8 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Parkmall",
+            "distance": "16.1 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Mactan International Airport",
+            "distance": "11.6 km",
+            "category": "Transportation"
+          },
+          {
+            "name": "Cebu Port Authority",
+            "distance": "20.8 km",
+            "category": "Government offices"
+          },
+          {
+            "name": "Movenpick Cebu",
+            "distance": "3.0 km",
+            "category": "Hotels/resorts"
+          },
+          {
+            "name": "Shangri-La Mactan",
+            "distance": "3.8 km",
+            "category": "Hotels/resorts"
+          },
+          {
+            "name": "Abaca",
+            "distance": "2.5 km",
+            "category": "Hotels/resorts"
+          },
+          {
+            "name": "Crimson Resort",
+            "distance": "7.2 km",
+            "category": "Hotels/resorts"
+          },
+          {
+            "name": "Mactan Shrine",
+            "distance": "3.9 km",
+            "category": "Cultural sites"
+          },
+          {
+            "name": "Magellan's Marker",
+            "distance": "3.9 km",
+            "category": "Cultural sites"
+          }
+        ],
+        "why_invest": [
+          "AmiSa Private Residences is in Mactan, City of Lapu-Lapu.",
+          "Wake up to breathtaking sea views at AmiSa Private Residences!",
+          "The official project page lists nearby places including Marina Mall (9.8 km); Parkmall (16.1 km); Mactan International Airport (11.6 km).",
+          "The developer currently lists this project as: pre-selling: 1 tower; ready for occupancy: 3 towers.",
+          "The official project page lists this recognition: 2022 Best Beachfront Development."
+        ],
+        "units": [
+          {
+            "type": "1BR"
+          },
+          {
+            "type": "2BR"
+          },
+          {
+            "type": "Studio"
+          }
+        ],
+        "price_range": "PHP 9.0M - 54.6M",
+        "awards": [
+          "2022 Best Beachfront Development",
+          "2022 Best Premium Condo of the Year",
+          "2021 GOLD AWARD for High-Rise Building Category Visayas Region",
+          "2020 Award Winner - Leisure Development Category"
+        ],
+        "map": {
+          "lat": 10.321143618285197,
+          "lng": 123.9944910236657,
+          "query": "AmiSa Private Residences, Mactan, City of Lapu-Lapu"
+        },
+        "sources": [
+          {
+            "label": "RLC Residences project page",
+            "url": "https://rlcresidences.com/properties/amisa-private-residences"
+          },
+          {
+            "label": "RLC Residences amenities page",
+            "url": "https://rlcresidences.com/properties/amisa-private-residences/amenities"
+          }
+        ],
+        "retrieved": "25 November 2026",
+        "unsourced": [
+          "unit or lot size range not published on the official pages retrieved",
+          "per-type prices not published on the official pages retrieved"
+        ]
+      }
     },
     {
       "name": "Aurora Escalades",
@@ -127,7 +289,7 @@
       "location": "Cubao, Quezon City",
       "city": "Quezon City",
       "type": "condo",
-      "status": "Quezon City Tower 1 — Ready for Occupancy",
+      "status": "Ready for occupancy: 1 tower",
       "is_rfo": true,
       "is_preselling": false,
       "facts": {
@@ -135,15 +297,15 @@
           "Studio"
         ],
         "price": "PHP 4.4M - 4.8M",
-        "as_shown_on": "rlcresidences.com listing and/or project page, retrieved 14 November 2026"
+        "as_shown_on": "rlcresidences.com project page, retrieved 25 November 2026"
       },
       "source_url": "https://www.rlcresidences.com/properties/aurora-escalades",
       "hero": {
         "file": "aurora-escalades/hero.webp",
         "role": "hero",
-        "width": 524,
-        "height": 508,
-        "bytes": 42278,
+        "width": 1600,
+        "height": 1066,
+        "bytes": 194016,
         "alt": "Aurora Escalades — hero"
       },
       "gallery": [
@@ -186,6 +348,46 @@
           "height": 933,
           "bytes": 117614,
           "alt": "Aurora Escalades — gallery or amenity"
+        },
+        {
+          "file": "aurora-escalades/official-AET-Lap-Pool-_-Kiddie-Pool.webp",
+          "role": "gallery_or_amenity",
+          "width": 1080,
+          "height": 900,
+          "bytes": 143966,
+          "alt": "Aurora Escalades — official photo"
+        },
+        {
+          "file": "aurora-escalades/official-AET-Main-Lobby.webp",
+          "role": "gallery_or_amenity",
+          "width": 1080,
+          "height": 900,
+          "bytes": 149892,
+          "alt": "Aurora Escalades — official photo"
+        },
+        {
+          "file": "aurora-escalades/official-_RHN7041-1.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 1066,
+          "bytes": 216626,
+          "alt": "Aurora Escalades — official photo"
+        },
+        {
+          "file": "aurora-escalades/official-AET-Kids-Play-area.webp",
+          "role": "gallery_or_amenity",
+          "width": 1080,
+          "height": 900,
+          "bytes": 155818,
+          "alt": "Aurora Escalades — official photo"
+        },
+        {
+          "file": "aurora-escalades/official-AET-Fitnes-sCenter.webp",
+          "role": "gallery_or_amenity",
+          "width": 1080,
+          "height": 900,
+          "bytes": 64608,
+          "alt": "Aurora Escalades — official photo"
         }
       ],
       "plans": [],
@@ -193,9 +395,9 @@
         {
           "file": "aurora-escalades/hero.webp",
           "role": "hero",
-          "width": 524,
-          "height": 508,
-          "bytes": 42278,
+          "width": 1600,
+          "height": 1066,
+          "bytes": 194016,
           "alt": "Aurora Escalades — hero"
         },
         {
@@ -237,8 +439,193 @@
           "height": 933,
           "bytes": 117614,
           "alt": "Aurora Escalades — gallery or amenity"
+        },
+        {
+          "file": "aurora-escalades/official-AET-Lap-Pool-_-Kiddie-Pool.webp",
+          "role": "gallery_or_amenity",
+          "width": 1080,
+          "height": 900,
+          "bytes": 143966,
+          "alt": "Aurora Escalades — official photo",
+          "source": "https://rlcresidences.com/properties/aurora-escalades"
+        },
+        {
+          "file": "aurora-escalades/official-AET-Main-Lobby.webp",
+          "role": "gallery_or_amenity",
+          "width": 1080,
+          "height": 900,
+          "bytes": 149892,
+          "alt": "Aurora Escalades — official photo",
+          "source": "https://rlcresidences.com/properties/aurora-escalades"
+        },
+        {
+          "file": "aurora-escalades/official-_RHN7041-1.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 1066,
+          "bytes": 216626,
+          "alt": "Aurora Escalades — official photo",
+          "source": "https://rlcresidences.com/properties/aurora-escalades"
+        },
+        {
+          "file": "aurora-escalades/official-AET-Kids-Play-area.webp",
+          "role": "gallery_or_amenity",
+          "width": 1080,
+          "height": 900,
+          "bytes": 155818,
+          "alt": "Aurora Escalades — official photo",
+          "source": "https://rlcresidences.com/properties/aurora-escalades"
+        },
+        {
+          "file": "aurora-escalades/official-AET-Fitnes-sCenter.webp",
+          "role": "gallery_or_amenity",
+          "width": 1080,
+          "height": 900,
+          "bytes": 64608,
+          "alt": "Aurora Escalades — official photo",
+          "source": "https://rlcresidences.com/properties/aurora-escalades"
         }
-      ]
+      ],
+      "details": {
+        "developer": "RLC Residences, Residential Division of Robinsons Land Corporation",
+        "address": "Cubao, Quezon City",
+        "project_type": "Condominium",
+        "towers_or_floors": "1 tower on site",
+        "turnover_status": "Ready for occupancy: 1 tower",
+        "unit_size_range": null,
+        "overview": "Aurora Escalades offers studio units with indoor and outdoor amenities, near offices, malls, schools, and transport terminals. Whether you seek a home close to work or a property that appreciates in value, this is ready for you!",
+        "amenities": [
+          "Business Center",
+          "Fitness Center",
+          "Game Room",
+          "Garden Lounge",
+          "Kids Play Area",
+          "Lap Pool and Kiddie Pool",
+          "Lobby",
+          "Movie Den",
+          "Multi-Purpose Room",
+          "Network Lounge",
+          "Sky Deck",
+          "Study Lounge",
+          "Wellness Center"
+        ],
+        "landmarks": [
+          {
+            "name": "Ateneo de Manila University",
+            "distance": "2.1 km",
+            "category": "Schools"
+          },
+          {
+            "name": "Miriam College",
+            "distance": "3.2 km",
+            "category": "Schools"
+          },
+          {
+            "name": "University of the Philippines Diliman",
+            "distance": "3.9 km",
+            "category": "Schools"
+          },
+          {
+            "name": "Technological Institute of the Philippines",
+            "distance": "270 m",
+            "category": "Schools"
+          },
+          {
+            "name": "National College of Business and Arts",
+            "distance": "1.0 km",
+            "category": "Schools"
+          },
+          {
+            "name": "Philippine School of Business Administration",
+            "distance": "1.6 km",
+            "category": "Schools"
+          },
+          {
+            "name": "The Living Epostle Christian Academy",
+            "distance": "1.1 km",
+            "category": "Schools"
+          },
+          {
+            "name": "St. Joseph Catholic School",
+            "distance": "700 m",
+            "category": "Schools"
+          },
+          {
+            "name": "Gateway Mall",
+            "distance": "2.0 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Alimall",
+            "distance": "1.5 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "SM Cubao",
+            "distance": "1.8 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Farmers Plaza",
+            "distance": "2.6 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "U.P. TechnoHub",
+            "distance": "5.0 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Araneta Center",
+            "distance": "4.1 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Cubao LRT Station",
+            "distance": "2.0 km",
+            "category": "Transportation"
+          },
+          {
+            "name": "Anonas LRT Station",
+            "distance": "650 m",
+            "category": "Transportation"
+          }
+        ],
+        "why_invest": [
+          "Aurora Escalades is in Cubao, Quezon City.",
+          "Aurora Escalades offers studio units with indoor and outdoor amenities, near offices, malls, schools, and transport terminals.",
+          "The official project page lists nearby places including Ateneo de Manila University (2.1 km); Miriam College (3.2 km); University of the Philippines Diliman (3.9 km); Technological Institute of the Philippines (270 m).",
+          "The developer currently lists this project as: ready for occupancy: 1 tower.",
+          "Published amenities include Business Center, Fitness Center, Game Room, Garden Lounge and others."
+        ],
+        "units": [
+          {
+            "type": "Studio"
+          }
+        ],
+        "price_range": "PHP 4.4M - 4.8M",
+        "awards": [],
+        "map": {
+          "lat": 14.62587840341441,
+          "lng": 121.05917673724204,
+          "query": "Aurora Escalades, Cubao, Quezon City"
+        },
+        "sources": [
+          {
+            "label": "RLC Residences project page",
+            "url": "https://rlcresidences.com/properties/aurora-escalades"
+          },
+          {
+            "label": "RLC Residences amenities page",
+            "url": "https://rlcresidences.com/properties/aurora-escalades/amenities"
+          }
+        ],
+        "retrieved": "25 November 2026",
+        "unsourced": [
+          "unit or lot size range not published on the official pages retrieved",
+          "per-type prices not published on the official pages retrieved"
+        ]
+      }
     },
     {
       "name": "Bloomfields General Santos",
@@ -252,7 +639,7 @@
       "facts": {
         "sizes": "216-487 sq. m; 487 sq. m",
         "price": "PHP 2.7M - 7.1M",
-        "as_shown_on": "rlcresidences.com listing and/or project page, retrieved 14 November 2026"
+        "as_shown_on": "rlcresidences.com project page, retrieved 25 November 2026"
       },
       "source_url": "https://www.rlcresidences.com/properties/bloomfields-general-santos",
       "hero": {
@@ -303,6 +690,62 @@
           "height": 898,
           "bytes": 189418,
           "alt": "Bloomfields General Santos — gallery or amenity"
+        },
+        {
+          "file": "bloomfields-general-santos/official-BFG-clubhouse.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 880,
+          "bytes": 210226,
+          "alt": "Bloomfields General Santos — official photo"
+        },
+        {
+          "file": "bloomfields-general-santos/official-BFG-POOL.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 757,
+          "bytes": 245598,
+          "alt": "Bloomfields General Santos — official photo"
+        },
+        {
+          "file": "bloomfields-general-santos/official-BFG-GUARDHOUSE-min.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 620,
+          "bytes": 221514,
+          "alt": "Bloomfields General Santos — official photo"
+        },
+        {
+          "file": "bloomfields-general-santos/official-BFG-OUTDOOR-COURT.webp",
+          "role": "gallery_or_amenity",
+          "width": 1024,
+          "height": 710,
+          "bytes": 190614,
+          "alt": "Bloomfields General Santos — official photo"
+        },
+        {
+          "file": "bloomfields-general-santos/official-BFG-PRAYER-HALL.webp",
+          "role": "gallery_or_amenity",
+          "width": 1400,
+          "height": 898,
+          "bytes": 219822,
+          "alt": "Bloomfields General Santos — official photo"
+        },
+        {
+          "file": "bloomfields-general-santos/official-BFG-banner-copy.webp",
+          "role": "gallery_or_amenity",
+          "width": 1440,
+          "height": 496,
+          "bytes": 161066,
+          "alt": "Bloomfields General Santos — official photo"
+        },
+        {
+          "file": "bloomfields-general-santos/official-basketball-court-2014-06-27.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 800,
+          "bytes": 363006,
+          "alt": "Bloomfields General Santos — official photo"
         }
       ],
       "plans": [
@@ -371,8 +814,207 @@
           "height": 634,
           "bytes": 91996,
           "alt": "Bloomfields General Santos — plan"
+        },
+        {
+          "file": "bloomfields-general-santos/official-BFG-clubhouse.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 880,
+          "bytes": 210226,
+          "alt": "Bloomfields General Santos — official photo",
+          "source": "https://rlcresidences.com/properties/bloomfields-general-santos"
+        },
+        {
+          "file": "bloomfields-general-santos/official-BFG-POOL.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 757,
+          "bytes": 245598,
+          "alt": "Bloomfields General Santos — official photo",
+          "source": "https://rlcresidences.com/properties/bloomfields-general-santos"
+        },
+        {
+          "file": "bloomfields-general-santos/official-BFG-GUARDHOUSE-min.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 620,
+          "bytes": 221514,
+          "alt": "Bloomfields General Santos — official photo",
+          "source": "https://rlcresidences.com/properties/bloomfields-general-santos"
+        },
+        {
+          "file": "bloomfields-general-santos/official-BFG-OUTDOOR-COURT.webp",
+          "role": "gallery_or_amenity",
+          "width": 1024,
+          "height": 710,
+          "bytes": 190614,
+          "alt": "Bloomfields General Santos — official photo",
+          "source": "https://rlcresidences.com/properties/bloomfields-general-santos"
+        },
+        {
+          "file": "bloomfields-general-santos/official-BFG-PRAYER-HALL.webp",
+          "role": "gallery_or_amenity",
+          "width": 1400,
+          "height": 898,
+          "bytes": 219822,
+          "alt": "Bloomfields General Santos — official photo",
+          "source": "https://rlcresidences.com/properties/bloomfields-general-santos"
+        },
+        {
+          "file": "bloomfields-general-santos/official-BFG-banner-copy.webp",
+          "role": "gallery_or_amenity",
+          "width": 1440,
+          "height": 496,
+          "bytes": 161066,
+          "alt": "Bloomfields General Santos — official photo",
+          "source": "https://rlcresidences.com/properties/bloomfields-general-santos"
+        },
+        {
+          "file": "bloomfields-general-santos/official-basketball-court-2014-06-27.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 800,
+          "bytes": 363006,
+          "alt": "Bloomfields General Santos — official photo",
+          "source": "https://rlcresidences.com/properties/bloomfields-general-santos"
         }
-      ]
+      ],
+      "details": {
+        "developer": "RLC Residences, Residential Division of Robinsons Land Corporation",
+        "address": "Brgy. Labangal, City of General Santos",
+        "project_type": "House and lot",
+        "towers_or_floors": null,
+        "turnover_status": null,
+        "unit_size_range": "216–487 sqm",
+        "overview": "Step into a life of comfort and exclusivity! Bloomfields General Santos is designed for you who seek more—more privacy and more freedom to live the life you’ve always envisioned.",
+        "amenities": [
+          "Clubhouse",
+          "Gate and Guardhouse",
+          "Leisure Pool",
+          "Multi-Purpose Court",
+          "Prayer Hall"
+        ],
+        "landmarks": [
+          {
+            "name": "General Santos International Airport",
+            "distance": "14 km",
+            "category": "Transportation"
+          },
+          {
+            "name": "Makar Wharf",
+            "distance": "5.1 km",
+            "category": "Transportation"
+          },
+          {
+            "name": "Philippine Ports Authority",
+            "distance": "5.2 km",
+            "category": "Transportation"
+          },
+          {
+            "name": "Lagao Terminal",
+            "distance": "5.4 km",
+            "category": "Transportation"
+          },
+          {
+            "name": "Mindanao Polytechnic College",
+            "distance": "2.1 km",
+            "category": "Schools"
+          },
+          {
+            "name": "Holy Trinity College",
+            "distance": "2.2 km",
+            "category": "Schools"
+          },
+          {
+            "name": "Notre Dame of Dadiangas University",
+            "distance": "2.8 km",
+            "category": "Schools"
+          },
+          {
+            "name": "Mindanao State University",
+            "distance": "2.3 km",
+            "category": "Schools"
+          },
+          {
+            "name": "University of Santo Tomas - General Santos",
+            "distance": "14.7 km",
+            "category": "Schools"
+          },
+          {
+            "name": "Mindanao Medical Center",
+            "distance": "2 km",
+            "category": "Hospitals"
+          },
+          {
+            "name": "General Santos Doctors Hospital",
+            "distance": "1.7 km",
+            "category": "Hospitals"
+          },
+          {
+            "name": "Dadiangas Medical Center",
+            "distance": "4 km",
+            "category": "Hospitals"
+          },
+          {
+            "name": "Grand Summit Hotel General Santos",
+            "distance": "4.6 km",
+            "category": "Hospitals"
+          },
+          {
+            "name": "Phela Grande Convention Center",
+            "distance": "550 m",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Veranza Mall",
+            "distance": "4.2 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Robinsons Place Gen San",
+            "distance": "4.6 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "General Santos City Hall",
+            "distance": "2.3 km",
+            "category": "Government offices"
+          }
+        ],
+        "why_invest": [
+          "Bloomfields General Santos is in Brgy. Labangal, City of General Santos.",
+          "The official project page lists nearby places including General Santos International Airport (14 km); Mindanao Polytechnic College (2.1 km); Holy Trinity College (2.2 km); Notre Dame of Dadiangas University (2.8 km).",
+          "Published amenities include Clubhouse, Gate and Guardhouse, Leisure Pool, Multi-Purpose Court and others."
+        ],
+        "units": [
+          {
+            "type": "Vacant Lot",
+            "size": "216-487 sq. m.",
+            "price": "PHP 2.7M - 7.1M"
+          }
+        ],
+        "price_range": "PHP 2.7M - 7.1M",
+        "awards": [],
+        "map": {
+          "lat": 6.114729714232076,
+          "lng": 125.15338313593082,
+          "query": "Bloomfields General Santos, Brgy. Labangal, City of General Santos"
+        },
+        "sources": [
+          {
+            "label": "RLC Residences project page",
+            "url": "https://rlcresidences.com/properties/bloomfields-general-santos"
+          },
+          {
+            "label": "RLC Residences amenities page",
+            "url": "https://rlcresidences.com/properties/bloomfields-general-santos/amenities"
+          }
+        ],
+        "retrieved": "25 November 2026",
+        "unsourced": [
+          "ready-for-occupancy vs pre-selling status not stated on the official page"
+        ]
+      }
     },
     {
       "name": "Cirrus",
@@ -380,15 +1022,15 @@
       "location": "Bridgetowne East, Pasig City",
       "city": "Pasig City",
       "type": "condo",
-      "status": null,
-      "is_rfo": false,
+      "status": "Ready for occupancy: 1 tower",
+      "is_rfo": true,
       "is_preselling": false,
       "facts": {
         "unit_types": [
           "Studio"
         ],
         "price": "PHP 6.6M - 7.5M",
-        "as_shown_on": "rlcresidences.com listing and/or project page, retrieved 14 November 2026"
+        "as_shown_on": "rlcresidences.com project page, retrieved 25 November 2026"
       },
       "source_url": "https://www.rlcresidences.com/properties/cirrus",
       "hero": {
@@ -439,6 +1081,46 @@
           "height": 933,
           "bytes": 75428,
           "alt": "Cirrus — gallery or amenity"
+        },
+        {
+          "file": "cirrus/official-cirrus.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 314978,
+          "alt": "Cirrus — official photo"
+        },
+        {
+          "file": "cirrus/official-cirrus-photo-8.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 1066,
+          "bytes": 116958,
+          "alt": "Cirrus — official photo"
+        },
+        {
+          "file": "cirrus/official-cirrus-photo-5.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 1066,
+          "bytes": 163894,
+          "alt": "Cirrus — official photo"
+        },
+        {
+          "file": "cirrus/official-cirrus-photo-17.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 1066,
+          "bytes": 80052,
+          "alt": "Cirrus — official photo"
+        },
+        {
+          "file": "cirrus/official-cirrus-photo-9.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 1066,
+          "bytes": 41718,
+          "alt": "Cirrus — official photo"
         }
       ],
       "plans": [
@@ -507,8 +1189,117 @@
           "height": 696,
           "bytes": 66686,
           "alt": "Cirrus — plan"
+        },
+        {
+          "file": "cirrus/official-cirrus.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 314978,
+          "alt": "Cirrus — official photo",
+          "source": "https://rlcresidences.com/properties/cirrus"
+        },
+        {
+          "file": "cirrus/official-cirrus-photo-8.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 1066,
+          "bytes": 116958,
+          "alt": "Cirrus — official photo",
+          "source": "https://rlcresidences.com/properties/cirrus"
+        },
+        {
+          "file": "cirrus/official-cirrus-photo-5.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 1066,
+          "bytes": 163894,
+          "alt": "Cirrus — official photo",
+          "source": "https://rlcresidences.com/properties/cirrus"
+        },
+        {
+          "file": "cirrus/official-cirrus-photo-17.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 1066,
+          "bytes": 80052,
+          "alt": "Cirrus — official photo",
+          "source": "https://rlcresidences.com/properties/cirrus"
+        },
+        {
+          "file": "cirrus/official-cirrus-photo-9.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 1066,
+          "bytes": 41718,
+          "alt": "Cirrus — official photo",
+          "source": "https://rlcresidences.com/properties/cirrus"
         }
-      ]
+      ],
+      "details": {
+        "developer": "RLC Residences, Residential Division of Robinsons Land Corporation",
+        "address": "Bridgetowne East, Pasig City",
+        "project_type": "Condominium",
+        "towers_or_floors": "1 tower on site",
+        "turnover_status": "Ready for occupancy: 1 tower",
+        "unit_size_range": null,
+        "overview": "A high-rise development located within Bridgetowne Destination Estate, Cirrus is an oasis where you can stay on top of your game. Cirrus sits in Bridgetowne, steps from Opus Mall, offices, and lifestyle hubs—bringing everyday convenience right to your doorstep.",
+        "amenities": [
+          "Fitness Center",
+          "Lobby",
+          "Lounge Area",
+          "Pool",
+          "Private Theatre",
+          "Sky Garden"
+        ],
+        "landmarks": [
+          {
+            "name": "Bridgetowne Destination Estate",
+            "category": "Estate",
+            "note": "On-site (official project page)"
+          },
+          {
+            "name": "Opus Mall",
+            "category": "Commercial areas",
+            "note": "Official page: steps from Opus Mall"
+          }
+        ],
+        "why_invest": [
+          "Cirrus is in Bridgetowne East, Pasig City.",
+          "A high-rise development located within Bridgetowne Destination Estate, Cirrus is an oasis where you can stay on top of your game.",
+          "The official project page places it near Bridgetowne Destination Estate (On-site (official project page)); Opus Mall (Official page: steps from Opus Mall).",
+          "The developer currently lists this project as: ready for occupancy: 1 tower.",
+          "Published amenities include Fitness Center, Lobby, Lounge Area, Pool and others."
+        ],
+        "units": [
+          {
+            "type": "Studio"
+          }
+        ],
+        "price_range": "PHP 6.6M - 7.5M",
+        "awards": [],
+        "map": {
+          "lat": null,
+          "lng": null,
+          "query": "Cirrus, Bridgetowne East, Pasig City"
+        },
+        "sources": [
+          {
+            "label": "RLC Residences project page",
+            "url": "https://rlcresidences.com/properties/cirrus"
+          },
+          {
+            "label": "RLC Residences amenities page",
+            "url": "https://rlcresidences.com/properties/cirrus/amenities"
+          }
+        ],
+        "retrieved": "25 November 2026",
+        "unsourced": [
+          "unit or lot size range not published on the official pages retrieved",
+          "per-type prices not published on the official pages retrieved",
+          "map coordinates not published; map uses a search query instead"
+        ]
+      }
     },
     {
       "name": "Forbes Estates Lipa",
@@ -522,15 +1313,15 @@
       "facts": {
         "sizes": "523-686 sq. m; 487-701 sq. m; 500-737 sq. m; 466-944 sq. m; 686 sq. m; 701 sq. m; 737 sq. m; 944 sq. m",
         "price": "PHP 13.5M - 33.5M",
-        "as_shown_on": "rlcresidences.com listing and/or project page, retrieved 14 November 2026"
+        "as_shown_on": "rlcresidences.com project page, retrieved 25 November 2026"
       },
       "source_url": "https://www.rlcresidences.com/properties/forbes-estates-lipa",
       "hero": {
         "file": "forbes-estates-lipa/hero.webp",
         "role": "hero",
-        "width": 500,
-        "height": 297,
-        "bytes": 40680,
+        "width": 1600,
+        "height": 1110,
+        "bytes": 111656,
         "alt": "Forbes Estates Lipa — hero"
       },
       "gallery": [
@@ -540,14 +1331,6 @@
           "width": 1400,
           "height": 482,
           "bytes": 97590,
-          "alt": "Forbes Estates Lipa — gallery or amenity"
-        },
-        {
-          "file": "forbes-estates-lipa/gallery-02-FEL-LG.webp",
-          "role": "gallery_or_amenity",
-          "width": 1400,
-          "height": 391,
-          "bytes": 2626,
           "alt": "Forbes Estates Lipa — gallery or amenity"
         },
         {
@@ -573,6 +1356,38 @@
           "height": 857,
           "bytes": 285202,
           "alt": "Forbes Estates Lipa — gallery or amenity"
+        },
+        {
+          "file": "forbes-estates-lipa/official-Pool-Deck-at-the-Forbes-Club-Day-v2.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 850,
+          "bytes": 337622,
+          "alt": "Forbes Estates Lipa — official photo"
+        },
+        {
+          "file": "forbes-estates-lipa/official-FEL-SDP-9.9.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 1110,
+          "bytes": 113806,
+          "alt": "Forbes Estates Lipa — official photo"
+        },
+        {
+          "file": "forbes-estates-lipa/official-Pet-Park.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 935,
+          "bytes": 368938,
+          "alt": "Forbes Estates Lipa — official photo"
+        },
+        {
+          "file": "forbes-estates-lipa/official-FEL-Garden-Lane-at-Forbes-Club.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 889,
+          "bytes": 205914,
+          "alt": "Forbes Estates Lipa — official photo"
         }
       ],
       "plans": [
@@ -613,9 +1428,9 @@
         {
           "file": "forbes-estates-lipa/hero.webp",
           "role": "hero",
-          "width": 500,
-          "height": 297,
-          "bytes": 40680,
+          "width": 1600,
+          "height": 1110,
+          "bytes": 111656,
           "alt": "Forbes Estates Lipa — hero"
         },
         {
@@ -689,8 +1504,231 @@
           "height": 1117,
           "bytes": 314466,
           "alt": "Forbes Estates Lipa — plan"
+        },
+        {
+          "file": "forbes-estates-lipa/official-Pool-Deck-at-the-Forbes-Club-Day-v2.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 850,
+          "bytes": 337622,
+          "alt": "Forbes Estates Lipa — official photo",
+          "source": "https://rlcresidences.com/properties/forbes-estates-lipa"
+        },
+        {
+          "file": "forbes-estates-lipa/official-FEL-SDP-9.9.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 1110,
+          "bytes": 113806,
+          "alt": "Forbes Estates Lipa — official photo",
+          "source": "https://rlcresidences.com/properties/forbes-estates-lipa"
+        },
+        {
+          "file": "forbes-estates-lipa/official-Pet-Park.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 935,
+          "bytes": 368938,
+          "alt": "Forbes Estates Lipa — official photo",
+          "source": "https://rlcresidences.com/properties/forbes-estates-lipa"
+        },
+        {
+          "file": "forbes-estates-lipa/official-FEL-Garden-Lane-at-Forbes-Club.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 889,
+          "bytes": 205914,
+          "alt": "Forbes Estates Lipa — official photo",
+          "source": "https://rlcresidences.com/properties/forbes-estates-lipa"
         }
-      ]
+      ],
+      "details": {
+        "developer": "RLC Residences, Residential Division of Robinsons Land Corporation",
+        "address": "Brgy. Marawoy, City of Lipa",
+        "project_type": "House and lot",
+        "towers_or_floors": null,
+        "turnover_status": null,
+        "unit_size_range": "466–944 sqm",
+        "overview": "Welcome to Forbes Estates Lipa— a home where your family's dream resides, within a community you envision, while living the life you aspire to in the years to come.",
+        "amenities": [
+          "Children's Play Park",
+          "Garden Lounge",
+          "Pet Park",
+          "Swimming Pool",
+          "Tennis Court"
+        ],
+        "landmarks": [
+          {
+            "name": "Balete Lipa Toll Exit",
+            "distance": "2.6 km",
+            "category": "Transportation"
+          },
+          {
+            "name": "Tambo Exit",
+            "distance": "6.5 km",
+            "category": "Transportation"
+          },
+          {
+            "name": "S&R Lipa",
+            "distance": "600 m",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "SM City Lipa",
+            "distance": "2.7 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "The Outlets at Lipa",
+            "distance": "4.3 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Robinsons Place Lipa",
+            "distance": "4.7 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Leviste Equestrian Park",
+            "distance": "950 m",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Mount Malarayat Golf and Country Club",
+            "distance": "4.0 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Café de Lipa",
+            "distance": "4.2 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Mercado De Lipa",
+            "distance": "4.8 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "The Farm At San Benito",
+            "distance": "11.4 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Batangas State University",
+            "distance": "2.3 km",
+            "category": "Schools"
+          },
+          {
+            "name": "Stonyhurst Southville",
+            "distance": "3.0 km",
+            "category": "Schools"
+          },
+          {
+            "name": "The Nazareth School",
+            "distance": "3.8 km",
+            "category": "Schools"
+          },
+          {
+            "name": "The Mabini Academy",
+            "distance": "4.7 km",
+            "category": "Schools"
+          },
+          {
+            "name": "De La Salle Lipa",
+            "distance": "5.8 km",
+            "category": "Schools"
+          },
+          {
+            "name": "Metro Lipa Medical Center",
+            "distance": "750 m",
+            "category": "Hospitals"
+          },
+          {
+            "name": "Lipa Medix Medical Center",
+            "distance": "3.8 km",
+            "category": "Hospitals"
+          },
+          {
+            "name": "San Antonio Medical Center Lipa",
+            "distance": "4.5 km",
+            "category": "Hospitals"
+          },
+          {
+            "name": "Our Lady Of Mount Carmel Church",
+            "distance": "4.5 km",
+            "category": "Cultural sites"
+          },
+          {
+            "name": "Cathedral of San Sebastian",
+            "distance": "7.0 km",
+            "category": "Cultural sites"
+          },
+          {
+            "name": "Iglesia ni Cristo",
+            "distance": "7.0 km",
+            "category": "Cultural sites"
+          },
+          {
+            "name": "Victory Church",
+            "distance": "5.1 km",
+            "category": "Cultural sites"
+          },
+          {
+            "name": "Hotel 1925",
+            "distance": "3.3 km",
+            "category": "Hotels/resorts"
+          }
+        ],
+        "why_invest": [
+          "Forbes Estates Lipa is in Brgy. Marawoy, City of Lipa.",
+          "The official project page lists nearby places including S&R Lipa (600 m); SM City Lipa (2.7 km); The Outlets at Lipa (4.3 km); Robinsons Place Lipa (4.7 km).",
+          "The official project page lists this recognition: 2022 Winner: Best Lifestyle Development.",
+          "Published amenities include Children's Play Park, Garden Lounge, Pet Park, Swimming Pool and others."
+        ],
+        "units": [
+          {
+            "type": "Club Lots",
+            "size": "523-686 sq. m."
+          },
+          {
+            "type": "Park Loop",
+            "size": "487-701 sq. m."
+          },
+          {
+            "type": "Courtyard Lots",
+            "size": "500-737 sq. m."
+          },
+          {
+            "type": "Estate Lots",
+            "size": "466-944 sq. m."
+          }
+        ],
+        "price_range": "PHP 13.5M - 33.5M",
+        "awards": [
+          "2022 Winner: Best Lifestyle Development",
+          "2022 Winner: Best Health and Wellness Development"
+        ],
+        "map": {
+          "lat": 13.975485300347787,
+          "lng": 121.1672066360495,
+          "query": "Forbes Estates Lipa, Brgy. Marawoy, City of Lipa"
+        },
+        "sources": [
+          {
+            "label": "RLC Residences project page",
+            "url": "https://rlcresidences.com/properties/forbes-estates-lipa"
+          },
+          {
+            "label": "RLC Residences amenities page",
+            "url": "https://rlcresidences.com/properties/forbes-estates-lipa/amenities"
+          }
+        ],
+        "retrieved": "25 November 2026",
+        "unsourced": [
+          "per-type prices not published on the official pages retrieved",
+          "ready-for-occupancy vs pre-selling status not stated on the official page"
+        ]
+      }
     },
     {
       "name": "Galleria Residences Cebu",
@@ -698,7 +1736,7 @@
       "location": "Maxilom Ave., Cebu City",
       "city": "Cebu City",
       "type": "condo",
-      "status": "City of Cebu (Capital) Tower 1 — Ready for Occupancy; City of Cebu (Capital) Tower 3 — Ready for Occupancy",
+      "status": "Ready for occupancy: 3 towers",
       "is_rfo": true,
       "is_preselling": false,
       "facts": {
@@ -708,15 +1746,15 @@
           "2BR"
         ],
         "price": "PHP 6.0M - 18.2M",
-        "as_shown_on": "rlcresidences.com listing and/or project page, retrieved 14 November 2026"
+        "as_shown_on": "rlcresidences.com project page, retrieved 25 November 2026"
       },
       "source_url": "https://www.rlcresidences.com/properties/galleria-residences-cebu",
       "hero": {
         "file": "galleria-residences-cebu/hero.webp",
         "role": "hero",
-        "width": 524,
-        "height": 508,
-        "bytes": 52936,
+        "width": 1600,
+        "height": 900,
+        "bytes": 132532,
         "alt": "Galleria Residences Cebu — hero"
       },
       "gallery": [
@@ -759,6 +1797,46 @@
           "height": 935,
           "bytes": 113568,
           "alt": "Galleria Residences Cebu — gallery or amenity"
+        },
+        {
+          "file": "galleria-residences-cebu/official-Amenity-Eye-Level.jpg.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 898,
+          "bytes": 143354,
+          "alt": "Galleria Residences Cebu — official photo"
+        },
+        {
+          "file": "galleria-residences-cebu/official-Drop-Off.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 138440,
+          "alt": "Galleria Residences Cebu — official photo"
+        },
+        {
+          "file": "galleria-residences-cebu/official-Pool.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 800,
+          "bytes": 241070,
+          "alt": "Galleria Residences Cebu — official photo"
+        },
+        {
+          "file": "galleria-residences-cebu/official-GRC-Lobby-min.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 745,
+          "bytes": 109812,
+          "alt": "Galleria Residences Cebu — official photo"
+        },
+        {
+          "file": "galleria-residences-cebu/official-GRC-Pool-min.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 800,
+          "bytes": 241070,
+          "alt": "Galleria Residences Cebu — official photo"
         }
       ],
       "plans": [],
@@ -766,9 +1844,9 @@
         {
           "file": "galleria-residences-cebu/hero.webp",
           "role": "hero",
-          "width": 524,
-          "height": 508,
-          "bytes": 52936,
+          "width": 1600,
+          "height": 900,
+          "bytes": 132532,
           "alt": "Galleria Residences Cebu — hero"
         },
         {
@@ -810,8 +1888,119 @@
           "height": 935,
           "bytes": 113568,
           "alt": "Galleria Residences Cebu — gallery or amenity"
+        },
+        {
+          "file": "galleria-residences-cebu/official-Amenity-Eye-Level.jpg.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 898,
+          "bytes": 143354,
+          "alt": "Galleria Residences Cebu — official photo",
+          "source": "https://rlcresidences.com/properties/galleria-residences-cebu"
+        },
+        {
+          "file": "galleria-residences-cebu/official-Drop-Off.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 138440,
+          "alt": "Galleria Residences Cebu — official photo",
+          "source": "https://rlcresidences.com/properties/galleria-residences-cebu"
+        },
+        {
+          "file": "galleria-residences-cebu/official-Pool.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 800,
+          "bytes": 241070,
+          "alt": "Galleria Residences Cebu — official photo",
+          "source": "https://rlcresidences.com/properties/galleria-residences-cebu"
+        },
+        {
+          "file": "galleria-residences-cebu/official-GRC-Lobby-min.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 745,
+          "bytes": 109812,
+          "alt": "Galleria Residences Cebu — official photo",
+          "source": "https://rlcresidences.com/properties/galleria-residences-cebu"
+        },
+        {
+          "file": "galleria-residences-cebu/official-GRC-Pool-min.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 800,
+          "bytes": 241070,
+          "alt": "Galleria Residences Cebu — official photo",
+          "source": "https://rlcresidences.com/properties/galleria-residences-cebu"
         }
-      ]
+      ],
+      "details": {
+        "developer": "RLC Residences, Residential Division of Robinsons Land Corporation",
+        "address": "Maxilom Ave., City of Cebu (Capital)",
+        "project_type": "Condominium",
+        "towers_or_floors": "3 towers on site",
+        "turnover_status": "Ready for occupancy: 3 towers",
+        "unit_size_range": null,
+        "overview": "Galleria Residences Cebu offers more than just a home—it’s an integrated lifestyle. With direct access to shopping, dining, and leisure spots within Robinsons Galleria Cebu Complex, enjoy the perfect mix of city energy and everyday comfort.",
+        "amenities": [
+          "Fitness Center",
+          "Lobby",
+          "Private Theatre",
+          "Swimming Pool"
+        ],
+        "landmarks": [
+          {
+            "name": "Robinsons Galleria Cebu Complex",
+            "category": "Commercial areas",
+            "note": "Official page: direct access within the complex"
+          }
+        ],
+        "why_invest": [
+          "Galleria Residences Cebu is in Maxilom Ave., City of Cebu (Capital).",
+          "With direct access to shopping, dining, and leisure spots within Robinsons Galleria Cebu Complex, enjoy the perfect mix of city energy and everyday comfort.",
+          "The official project page places it near Robinsons Galleria Cebu Complex (Official page: direct access within the complex).",
+          "The developer currently lists this project as: ready for occupancy: 3 towers.",
+          "The official project page lists this recognition: 2024 Highly Commended - Best High-End Condo Development (Metro Cebu)."
+        ],
+        "units": [
+          {
+            "type": "Executive 1BR"
+          },
+          {
+            "type": "1BR"
+          },
+          {
+            "type": "2BR"
+          }
+        ],
+        "price_range": "PHP 6.0M - 18.2M",
+        "awards": [
+          "2024 Highly Commended - Best High-End Condo Development (Metro Cebu)",
+          "2021 Highly Commended | Best High-End Condo Development (Metro Cebu)"
+        ],
+        "map": {
+          "lat": null,
+          "lng": null,
+          "query": "Galleria Residences Cebu, Maxilom Ave., City of Cebu (Capital)"
+        },
+        "sources": [
+          {
+            "label": "RLC Residences project page",
+            "url": "https://rlcresidences.com/properties/galleria-residences-cebu"
+          },
+          {
+            "label": "RLC Residences amenities page",
+            "url": "https://rlcresidences.com/properties/galleria-residences-cebu/amenities"
+          }
+        ],
+        "retrieved": "25 November 2026",
+        "unsourced": [
+          "unit or lot size range not published on the official pages retrieved",
+          "per-type prices not published on the official pages retrieved",
+          "map coordinates not published; map uses a search query instead"
+        ]
+      }
     },
     {
       "name": "Gateway Regency Studios",
@@ -819,7 +2008,7 @@
       "location": "Pioneer St., Mandaluyong City",
       "city": "Mandaluyong City",
       "type": "condo",
-      "status": "Mandaluyong City Tower 1 — Ready for Occupancy",
+      "status": "Ready for occupancy: 1 tower",
       "is_rfo": true,
       "is_preselling": false,
       "facts": {
@@ -827,15 +2016,15 @@
           "Studio"
         ],
         "price": "PHP 4.0M - 5.1M",
-        "as_shown_on": "rlcresidences.com listing and/or project page, retrieved 14 November 2026"
+        "as_shown_on": "rlcresidences.com project page, retrieved 25 November 2026"
       },
       "source_url": "https://www.rlcresidences.com/properties/gateway-regency-studios",
       "hero": {
         "file": "gateway-regency-studios/hero.webp",
         "role": "hero",
-        "width": 524,
-        "height": 508,
-        "bytes": 52926,
+        "width": 1600,
+        "height": 900,
+        "bytes": 150420,
         "alt": "Gateway Regency Studios — hero"
       },
       "gallery": [
@@ -878,6 +2067,46 @@
           "height": 374,
           "bytes": 34152,
           "alt": "Gateway Regency Studios — gallery or amenity"
+        },
+        {
+          "file": "gateway-regency-studios/official-GRS_02_Building-Fac-ade_Street-View_Day_FA-w-T1-ghost_181108-2.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 159132,
+          "alt": "Gateway Regency Studios — official photo"
+        },
+        {
+          "file": "gateway-regency-studios/official-GRS_07_Lobby_FA-min.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 123272,
+          "alt": "Gateway Regency Studios — official photo"
+        },
+        {
+          "file": "gateway-regency-studios/official-GRS_12_Wifi-Lounge_FA.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 111222,
+          "alt": "Gateway Regency Studios — official photo"
+        },
+        {
+          "file": "gateway-regency-studios/official-GRS_15_Studio-Unit-V2_FA_180917-1.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 85292,
+          "alt": "Gateway Regency Studios — official photo"
+        },
+        {
+          "file": "gateway-regency-studios/official-GRS_10_Game-Room_FA-min.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 113270,
+          "alt": "Gateway Regency Studios — official photo"
         }
       ],
       "plans": [],
@@ -885,9 +2114,9 @@
         {
           "file": "gateway-regency-studios/hero.webp",
           "role": "hero",
-          "width": 524,
-          "height": 508,
-          "bytes": 52926,
+          "width": 1600,
+          "height": 900,
+          "bytes": 150420,
           "alt": "Gateway Regency Studios — hero"
         },
         {
@@ -929,8 +2158,186 @@
           "height": 374,
           "bytes": 34152,
           "alt": "Gateway Regency Studios — gallery or amenity"
+        },
+        {
+          "file": "gateway-regency-studios/official-GRS_02_Building-Fac-ade_Street-View_Day_FA-w-T1-ghost_181108-2.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 159132,
+          "alt": "Gateway Regency Studios — official photo",
+          "source": "https://rlcresidences.com/properties/gateway-regency-studios"
+        },
+        {
+          "file": "gateway-regency-studios/official-GRS_07_Lobby_FA-min.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 123272,
+          "alt": "Gateway Regency Studios — official photo",
+          "source": "https://rlcresidences.com/properties/gateway-regency-studios"
+        },
+        {
+          "file": "gateway-regency-studios/official-GRS_12_Wifi-Lounge_FA.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 111222,
+          "alt": "Gateway Regency Studios — official photo",
+          "source": "https://rlcresidences.com/properties/gateway-regency-studios"
+        },
+        {
+          "file": "gateway-regency-studios/official-GRS_15_Studio-Unit-V2_FA_180917-1.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 85292,
+          "alt": "Gateway Regency Studios — official photo",
+          "source": "https://rlcresidences.com/properties/gateway-regency-studios"
+        },
+        {
+          "file": "gateway-regency-studios/official-GRS_10_Game-Room_FA-min.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 113270,
+          "alt": "Gateway Regency Studios — official photo",
+          "source": "https://rlcresidences.com/properties/gateway-regency-studios"
         }
-      ]
+      ],
+      "details": {
+        "developer": "RLC Residences, Residential Division of Robinsons Land Corporation",
+        "address": "Pioneer St., Mandaluyong City",
+        "project_type": "Condominium",
+        "towers_or_floors": "1 tower on site",
+        "turnover_status": "Ready for occupancy: 1 tower",
+        "unit_size_range": null,
+        "overview": "Seize opportunities at Gateway Regency Studios—perfect for career growth or a smart start-up investment. With its strategic location near BGC, Ortigas, and Makati, enjoy access to top business hubs, giving you the competitive edge to thrive.",
+        "amenities": [
+          "Function Room",
+          "Game Room",
+          "Lobby Reception Area",
+          "Music Room",
+          "Sky Lounge",
+          "Wi-Fi Room"
+        ],
+        "landmarks": [
+          {
+            "name": "Lourdes School of Mandaluyong",
+            "distance": "1.9 km",
+            "category": "Schools"
+          },
+          {
+            "name": "University of Asia and the Pacific",
+            "distance": "2.1 km",
+            "category": "Schools"
+          },
+          {
+            "name": "Ateneo Graduate School of Business",
+            "distance": "4.6 km",
+            "category": "Schools"
+          },
+          {
+            "name": "Shangri-La Plaza",
+            "distance": "2.2 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "SM Megamall",
+            "distance": "2.6 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Greenfield District",
+            "distance": "1.9 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Kapitolyo",
+            "distance": "1.9 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Rockwell",
+            "distance": "4.1 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Robinsons Cybergate Plaza",
+            "distance": "3.6 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Ortigas Center",
+            "distance": "3.1 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Bonifacio Global City (BGC)",
+            "distance": "4.0 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Makati City",
+            "distance": "6.1 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Robinsons Cybergate Tower 1",
+            "distance": "160 m",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Robinsons Cybergate Tower 2",
+            "distance": "180 m",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Robinsons Cybergate Tower 3",
+            "distance": "400 m",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "MRT 3- Boni Station",
+            "distance": "1.0 km",
+            "category": "Transportation"
+          }
+        ],
+        "why_invest": [
+          "Gateway Regency Studios is in Pioneer St., Mandaluyong City.",
+          "With its strategic location near BGC, Ortigas, and Makati, enjoy access to top business hubs, giving you the competitive edge to thrive.",
+          "The official project page lists nearby places including Lourdes School of Mandaluyong (1.9 km); University of Asia and the Pacific (2.1 km); Ateneo Graduate School of Business (4.6 km); Shangri-La Plaza (2.2 km).",
+          "The developer currently lists this project as: ready for occupancy: 1 tower.",
+          "Published amenities include Function Room, Game Room, Lobby Reception Area, Music Room and others."
+        ],
+        "units": [
+          {
+            "type": "Studio"
+          }
+        ],
+        "price_range": "PHP 4.0M - 5.1M",
+        "awards": [],
+        "map": {
+          "lat": 14.570551312956951,
+          "lng": 121.04905176607612,
+          "query": "Gateway Regency Studios, Pioneer St., Mandaluyong City"
+        },
+        "sources": [
+          {
+            "label": "RLC Residences project page",
+            "url": "https://rlcresidences.com/properties/gateway-regency-studios"
+          },
+          {
+            "label": "RLC Residences amenities page",
+            "url": "https://rlcresidences.com/properties/gateway-regency-studios/amenities"
+          }
+        ],
+        "retrieved": "25 November 2026",
+        "unsourced": [
+          "unit or lot size range not published on the official pages retrieved",
+          "per-type prices not published on the official pages retrieved"
+        ]
+      }
     },
     {
       "name": "Grand Tierra",
@@ -944,15 +2351,15 @@
       "facts": {
         "sizes": "66 sq. m",
         "price": "PHP 4.2M - 5.5M",
-        "as_shown_on": "rlcresidences.com listing and/or project page, retrieved 14 November 2026"
+        "as_shown_on": "rlcresidences.com project page, retrieved 25 November 2026"
       },
       "source_url": "https://www.rlcresidences.com/properties/grand-tierra",
       "hero": {
         "file": "grand-tierra/hero.webp",
         "role": "hero",
-        "width": 524,
-        "height": 501,
-        "bytes": 30228,
+        "width": 1600,
+        "height": 904,
+        "bytes": 174648,
         "alt": "Grand Tierra — hero"
       },
       "gallery": [
@@ -995,6 +2402,54 @@
           "height": 840,
           "bytes": 62632,
           "alt": "Grand Tierra — gallery or amenity"
+        },
+        {
+          "file": "grand-tierra/official-GT-CLUBHOUSE.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 904,
+          "bytes": 183792,
+          "alt": "Grand Tierra — official photo"
+        },
+        {
+          "file": "grand-tierra/official-GT-SWIMMING-POOLS-min.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 899,
+          "bytes": 260176,
+          "alt": "Grand Tierra — official photo"
+        },
+        {
+          "file": "grand-tierra/official-GT-G-and-GH-min.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 902,
+          "bytes": 153226,
+          "alt": "Grand Tierra — official photo"
+        },
+        {
+          "file": "grand-tierra/official-GR-PARKS-AND-PLAY.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 1092,
+          "bytes": 353556,
+          "alt": "Grand Tierra — official photo"
+        },
+        {
+          "file": "grand-tierra/official-GT-bedroom1-min.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 1020,
+          "bytes": 80968,
+          "alt": "Grand Tierra — official photo"
+        },
+        {
+          "file": "grand-tierra/official-GT-dining-living-min.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 1275,
+          "bytes": 120842,
+          "alt": "Grand Tierra — official photo"
         }
       ],
       "plans": [
@@ -1011,9 +2466,9 @@
         {
           "file": "grand-tierra/hero.webp",
           "role": "hero",
-          "width": 524,
-          "height": 501,
-          "bytes": 30228,
+          "width": 1600,
+          "height": 904,
+          "bytes": 174648,
           "alt": "Grand Tierra — hero"
         },
         {
@@ -1063,8 +2518,179 @@
           "height": 501,
           "bytes": 32736,
           "alt": "Grand Tierra — plan"
+        },
+        {
+          "file": "grand-tierra/official-GT-CLUBHOUSE.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 904,
+          "bytes": 183792,
+          "alt": "Grand Tierra — official photo",
+          "source": "https://rlcresidences.com/properties/grand-tierra"
+        },
+        {
+          "file": "grand-tierra/official-GT-SWIMMING-POOLS-min.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 899,
+          "bytes": 260176,
+          "alt": "Grand Tierra — official photo",
+          "source": "https://rlcresidences.com/properties/grand-tierra"
+        },
+        {
+          "file": "grand-tierra/official-GT-G-and-GH-min.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 902,
+          "bytes": 153226,
+          "alt": "Grand Tierra — official photo",
+          "source": "https://rlcresidences.com/properties/grand-tierra"
+        },
+        {
+          "file": "grand-tierra/official-GR-PARKS-AND-PLAY.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 1092,
+          "bytes": 353556,
+          "alt": "Grand Tierra — official photo",
+          "source": "https://rlcresidences.com/properties/grand-tierra"
+        },
+        {
+          "file": "grand-tierra/official-GT-bedroom1-min.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 1020,
+          "bytes": 80968,
+          "alt": "Grand Tierra — official photo",
+          "source": "https://rlcresidences.com/properties/grand-tierra"
+        },
+        {
+          "file": "grand-tierra/official-GT-dining-living-min.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 1275,
+          "bytes": 120842,
+          "alt": "Grand Tierra — official photo",
+          "source": "https://rlcresidences.com/properties/grand-tierra"
         }
-      ]
+      ],
+      "details": {
+        "developer": "RLC Residences, Residential Division of Robinsons Land Corporation",
+        "address": "Capas, Tarlac",
+        "project_type": "House and lot",
+        "towers_or_floors": null,
+        "turnover_status": null,
+        "unit_size_range": "98–136 sqm",
+        "overview": "Nestled in a Western-inspired community, Grand Tierra offers a peaceful blend of open spaces and family-friendly amenities that let you enjoy a countryside lifestyle.",
+        "amenities": [
+          "Clubhouse",
+          "Gate and Guardhouse",
+          "Parks and Playground",
+          "Swimming Pool"
+        ],
+        "landmarks": [
+          {
+            "name": "SM City Tarlac",
+            "distance": "15.5 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "New Clark City",
+            "distance": "12.6 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Tarlac City",
+            "distance": "15.5 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Capas Public Market",
+            "distance": "1.1 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Walter Mart",
+            "distance": "280 m",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Puregold",
+            "distance": "300 m",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Robinsons Luisita",
+            "distance": "10.6 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Capas Municipal Hall",
+            "distance": "800 m",
+            "category": "Government offices"
+          },
+          {
+            "name": "Dominican College of Tarlac",
+            "distance": "1.2 km",
+            "category": "Schools"
+          },
+          {
+            "name": "Clark International Airport",
+            "distance": "23.5 km",
+            "category": "Transportation"
+          },
+          {
+            "name": "SCTEX Concepcion Exit",
+            "distance": "10.8 km",
+            "category": "Transportation"
+          },
+          {
+            "name": "Ospital Ning Capas",
+            "distance": "900 m",
+            "category": "Hospitals"
+          },
+          {
+            "name": "San Nicolas Church",
+            "distance": "1.2 km",
+            "category": "Cultural sites"
+          }
+        ],
+        "why_invest": [
+          "Grand Tierra is in Capas, Tarlac.",
+          "Nestled in a Western-inspired community, Grand Tierra offers a peaceful blend of open spaces and family-friendly amenities that let you enjoy a countryside lifestyle.",
+          "The official project page lists nearby places including SM City Tarlac (15.5 km); New Clark City (12.6 km); Tarlac City (15.5 km); Capas Public Market (1.1 km).",
+          "Published amenities include Clubhouse, Gate and Guardhouse, Parks and Playground, Swimming Pool."
+        ],
+        "units": [
+          {
+            "type": "Chicago House",
+            "size": "66 sq. m.",
+            "price": "PHP 4.2M - 5.5M",
+            "bedrooms": "3"
+          }
+        ],
+        "price_range": "PHP 4.2M - 5.5M",
+        "awards": [],
+        "map": {
+          "lat": 15.340706023490565,
+          "lng": 120.58993896491764,
+          "query": "Grand Tierra, Capas, Tarlac"
+        },
+        "sources": [
+          {
+            "label": "RLC Residences project page",
+            "url": "https://rlcresidences.com/properties/grand-tierra"
+          },
+          {
+            "label": "RLC Residences amenities page",
+            "url": "https://rlcresidences.com/properties/grand-tierra/amenities"
+          }
+        ],
+        "retrieved": "25 November 2026",
+        "unsourced": [
+          "ready-for-occupancy vs pre-selling status not stated on the official page"
+        ]
+      }
     },
     {
       "name": "Le Pont Residences",
@@ -1072,7 +2698,7 @@
       "location": "Bridgetowne, Pasig City",
       "city": "Pasig City",
       "type": "condo",
-      "status": "Pasig City Tower 2 — Pre-selling; Pasig City Tower 1 — Pre-selling",
+      "status": "Pre-selling: 2 towers",
       "is_rfo": false,
       "is_preselling": true,
       "facts": {
@@ -1082,15 +2708,15 @@
           "2BR"
         ],
         "price": "PHP 14.3M - 134.7M",
-        "as_shown_on": "rlcresidences.com listing and/or project page, retrieved 14 November 2026"
+        "as_shown_on": "rlcresidences.com project page, retrieved 25 November 2026"
       },
       "source_url": "https://www.rlcresidences.com/properties/le-pont-residences",
       "hero": {
         "file": "le-pont-residences/hero.webp",
         "role": "hero",
-        "width": 500,
-        "height": 281,
-        "bytes": 27900,
+        "width": 1600,
+        "height": 900,
+        "bytes": 319118,
         "alt": "Le Pont Residences — hero"
       },
       "gallery": [
@@ -1133,6 +2759,38 @@
           "height": 787,
           "bytes": 215624,
           "alt": "Le Pont Residences — gallery or amenity"
+        },
+        {
+          "file": "le-pont-residences/official-LePont_16_Kiddie-Pool_FA_221013.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 327158,
+          "alt": "Le Pont Residences — official photo"
+        },
+        {
+          "file": "le-pont-residences/official-LePont_14a_Clubhouse-Fa-ade_Aerial_FA_221013.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 286532,
+          "alt": "Le Pont Residences — official photo"
+        },
+        {
+          "file": "le-pont-residences/official-LPR2_50a_PH-Unit---Master-Bedroom.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 791,
+          "bytes": 169004,
+          "alt": "Le Pont Residences — official photo"
+        },
+        {
+          "file": "le-pont-residences/official-LPR2_47__PH-Unit---Master-T-B_FA.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 902,
+          "bytes": 118950,
+          "alt": "Le Pont Residences — official photo"
         }
       ],
       "plans": [],
@@ -1140,9 +2798,9 @@
         {
           "file": "le-pont-residences/hero.webp",
           "role": "hero",
-          "width": 500,
-          "height": 281,
-          "bytes": 27900,
+          "width": 1600,
+          "height": 900,
+          "bytes": 319118,
           "alt": "Le Pont Residences — hero"
         },
         {
@@ -1184,8 +2842,206 @@
           "height": 787,
           "bytes": 215624,
           "alt": "Le Pont Residences — gallery or amenity"
+        },
+        {
+          "file": "le-pont-residences/official-LePont_16_Kiddie-Pool_FA_221013.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 327158,
+          "alt": "Le Pont Residences — official photo",
+          "source": "https://rlcresidences.com/properties/le-pont-residences"
+        },
+        {
+          "file": "le-pont-residences/official-LePont_14a_Clubhouse-Fa-ade_Aerial_FA_221013.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 286532,
+          "alt": "Le Pont Residences — official photo",
+          "source": "https://rlcresidences.com/properties/le-pont-residences"
+        },
+        {
+          "file": "le-pont-residences/official-LPR2_50a_PH-Unit---Master-Bedroom.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 791,
+          "bytes": 169004,
+          "alt": "Le Pont Residences — official photo",
+          "source": "https://rlcresidences.com/properties/le-pont-residences"
+        },
+        {
+          "file": "le-pont-residences/official-LPR2_47__PH-Unit---Master-T-B_FA.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 902,
+          "bytes": 118950,
+          "alt": "Le Pont Residences — official photo",
+          "source": "https://rlcresidences.com/properties/le-pont-residences"
         }
-      ]
+      ],
+      "details": {
+        "developer": "RLC Residences, Residential Division of Robinsons Land Corporation",
+        "address": "Bridgetowne, Pasig City",
+        "project_type": "Condominium",
+        "towers_or_floors": "2 towers on site",
+        "turnover_status": "Pre-selling: 2 towers",
+        "unit_size_range": null,
+        "overview": "With hyper-sized amenities and efficiently designed spaces, Le Pont Residences bridges you to the elevated lifestyle you deserve. As Bridgetowne’s only EDGE-certified sustainable condo, it offers a home that's rewarding to live and invest in.",
+        "amenities": [
+          "Clubhouse",
+          "Fitness Gym",
+          "Function Room",
+          "Game Room",
+          "Kiddie Pool",
+          "Meeting Room",
+          "Pet Park",
+          "Private Function Rooms",
+          "Private Theatre",
+          "Simulation Room"
+        ],
+        "landmarks": [
+          {
+            "name": "Ateneo de Manila University",
+            "distance": "6.1 km",
+            "category": "Schools"
+          },
+          {
+            "name": "University of the Philippines Diliman",
+            "distance": "8.2 km",
+            "category": "Schools"
+          },
+          {
+            "name": "University of Asia and the Pacific",
+            "distance": "4.9 km",
+            "category": "Schools"
+          },
+          {
+            "name": "Miriam College",
+            "distance": "7.2 km",
+            "category": "Schools"
+          },
+          {
+            "name": "La Salle Greenhills",
+            "distance": "4.6 km",
+            "category": "Schools"
+          },
+          {
+            "name": "St. Paul College Pasig",
+            "distance": "4.1 km",
+            "category": "Schools"
+          },
+          {
+            "name": "Reedley International School",
+            "distance": "4.8 km",
+            "category": "Schools"
+          },
+          {
+            "name": "Lourdes School of Mandaluyong",
+            "distance": "5.2 km",
+            "category": "Schools"
+          },
+          {
+            "name": "Eastwood",
+            "distance": "2.3 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Estancia",
+            "distance": "4.9 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Robinsons Galleria",
+            "distance": "4.4 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Shang-ri La Plaza",
+            "distance": "5.1 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "The Grove",
+            "distance": "3.8 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "The 30th Corporate Center",
+            "distance": "4.9 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Ortigas East",
+            "distance": "4.4 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "SM Megamall",
+            "distance": "4.5 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Arcovia",
+            "distance": "4.2 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "The Medical City",
+            "distance": "3 km",
+            "category": "Hospitals"
+          }
+        ],
+        "why_invest": [
+          "Le Pont Residences is in Bridgetowne, Pasig City.",
+          "The official project page describes it as Bridgetowne’s only EDGE-certified sustainable condo.",
+          "The official project page lists nearby places including Ateneo de Manila University (6.1 km); University of the Philippines Diliman (8.2 km); University of Asia and the Pacific (4.9 km); Miriam College (7.2 km).",
+          "The developer currently lists this project as: pre-selling: 2 towers.",
+          "The official project page lists this recognition: 2025 Highly Commended - Best High-End Condo Development (Metro Manila)."
+        ],
+        "units": [
+          {
+            "type": "Executive 1BR"
+          },
+          {
+            "type": "1BR"
+          },
+          {
+            "type": "2BR"
+          }
+        ],
+        "price_range": "PHP 14.3M - 134.7M",
+        "awards": [
+          "2025 Highly Commended - Best High-End Condo Development (Metro Manila)",
+          "2025 Best Condominium Architectural Design",
+          "2025 Best Condominium Architectural Design - Southeast Asia",
+          "2024 Winner - Residential High-Rise Development",
+          "2024 Best Development / Sustainable Development",
+          "2024 Southeast Asia Best Sustainable Condominium Development",
+          "2023 Best Luxury Development Philippines",
+          "2023 Best Luxury Condominium Development"
+        ],
+        "map": {
+          "lat": 14.59591053764606,
+          "lng": 121.08476371025303,
+          "query": "Le Pont Residences, Bridgetowne, Pasig City"
+        },
+        "sources": [
+          {
+            "label": "RLC Residences project page",
+            "url": "https://rlcresidences.com/properties/le-pont-residences"
+          },
+          {
+            "label": "RLC Residences amenities page",
+            "url": "https://rlcresidences.com/properties/le-pont-residences/amenities"
+          }
+        ],
+        "retrieved": "25 November 2026",
+        "unsourced": [
+          "unit or lot size range not published on the official pages retrieved",
+          "per-type prices not published on the official pages retrieved"
+        ]
+      }
     },
     {
       "name": "Mantawi Residences",
@@ -1193,7 +3049,7 @@
       "location": "Ouano Ave., Mandaue City",
       "city": "Mandaue City",
       "type": "condo",
-      "status": "City of Mandaue Tower 1 — Pre-selling",
+      "status": "Pre-selling: 1 tower",
       "is_rfo": false,
       "is_preselling": true,
       "facts": {
@@ -1203,15 +3059,15 @@
           "3BR"
         ],
         "price": "PHP 12.5M - 58.0M",
-        "as_shown_on": "rlcresidences.com listing and/or project page, retrieved 14 November 2026"
+        "as_shown_on": "rlcresidences.com project page, retrieved 25 November 2026"
       },
       "source_url": "https://www.rlcresidences.com/properties/mantawi-residences",
       "hero": {
         "file": "mantawi-residences/hero.webp",
         "role": "hero",
-        "width": 524,
-        "height": 508,
-        "bytes": 60622,
+        "width": 1600,
+        "height": 900,
+        "bytes": 336096,
         "alt": "Mantawi Residences — hero"
       },
       "gallery": [
@@ -1254,6 +3110,38 @@
           "height": 1050,
           "bytes": 99236,
           "alt": "Mantawi Residences — gallery or amenity"
+        },
+        {
+          "file": "mantawi-residences/official-Mantawi_18_Amenity-Formation_Day_FA.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 343092,
+          "alt": "Mantawi Residences — official photo"
+        },
+        {
+          "file": "mantawi-residences/official-Mantawi_16_Adult-Pool_FA.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 250810,
+          "alt": "Mantawi Residences — official photo"
+        },
+        {
+          "file": "mantawi-residences/official-Mantawi_23_Fitness-Gym_FA.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 135510,
+          "alt": "Mantawi Residences — official photo"
+        },
+        {
+          "file": "mantawi-residences/official-Mantawi_25_Work-Lounge_FA.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 269354,
+          "alt": "Mantawi Residences — official photo"
         }
       ],
       "plans": [],
@@ -1261,9 +3149,9 @@
         {
           "file": "mantawi-residences/hero.webp",
           "role": "hero",
-          "width": 524,
-          "height": 508,
-          "bytes": 60622,
+          "width": 1600,
+          "height": 900,
+          "bytes": 336096,
           "alt": "Mantawi Residences — hero"
         },
         {
@@ -1305,8 +3193,141 @@
           "height": 1050,
           "bytes": 99236,
           "alt": "Mantawi Residences — gallery or amenity"
+        },
+        {
+          "file": "mantawi-residences/official-Mantawi_18_Amenity-Formation_Day_FA.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 343092,
+          "alt": "Mantawi Residences — official photo",
+          "source": "https://rlcresidences.com/properties/mantawi-residences"
+        },
+        {
+          "file": "mantawi-residences/official-Mantawi_16_Adult-Pool_FA.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 250810,
+          "alt": "Mantawi Residences — official photo",
+          "source": "https://rlcresidences.com/properties/mantawi-residences"
+        },
+        {
+          "file": "mantawi-residences/official-Mantawi_23_Fitness-Gym_FA.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 135510,
+          "alt": "Mantawi Residences — official photo",
+          "source": "https://rlcresidences.com/properties/mantawi-residences"
+        },
+        {
+          "file": "mantawi-residences/official-Mantawi_25_Work-Lounge_FA.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 269354,
+          "alt": "Mantawi Residences — official photo",
+          "source": "https://rlcresidences.com/properties/mantawi-residences"
         }
-      ]
+      ],
+      "details": {
+        "developer": "RLC Residences, Residential Division of Robinsons Land Corporation",
+        "address": "Ouano Ave., City of Mandaue",
+        "project_type": "Condominium",
+        "towers_or_floors": "1 tower on site",
+        "turnover_status": "Pre-selling: 1 tower",
+        "unit_size_range": null,
+        "overview": "Greater opportunities await at Mantawi Residences! Rising in Cebu’s emerging address—Ouano Ave., Mandaue City—it features hyper-sized amenities, premium retail spaces, and digital home solutions that raise your aspirations for success.",
+        "amenities": [
+          "Adult Pool",
+          "Fitness Gym",
+          "Game Room",
+          "Private Theatre",
+          "Work Lounge"
+        ],
+        "landmarks": [
+          {
+            "name": "Cebu Business Park",
+            "distance": "4.8 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Robinsons Galleria Cebu",
+            "distance": "3.7 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Cebu Normal University",
+            "distance": "5.5 km",
+            "category": "Schools"
+          },
+          {
+            "name": "Chong Hua Hospital",
+            "distance": "6.7 km",
+            "category": "Hospitals"
+          },
+          {
+            "name": "CCLEX Bridge",
+            "distance": "9.0 km",
+            "category": "Transportation"
+          },
+          {
+            "name": "NuStar Resorts & Casino",
+            "distance": "10.6 km",
+            "category": "Hotels/resorts"
+          }
+        ],
+        "why_invest": [
+          "Mantawi Residences is in Ouano Ave., City of Mandaue.",
+          "Greater opportunities await at Mantawi Residences!",
+          "The official project page lists nearby places including Cebu Business Park (4.8 km); Robinsons Galleria Cebu (3.7 km); Cebu Normal University (5.5 km); Chong Hua Hospital (6.7 km).",
+          "The developer currently lists this project as: pre-selling: 1 tower.",
+          "The official project page lists this recognition: 2025 Highly Commended - Best High-End Condo Development (Metro Cebu)."
+        ],
+        "units": [
+          {
+            "type": "1BR"
+          },
+          {
+            "type": "2BR"
+          },
+          {
+            "type": "3BR"
+          }
+        ],
+        "price_range": "PHP 12.5M - 58.0M",
+        "awards": [
+          "2025 Highly Commended - Best High-End Condo Development (Metro Cebu)",
+          "2025 Best Sustainable Development",
+          "2024 Winner - Apartment/Condominium Development Category",
+          "2024 Best Development / Luxury Condominium",
+          "2024 Grand Winner - Best Luxury Condo of the Year (Visayas and Mindanao)",
+          "2023 Best High-End Lifestyle Condominium Philippines",
+          "2023 Best Premium Condo - Visayas and Mindanao",
+          "2023 Best High-End Lifestyle Condominium"
+        ],
+        "map": {
+          "lat": 10.31289771141319,
+          "lng": 123.92521747948925,
+          "query": "Mantawi Residences, Ouano Ave., City of Mandaue"
+        },
+        "sources": [
+          {
+            "label": "RLC Residences project page",
+            "url": "https://rlcresidences.com/properties/mantawi-residences"
+          },
+          {
+            "label": "RLC Residences amenities page",
+            "url": "https://rlcresidences.com/properties/mantawi-residences/amenities"
+          }
+        ],
+        "retrieved": "25 November 2026",
+        "unsourced": [
+          "unit or lot size range not published on the official pages retrieved",
+          "per-type prices not published on the official pages retrieved"
+        ]
+      }
     },
     {
       "name": "MIRA",
@@ -1314,9 +3335,9 @@
       "location": "Brgy. San Roque, Quezon City",
       "city": "Quezon City",
       "type": "condo",
-      "status": null,
+      "status": "Pre-selling: 2 towers",
       "is_rfo": false,
-      "is_preselling": false,
+      "is_preselling": true,
       "facts": {
         "unit_types": [
           "2BR",
@@ -1324,7 +3345,7 @@
           "1BR w/ Balcony"
         ],
         "price": "PHP 6.3M - 17.6M",
-        "as_shown_on": "rlcresidences.com listing and/or project page, retrieved 14 November 2026"
+        "as_shown_on": "rlcresidences.com project page, retrieved 25 November 2026"
       },
       "source_url": "https://www.rlcresidences.com/properties/mira",
       "hero": {
@@ -1375,6 +3396,86 @@
           "height": 787,
           "bytes": 144288,
           "alt": "MIRA — gallery or amenity"
+        },
+        {
+          "file": "mira/official-mira-banner.webp",
+          "role": "gallery_or_amenity",
+          "width": 1440,
+          "height": 496,
+          "bytes": 170678,
+          "alt": "MIRA — official photo"
+        },
+        {
+          "file": "mira/official-mira-gallery-photo-2.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 899,
+          "bytes": 406524,
+          "alt": "MIRA — official photo"
+        },
+        {
+          "file": "mira/official-mira-gallery-photo-3.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 899,
+          "bytes": 270078,
+          "alt": "MIRA — official photo"
+        },
+        {
+          "file": "mira/official-Mira_T1_Learnscape.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 155954,
+          "alt": "MIRA — official photo"
+        },
+        {
+          "file": "mira/official-Mira_T1_Fitness-Center_V1.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 162326,
+          "alt": "MIRA — official photo"
+        },
+        {
+          "file": "mira/official-Mira_Outdoor-Playground.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 293482,
+          "alt": "MIRA — official photo"
+        },
+        {
+          "file": "mira/official-Mira_T1-GF_Moon-Lounge-1.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 221870,
+          "alt": "MIRA — official photo"
+        },
+        {
+          "file": "mira/official-Mira_T1_Clinic.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 132794,
+          "alt": "MIRA — official photo"
+        },
+        {
+          "file": "mira/official-Mira_T1_Fitness-Center_V2.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 138448,
+          "alt": "MIRA — official photo"
+        },
+        {
+          "file": "mira/official-Mira_T1-2F_Moon-Lounge.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 177916,
+          "alt": "MIRA — official photo"
         }
       ],
       "plans": [
@@ -1443,8 +3544,230 @@
           "height": 697,
           "bytes": 54486,
           "alt": "MIRA — plan"
+        },
+        {
+          "file": "mira/official-mira-banner.webp",
+          "role": "gallery_or_amenity",
+          "width": 1440,
+          "height": 496,
+          "bytes": 170678,
+          "alt": "MIRA — official photo",
+          "source": "https://rlcresidences.com/properties/mira"
+        },
+        {
+          "file": "mira/official-mira-gallery-photo-2.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 899,
+          "bytes": 406524,
+          "alt": "MIRA — official photo",
+          "source": "https://rlcresidences.com/properties/mira"
+        },
+        {
+          "file": "mira/official-mira-gallery-photo-3.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 899,
+          "bytes": 270078,
+          "alt": "MIRA — official photo",
+          "source": "https://rlcresidences.com/properties/mira"
+        },
+        {
+          "file": "mira/official-Mira_T1_Learnscape.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 155954,
+          "alt": "MIRA — official photo",
+          "source": "https://rlcresidences.com/properties/mira"
+        },
+        {
+          "file": "mira/official-Mira_T1_Fitness-Center_V1.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 162326,
+          "alt": "MIRA — official photo",
+          "source": "https://rlcresidences.com/properties/mira"
+        },
+        {
+          "file": "mira/official-Mira_Outdoor-Playground.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 293482,
+          "alt": "MIRA — official photo",
+          "source": "https://rlcresidences.com/properties/mira"
+        },
+        {
+          "file": "mira/official-Mira_T1-GF_Moon-Lounge-1.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 221870,
+          "alt": "MIRA — official photo",
+          "source": "https://rlcresidences.com/properties/mira"
+        },
+        {
+          "file": "mira/official-Mira_T1_Clinic.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 132794,
+          "alt": "MIRA — official photo",
+          "source": "https://rlcresidences.com/properties/mira"
+        },
+        {
+          "file": "mira/official-Mira_T1_Fitness-Center_V2.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 138448,
+          "alt": "MIRA — official photo",
+          "source": "https://rlcresidences.com/properties/mira"
+        },
+        {
+          "file": "mira/official-Mira_T1-2F_Moon-Lounge.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 177916,
+          "alt": "MIRA — official photo",
+          "source": "https://rlcresidences.com/properties/mira"
         }
-      ]
+      ],
+      "details": {
+        "developer": "RLC Residences, Residential Division of Robinsons Land Corporation",
+        "address": "Brgy. San Roque, Quezon City",
+        "project_type": "Condominium",
+        "towers_or_floors": "2 towers on site",
+        "turnover_status": "Pre-selling: 2 towers",
+        "unit_size_range": null,
+        "overview": "Experience life in a family-oriented community, with growth-enabling and future-ready spaces that support productivity, convenience, and a worry-free lifestyle for you and your loved ones.",
+        "amenities": [
+          "Clinic",
+          "Dance Studio",
+          "Fitness Center",
+          "Learnscape",
+          "Moon Lounge",
+          "Outdoor Play Area",
+          "Pet Park",
+          "Playscape",
+          "Yoga Room"
+        ],
+        "landmarks": [
+          {
+            "name": "World Citi Medical Center",
+            "distance": "800 m",
+            "category": "Hospitals"
+          },
+          {
+            "name": "St. Luke’s Medical Center QC",
+            "distance": "5.5 km",
+            "category": "Hospitals"
+          },
+          {
+            "name": "Capitol Medical Center",
+            "distance": "5.6 km",
+            "category": "Hospitals"
+          },
+          {
+            "name": "University of the Philippines Diliman",
+            "distance": "5.6 km",
+            "category": "Schools"
+          },
+          {
+            "name": "Technological Institute of the Philippines",
+            "distance": "200 m",
+            "category": "Schools"
+          },
+          {
+            "name": "Philippine Heart Center",
+            "distance": "3.6 km",
+            "category": "Schools"
+          },
+          {
+            "name": "Ateneo de Manila University",
+            "distance": "2.4 km",
+            "category": "Schools"
+          },
+          {
+            "name": "SM Cubao",
+            "distance": "1.2 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Gateway Mall",
+            "distance": "1.4 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Farmers Market/Plaza",
+            "distance": "1.7 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Ali Mall",
+            "distance": "200 m",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "MRT-3 Cubao",
+            "distance": "4.6 km",
+            "category": "Transportation"
+          },
+          {
+            "name": "LRT-2 Cubao",
+            "distance": "1.4 km",
+            "category": "Transportation"
+          },
+          {
+            "name": "Araneta City Bus Port",
+            "distance": "900 m",
+            "category": "Transportation"
+          }
+        ],
+        "why_invest": [
+          "MIRA is in Brgy. San Roque, Quezon City.",
+          "Experience life in a family-oriented community, with growth-enabling and future-ready spaces that support productivity, convenience, and a worry-free lifestyle for you and your loved ones.",
+          "The official project page lists nearby places including World Citi Medical Center (800 m); St. Luke’s Medical Center QC (5.5 km); Capitol Medical Center (5.6 km); University of the Philippines Diliman (5.6 km).",
+          "The developer currently lists this project as: pre-selling: 2 towers.",
+          "Published amenities include Clinic, Dance Studio, Fitness Center, Learnscape and others."
+        ],
+        "units": [
+          {
+            "type": "2BR"
+          },
+          {
+            "type": "Studio"
+          },
+          {
+            "type": "1BR w/ Balcony"
+          }
+        ],
+        "price_range": "PHP 6.3M - 17.6M",
+        "awards": [],
+        "map": {
+          "lat": 14.623747939574274,
+          "lng": 121.06067983233869,
+          "query": "MIRA, Brgy. San Roque, Quezon City"
+        },
+        "sources": [
+          {
+            "label": "RLC Residences project page",
+            "url": "https://rlcresidences.com/properties/mira"
+          },
+          {
+            "label": "RLC Residences amenities page",
+            "url": "https://rlcresidences.com/properties/mira/amenities"
+          }
+        ],
+        "retrieved": "25 November 2026",
+        "unsourced": [
+          "unit or lot size range not published on the official pages retrieved",
+          "per-type prices not published on the official pages retrieved"
+        ]
+      }
     },
     {
       "name": "Sierra Valley Gardens",
@@ -1452,9 +3775,9 @@
       "location": "Ortigas Ave. Ext. / Suburban Dr., Cainta",
       "city": "Cainta",
       "type": "condo",
-      "status": null,
+      "status": "Pre-selling: 2 towers",
       "is_rfo": false,
-      "is_preselling": false,
+      "is_preselling": true,
       "facts": {
         "unit_types": [
           "1BR",
@@ -1462,15 +3785,15 @@
           "1BR w/ Balcony"
         ],
         "price": "PHP 4.3M - 14.1M",
-        "as_shown_on": "rlcresidences.com listing and/or project page, retrieved 14 November 2026"
+        "as_shown_on": "rlcresidences.com project page, retrieved 25 November 2026"
       },
       "source_url": "https://www.rlcresidences.com/properties/sierra-valley-gardens",
       "hero": {
         "file": "sierra-valley-gardens/hero.webp",
         "role": "hero",
-        "width": 500,
-        "height": 281,
-        "bytes": 27536,
+        "width": 1600,
+        "height": 900,
+        "bytes": 233372,
         "alt": "Sierra Valley Gardens — hero"
       },
       "gallery": [
@@ -1513,6 +3836,62 @@
           "height": 1037,
           "bytes": 238574,
           "alt": "Sierra Valley Gardens — gallery or amenity"
+        },
+        {
+          "file": "sierra-valley-gardens/official-SVG-Ph2_13_Main-Drop-off-Clubhouse-Fa-ade.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 239162,
+          "alt": "Sierra Valley Gardens — official photo"
+        },
+        {
+          "file": "sierra-valley-gardens/official-SVG-Ph2_16_Pool-Kiddie-Pool-min.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 287742,
+          "alt": "Sierra Valley Gardens — official photo"
+        },
+        {
+          "file": "sierra-valley-gardens/official-SVG-Ph2_27_Clubhouse-Fa-ade-from-Pool-min.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 308214,
+          "alt": "Sierra Valley Gardens — official photo"
+        },
+        {
+          "file": "sierra-valley-gardens/official-SVG-Ph2_20_Function-Room-min.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 159678,
+          "alt": "Sierra Valley Gardens — official photo"
+        },
+        {
+          "file": "sierra-valley-gardens/official-SVG-Ph2_22_Game-Room-min.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 202434,
+          "alt": "Sierra Valley Gardens — official photo"
+        },
+        {
+          "file": "sierra-valley-gardens/official-SVG-Ph2_26_Fitness-Center-min.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 232152,
+          "alt": "Sierra Valley Gardens — official photo"
+        },
+        {
+          "file": "sierra-valley-gardens/official-SVG-Ph2_44_Outdoor-Play-Area_wGhostBldg7-min.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 351096,
+          "alt": "Sierra Valley Gardens — official photo"
         }
       ],
       "plans": [],
@@ -1520,9 +3899,9 @@
         {
           "file": "sierra-valley-gardens/hero.webp",
           "role": "hero",
-          "width": 500,
-          "height": 281,
-          "bytes": 27536,
+          "width": 1600,
+          "height": 900,
+          "bytes": 233372,
           "alt": "Sierra Valley Gardens — hero"
         },
         {
@@ -1564,8 +3943,219 @@
           "height": 1037,
           "bytes": 238574,
           "alt": "Sierra Valley Gardens — gallery or amenity"
+        },
+        {
+          "file": "sierra-valley-gardens/official-SVG-Ph2_13_Main-Drop-off-Clubhouse-Fa-ade.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 239162,
+          "alt": "Sierra Valley Gardens — official photo",
+          "source": "https://rlcresidences.com/properties/sierra-valley-gardens"
+        },
+        {
+          "file": "sierra-valley-gardens/official-SVG-Ph2_16_Pool-Kiddie-Pool-min.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 287742,
+          "alt": "Sierra Valley Gardens — official photo",
+          "source": "https://rlcresidences.com/properties/sierra-valley-gardens"
+        },
+        {
+          "file": "sierra-valley-gardens/official-SVG-Ph2_27_Clubhouse-Fa-ade-from-Pool-min.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 308214,
+          "alt": "Sierra Valley Gardens — official photo",
+          "source": "https://rlcresidences.com/properties/sierra-valley-gardens"
+        },
+        {
+          "file": "sierra-valley-gardens/official-SVG-Ph2_20_Function-Room-min.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 159678,
+          "alt": "Sierra Valley Gardens — official photo",
+          "source": "https://rlcresidences.com/properties/sierra-valley-gardens"
+        },
+        {
+          "file": "sierra-valley-gardens/official-SVG-Ph2_22_Game-Room-min.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 202434,
+          "alt": "Sierra Valley Gardens — official photo",
+          "source": "https://rlcresidences.com/properties/sierra-valley-gardens"
+        },
+        {
+          "file": "sierra-valley-gardens/official-SVG-Ph2_26_Fitness-Center-min.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 232152,
+          "alt": "Sierra Valley Gardens — official photo",
+          "source": "https://rlcresidences.com/properties/sierra-valley-gardens"
+        },
+        {
+          "file": "sierra-valley-gardens/official-SVG-Ph2_44_Outdoor-Play-Area_wGhostBldg7-min.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 351096,
+          "alt": "Sierra Valley Gardens — official photo",
+          "source": "https://rlcresidences.com/properties/sierra-valley-gardens"
         }
-      ]
+      ],
+      "details": {
+        "developer": "RLC Residences, Residential Division of Robinsons Land Corporation",
+        "address": "Ortigas Avenue, Extension Suburban Dr., Cainta",
+        "project_type": "Condominium",
+        "towers_or_floors": "2 towers on site",
+        "turnover_status": "Pre-selling: 2 towers",
+        "unit_size_range": null,
+        "overview": "Invest in your growth at Sierra Valley Gardens, a condo that blends nature-inspired amenities, sustainable design, efficient living spaces, and smart home features, making it a strategic investment for your financial and personal goals.",
+        "amenities": [
+          "Clubhouse",
+          "Fitness Center",
+          "Function Room",
+          "Game Room",
+          "Kids’ Outdoor Play Area",
+          "Lap Pool and Kiddie Pool"
+        ],
+        "landmarks": [
+          {
+            "name": "Robinsons Galleria",
+            "distance": "8.3 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Robinsons Place Antipolo",
+            "distance": "7.4 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Robinsons Metroeast",
+            "distance": "7.6 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Megamall",
+            "distance": "8.6 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "P2P Robinsons Galleria",
+            "distance": "9.8 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Siena College of Taytay",
+            "distance": "1.3 km",
+            "category": "Schools"
+          },
+          {
+            "name": "San Beda University Taytay",
+            "distance": "9.3 km",
+            "category": "Schools"
+          },
+          {
+            "name": "De La Salle - Antipolo",
+            "distance": "7.4 km",
+            "category": "Schools"
+          },
+          {
+            "name": "Ateneo de Manila University",
+            "distance": "10.6 km",
+            "category": "Schools"
+          },
+          {
+            "name": "University of the Philippines Diliman",
+            "distance": "12.7 km",
+            "category": "Schools"
+          },
+          {
+            "name": "Metro Rizal Doctors Hospital",
+            "distance": "2.9 km",
+            "category": "Hospitals"
+          },
+          {
+            "name": "The Medical City",
+            "distance": "7.4 km",
+            "category": "Hospitals"
+          },
+          {
+            "name": "Ortigas Hospital & Healthcare Center",
+            "distance": "1.7 km",
+            "category": "Hospitals"
+          },
+          {
+            "name": "LRT 2 - Santolan",
+            "distance": "8.5 km",
+            "category": "Transportation"
+          },
+          {
+            "name": "NAIA 3",
+            "distance": "19.1 km",
+            "category": "Transportation"
+          },
+          {
+            "name": "C6 Road",
+            "distance": "18.1 km",
+            "category": "Transportation"
+          }
+        ],
+        "why_invest": [
+          "Sierra Valley Gardens is in Ortigas Avenue, Extension Suburban Dr., Cainta.",
+          "Invest in your growth at Sierra Valley Gardens, a condo that blends nature-inspired amenities, sustainable design, efficient living spaces, and smart home features, making it a strategic investment for your financial and personal goals.",
+          "The official project page lists nearby places including Robinsons Galleria (8.3 km); Robinsons Place Antipolo (7.4 km); Robinsons Metroeast (7.6 km); Megamall (8.6 km).",
+          "The developer currently lists this project as: pre-selling: 2 towers.",
+          "The official project page lists this recognition: 2025 Highly Commended - Best Eco-Friendly Condo Development."
+        ],
+        "units": [
+          {
+            "type": "1BR"
+          },
+          {
+            "type": "Studio"
+          },
+          {
+            "type": "1BR w/ Balcony"
+          }
+        ],
+        "price_range": "PHP 4.3M - 14.1M",
+        "awards": [
+          "2025 Highly Commended - Best Eco-Friendly Condo Development",
+          "2025 WINNER | Apartment / Condominium Development for Philippines",
+          "2024 Highly Commended - Best Smart Home Development Philippines",
+          "2023 Best Smart Urban Community Philippines",
+          "2023 Winner - Best Condo Development (Luzon)",
+          "2022 Best Sustainable Residential Development",
+          "2022 Highly Commended: Best Smart Development",
+          "2021 Best Mid-Rise Condo Development"
+        ],
+        "map": {
+          "lat": 14.581482055358322,
+          "lng": 121.13127490576903,
+          "query": "Sierra Valley Gardens, Ortigas Avenue, Extension Suburban Dr., Cainta"
+        },
+        "sources": [
+          {
+            "label": "RLC Residences project page",
+            "url": "https://rlcresidences.com/properties/sierra-valley-gardens"
+          },
+          {
+            "label": "RLC Residences amenities page",
+            "url": "https://rlcresidences.com/properties/sierra-valley-gardens/amenities"
+          }
+        ],
+        "retrieved": "25 November 2026",
+        "unsourced": [
+          "unit or lot size range not published on the official pages retrieved",
+          "per-type prices not published on the official pages retrieved"
+        ]
+      }
     },
     {
       "name": "Springdale Baliwag",
@@ -1579,7 +4169,7 @@
       "facts": {
         "sizes": "42 sqm",
         "price": "PHP 3.6M - 5.6M",
-        "as_shown_on": "rlcresidences.com listing and/or project page, retrieved 14 November 2026"
+        "as_shown_on": "rlcresidences.com project page, retrieved 25 November 2026"
       },
       "source_url": "https://www.rlcresidences.com/properties/springdale-baliwag",
       "hero": {
@@ -1630,6 +4220,22 @@
           "height": 787,
           "bytes": 61160,
           "alt": "Springdale Baliwag — gallery or amenity"
+        },
+        {
+          "file": "springdale-baliwag/official-SDW-ATLANTA---EXTERIOR-TOWNHOUSE-min.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 1318,
+          "bytes": 197770,
+          "alt": "Springdale Baliwag — official photo"
+        },
+        {
+          "file": "springdale-baliwag/official-SDW-ATLANTA---GROUND-FLOOR.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 80910,
+          "alt": "Springdale Baliwag — official photo"
         }
       ],
       "plans": [
@@ -1698,8 +4304,155 @@
           "height": 1483,
           "bytes": 252240,
           "alt": "Springdale Baliwag — plan"
+        },
+        {
+          "file": "springdale-baliwag/official-SDW-ATLANTA---EXTERIOR-TOWNHOUSE-min.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 1318,
+          "bytes": 197770,
+          "alt": "Springdale Baliwag — official photo",
+          "source": "https://rlcresidences.com/properties/springdale-baliwag"
+        },
+        {
+          "file": "springdale-baliwag/official-SDW-ATLANTA---GROUND-FLOOR.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 80910,
+          "alt": "Springdale Baliwag — official photo",
+          "source": "https://rlcresidences.com/properties/springdale-baliwag"
         }
-      ]
+      ],
+      "details": {
+        "developer": "RLC Residences, Residential Division of Robinsons Land Corporation",
+        "address": "Sta. Barbara, Baliwag",
+        "project_type": "House and lot",
+        "towers_or_floors": null,
+        "turnover_status": null,
+        "unit_size_range": "48–188 sqm",
+        "overview": "Secure a bright future at Springdale Baliwag! With well-planned spaces and enriching amenities, this development creates a vibrant environment where you and your family can thrive.",
+        "amenities": [],
+        "landmarks": [
+          {
+            "name": "Baliuag University",
+            "distance": "3.0 km",
+            "category": "Schools"
+          },
+          {
+            "name": "Bulacan State University",
+            "distance": "14.3 km",
+            "category": "Schools"
+          },
+          {
+            "name": "Baliwag Public Market",
+            "distance": "1.2 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Puregold Baliwag",
+            "distance": "4.5 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Robinsons Supermarket Pulilan",
+            "distance": "5.6 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Marcelo Hospital",
+            "distance": "3.8 km",
+            "category": "Hospitals"
+          },
+          {
+            "name": "De Jesus General Hospital",
+            "distance": "3.9 km",
+            "category": "Hospitals"
+          },
+          {
+            "name": "Municipal Hall",
+            "distance": "4.9 km",
+            "category": "Government offices"
+          },
+          {
+            "name": "Baliwag Transit Terminal",
+            "distance": "3.5 km",
+            "category": "Transportation"
+          },
+          {
+            "name": "North Luzon Expressway",
+            "distance": "17.0 km",
+            "category": "Transportation"
+          },
+          {
+            "name": "Ninoy Aquino International Airport",
+            "distance": "18.1 km",
+            "category": "Transportation"
+          },
+          {
+            "name": "Our Lady of the Holy Rosary",
+            "distance": "2.1 km",
+            "category": "Cultural sites"
+          },
+          {
+            "name": "San Jose Church",
+            "distance": "2.4 km",
+            "category": "Cultural sites"
+          },
+          {
+            "name": "Iglesia ni Kristo Pulilan",
+            "distance": "4.9 km",
+            "category": "Cultural sites"
+          },
+          {
+            "name": "Diocesan Shrine and Parish of St. Augustine",
+            "distance": "3.9 km",
+            "category": "Cultural sites"
+          },
+          {
+            "name": "St. Padre Pio Chapel ​",
+            "distance": "1.7 km",
+            "category": "Cultural sites"
+          }
+        ],
+        "why_invest": [
+          "Springdale Baliwag is in Sta. Barbara, Baliwag.",
+          "The official project page lists nearby places including Baliuag University (3.0 km); Bulacan State University (14.3 km); Baliwag Public Market (1.2 km); Puregold Baliwag (4.5 km).",
+          "The official project page lists this recognition: 2025 Highly Commended - Best Subdivision Development."
+        ],
+        "units": [
+          {
+            "type": "Atlanta House Model",
+            "size": "42 sqm ±",
+            "price": "PHP 3.6M",
+            "bedrooms": "2"
+          },
+          {
+            "type": "3BR House"
+          }
+        ],
+        "price_range": "PHP 3.6M - 5.6M",
+        "awards": [
+          "2025 Highly Commended - Best Subdivision Development",
+          "2023 HIGHLY COMMENDED: BEST SUBDIVISION DEVELOPMENT"
+        ],
+        "map": {
+          "lat": 14.93284361585118,
+          "lng": 120.88934562257886,
+          "query": "Springdale Baliwag, Sta. Barbara, Baliwag"
+        },
+        "sources": [
+          {
+            "label": "RLC Residences project page",
+            "url": "https://rlcresidences.com/properties/springdale-baliwag"
+          }
+        ],
+        "retrieved": "25 November 2026",
+        "unsourced": [
+          "amenities list not published on the official pages retrieved",
+          "ready-for-occupancy vs pre-selling status not stated on the official page"
+        ]
+      }
     },
     {
       "name": "SYNC",
@@ -1707,9 +4460,9 @@
       "location": "Brgy. Bagong Ilog, Pasig City",
       "city": "Pasig City",
       "type": "condo",
-      "status": null,
+      "status": "Pre-selling: 3 towers",
       "is_rfo": false,
-      "is_preselling": false,
+      "is_preselling": true,
       "facts": {
         "unit_types": [
           "Executive 1BR",
@@ -1717,7 +4470,7 @@
           "2BR"
         ],
         "price": "PHP 5.3M - 27.3M",
-        "as_shown_on": "rlcresidences.com listing and/or project page, retrieved 14 November 2026"
+        "as_shown_on": "rlcresidences.com project page, retrieved 25 November 2026"
       },
       "source_url": "https://www.rlcresidences.com/properties/sync",
       "hero": {
@@ -1768,6 +4521,86 @@
           "height": 787,
           "bytes": 130320,
           "alt": "SYNC — gallery or amenity"
+        },
+        {
+          "file": "sync/official-SyncPh2_14_Ph1_2-Landscaped-Areas-V1_221005.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 325606,
+          "alt": "SYNC — official photo"
+        },
+        {
+          "file": "sync/official-SyncPh2_12_Bridge_221006.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 153368,
+          "alt": "SYNC — official photo"
+        },
+        {
+          "file": "sync/official-SyncPh2_08_Main-Lobby---Reception_221005.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 169436,
+          "alt": "SYNC — official photo"
+        },
+        {
+          "file": "sync/official-SyncPh2_06_Retail-V1_221005.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 246734,
+          "alt": "SYNC — official photo"
+        },
+        {
+          "file": "sync/official-Sync-Y_08_T2-Drop-off.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 101708,
+          "alt": "SYNC — official photo"
+        },
+        {
+          "file": "sync/official-MAIN-LOBBY-A.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 960,
+          "bytes": 140066,
+          "alt": "SYNC — official photo"
+        },
+        {
+          "file": "sync/official-Sync-Y_07_T1-Lift-Lobby.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 119862,
+          "alt": "SYNC — official photo"
+        },
+        {
+          "file": "sync/official-Sync-Y_23_Pool-Deck.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 210660,
+          "alt": "SYNC — official photo"
+        },
+        {
+          "file": "sync/official-Sync-Y_20_Kiddie-Pool.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 252122,
+          "alt": "SYNC — official photo"
+        },
+        {
+          "file": "sync/official-Sync-Y_22_Leisure-Pool.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 166594,
+          "alt": "SYNC — official photo"
         }
       ],
       "plans": [],
@@ -1819,8 +4652,212 @@
           "height": 787,
           "bytes": 130320,
           "alt": "SYNC — gallery or amenity"
+        },
+        {
+          "file": "sync/official-SyncPh2_14_Ph1_2-Landscaped-Areas-V1_221005.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 325606,
+          "alt": "SYNC — official photo",
+          "source": "https://rlcresidences.com/properties/sync"
+        },
+        {
+          "file": "sync/official-SyncPh2_12_Bridge_221006.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 153368,
+          "alt": "SYNC — official photo",
+          "source": "https://rlcresidences.com/properties/sync"
+        },
+        {
+          "file": "sync/official-SyncPh2_08_Main-Lobby---Reception_221005.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 169436,
+          "alt": "SYNC — official photo",
+          "source": "https://rlcresidences.com/properties/sync"
+        },
+        {
+          "file": "sync/official-SyncPh2_06_Retail-V1_221005.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 246734,
+          "alt": "SYNC — official photo",
+          "source": "https://rlcresidences.com/properties/sync"
+        },
+        {
+          "file": "sync/official-Sync-Y_08_T2-Drop-off.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 101708,
+          "alt": "SYNC — official photo",
+          "source": "https://rlcresidences.com/properties/sync"
+        },
+        {
+          "file": "sync/official-MAIN-LOBBY-A.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 960,
+          "bytes": 140066,
+          "alt": "SYNC — official photo",
+          "source": "https://rlcresidences.com/properties/sync"
+        },
+        {
+          "file": "sync/official-Sync-Y_07_T1-Lift-Lobby.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 119862,
+          "alt": "SYNC — official photo",
+          "source": "https://rlcresidences.com/properties/sync"
+        },
+        {
+          "file": "sync/official-Sync-Y_23_Pool-Deck.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 210660,
+          "alt": "SYNC — official photo",
+          "source": "https://rlcresidences.com/properties/sync"
+        },
+        {
+          "file": "sync/official-Sync-Y_20_Kiddie-Pool.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 252122,
+          "alt": "SYNC — official photo",
+          "source": "https://rlcresidences.com/properties/sync"
+        },
+        {
+          "file": "sync/official-Sync-Y_22_Leisure-Pool.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 166594,
+          "alt": "SYNC — official photo",
+          "source": "https://rlcresidences.com/properties/sync"
         }
-      ]
+      ],
+      "details": {
+        "developer": "RLC Residences, Residential Division of Robinsons Land Corporation",
+        "address": "Brgy. Bagong Ilog, Pasig City",
+        "project_type": "Condominium",
+        "towers_or_floors": "3 towers on site",
+        "turnover_status": "Pre-selling: 3 towers",
+        "unit_size_range": null,
+        "overview": "Experience life in SYNC—your modern city home with smart home features, efficient layouts, and amenities for every passion, all in a strategic location built for urban living.",
+        "amenities": [
+          "Day Care",
+          "Dropoff Area",
+          "Fitness Gym",
+          "Function Room",
+          "Game Room",
+          "Grilling Station",
+          "Jogging Path",
+          "Kiddie Pool",
+          "Kids Play Area",
+          "Leisure Pool",
+          "Lift Lobby",
+          "Lobby Reception Area",
+          "Lounge Area",
+          "Main Elevator Lobby",
+          "Main Lobby",
+          "Pool Deck",
+          "Private Theatre"
+        ],
+        "landmarks": [
+          {
+            "name": "Robinsons Galleria",
+            "distance": "4.4 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Kapitolyo",
+            "distance": "2.4 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Estancia",
+            "distance": "2.7 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Capitol Commons",
+            "distance": "2.6 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Megamall",
+            "distance": "4.2 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "ADMU School of Medicine and Public Health",
+            "distance": "4.2 km",
+            "category": "Schools"
+          },
+          {
+            "name": "University of the Philippines BGC",
+            "distance": "3 km",
+            "category": "Schools"
+          }
+        ],
+        "why_invest": [
+          "SYNC is in Brgy. Bagong Ilog, Pasig City.",
+          "Experience life in SYNC—your modern city home with smart home features, efficient layouts, and amenities for every passion, all in a strategic location built for urban living.",
+          "The official project page lists nearby places including Robinsons Galleria (4.4 km); Kapitolyo (2.4 km); Estancia (2.7 km); Capitol Commons (2.6 km).",
+          "The developer currently lists this project as: pre-selling: 3 towers.",
+          "The official project page lists this recognition: 2025 Gold Winner: Residential High-Rise Development."
+        ],
+        "units": [
+          {
+            "type": "Executive 1BR"
+          },
+          {
+            "type": "1BR"
+          },
+          {
+            "type": "2BR"
+          }
+        ],
+        "price_range": "PHP 5.3M - 27.3M",
+        "awards": [
+          "2025 Gold Winner: Residential High-Rise Development",
+          "2025 Winner - Best Mid-End Condo Development (Metro Manila)",
+          "2025 Best Starter Home Condominium",
+          "2025 Winner - Best Mid-End Condo Development Asia",
+          "2024 Best Smart Home Condominium",
+          "2024 Best Mid-Range Condominium",
+          "2024 Southeast Asia Best Smart Condominium Development",
+          "2023 Best Smart Home Condominium Philippines"
+        ],
+        "map": {
+          "lat": 14.568378960276654,
+          "lng": 121.07027441025234,
+          "query": "SYNC, Brgy. Bagong Ilog, Pasig City"
+        },
+        "sources": [
+          {
+            "label": "RLC Residences project page",
+            "url": "https://rlcresidences.com/properties/sync"
+          },
+          {
+            "label": "RLC Residences amenities page",
+            "url": "https://rlcresidences.com/properties/sync/amenities"
+          }
+        ],
+        "retrieved": "25 November 2026",
+        "unsourced": [
+          "unit or lot size range not published on the official pages retrieved",
+          "per-type prices not published on the official pages retrieved"
+        ]
+      }
     },
     {
       "name": "The Residences at The Westin Manila",
@@ -1828,7 +4865,7 @@
       "location": "Ortigas Center, Pasig City",
       "city": "Pasig City",
       "type": "condo",
-      "status": "Mandaluyong City Tower 1 — Ready for Occupancy",
+      "status": "Ready for occupancy: 1 tower",
       "is_rfo": true,
       "is_preselling": false,
       "facts": {
@@ -1838,15 +4875,15 @@
           "3BR"
         ],
         "price": "PHP 16.6M - 94.0M",
-        "as_shown_on": "rlcresidences.com listing and/or project page, retrieved 14 November 2026"
+        "as_shown_on": "rlcresidences.com project page, retrieved 25 November 2026"
       },
       "source_url": "https://www.rlcresidences.com/properties/the-residences-at-the-westin-manila",
       "hero": {
         "file": "the-residences-at-the-westin-manila/hero.webp",
         "role": "hero",
-        "width": 524,
-        "height": 508,
-        "bytes": 37958,
+        "width": 1600,
+        "height": 1237,
+        "bytes": 435754,
         "alt": "The Residences at The Westin Manila — hero"
       },
       "gallery": [
@@ -1889,6 +4926,38 @@
           "height": 1083,
           "bytes": 295456,
           "alt": "The Residences at The Westin Manila — gallery or amenity"
+        },
+        {
+          "file": "the-residences-at-the-westin-manila/official-Sonata-Premier_Indoor-Lap-Pool.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 899,
+          "bytes": 228240,
+          "alt": "The Residences at The Westin Manila — official photo"
+        },
+        {
+          "file": "the-residences-at-the-westin-manila/official-Sonata-Premier_Main-Lobby_np.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 1125,
+          "bytes": 249036,
+          "alt": "The Residences at The Westin Manila — official photo"
+        },
+        {
+          "file": "the-residences-at-the-westin-manila/official-Sonata-Premier_Main-Lobby.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 1125,
+          "bytes": 227236,
+          "alt": "The Residences at The Westin Manila — official photo"
+        },
+        {
+          "file": "the-residences-at-the-westin-manila/official-Sonata-Premier_1-8_Drop-off_04Final.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 160850,
+          "alt": "The Residences at The Westin Manila — official photo"
         }
       ],
       "plans": [],
@@ -1896,9 +4965,9 @@
         {
           "file": "the-residences-at-the-westin-manila/hero.webp",
           "role": "hero",
-          "width": 524,
-          "height": 508,
-          "bytes": 37958,
+          "width": 1600,
+          "height": 1237,
+          "bytes": 435754,
           "alt": "The Residences at The Westin Manila — hero"
         },
         {
@@ -1940,8 +5009,366 @@
           "height": 1083,
           "bytes": 295456,
           "alt": "The Residences at The Westin Manila — gallery or amenity"
+        },
+        {
+          "file": "the-residences-at-the-westin-manila/official-Sonata-Premier_Indoor-Lap-Pool.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 899,
+          "bytes": 228240,
+          "alt": "The Residences at The Westin Manila — official photo",
+          "source": "https://rlcresidences.com/properties/the-residences-at-the-westin-manila"
+        },
+        {
+          "file": "the-residences-at-the-westin-manila/official-Sonata-Premier_Main-Lobby_np.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 1125,
+          "bytes": 249036,
+          "alt": "The Residences at The Westin Manila — official photo",
+          "source": "https://rlcresidences.com/properties/the-residences-at-the-westin-manila"
+        },
+        {
+          "file": "the-residences-at-the-westin-manila/official-Sonata-Premier_Main-Lobby.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 1125,
+          "bytes": 227236,
+          "alt": "The Residences at The Westin Manila — official photo",
+          "source": "https://rlcresidences.com/properties/the-residences-at-the-westin-manila"
+        },
+        {
+          "file": "the-residences-at-the-westin-manila/official-Sonata-Premier_1-8_Drop-off_04Final.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 160850,
+          "alt": "The Residences at The Westin Manila — official photo",
+          "source": "https://rlcresidences.com/properties/the-residences-at-the-westin-manila"
         }
-      ]
+      ],
+      "details": {
+        "developer": "RLC Residences, Residential Division of Robinsons Land Corporation",
+        "address": "Ortigas Center, Mandaluyong City",
+        "project_type": "Condominium",
+        "towers_or_floors": "1 tower on site",
+        "turnover_status": "Ready for occupancy: 1 tower",
+        "unit_size_range": null,
+        "overview": "Experience life at its finest at The Residences at The Westin Manila! With sophisticated living spaces, state-of-the-art amenities, and signature Westin services, this is your haven for a balanced and revitalized lifestyle.",
+        "amenities": [
+          "Business Lounge",
+          "Dance Studio",
+          "Executive Club Lounge",
+          "Fitness Center",
+          "Function Room",
+          "Game Room",
+          "Golf Simulation Room",
+          "Grand Ballroom",
+          "Indoor Lap Pool",
+          "Main Lobby",
+          "Meeting Room",
+          "Outdoor Play Area",
+          "Playhouse",
+          "Private Dropoff Area",
+          "Private Theatre",
+          "Resident's Lounge",
+          "Sound Stage",
+          "Spa",
+          "Studio",
+          "Wine Room"
+        ],
+        "landmarks": [
+          {
+            "name": "Shangri-la Plaza",
+            "distance": "850 m",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "SM Megamall",
+            "distance": "900 m",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "The Podium",
+            "distance": "750 m",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Robinsons Galleria",
+            "distance": "1.9 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Estancia",
+            "distance": "1.4 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Ayala Malls The 30th",
+            "distance": "1.4 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "St. Francis Square",
+            "distance": "800 m",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "CW Home Depot Ortigas",
+            "distance": "2.0 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "San Miguel Corporation",
+            "distance": "1.0 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Robinsons Land Corporation",
+            "distance": "1.3 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Asia Development Bank",
+            "distance": "1.8 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "The Philippine Stock Exchange",
+            "distance": "4.7 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Philsports Complex",
+            "distance": "1.6 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Metrowalk",
+            "distance": "1.4 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Ortigas Center",
+            "distance": "1.1 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Crowne Plaza Manila Galleria",
+            "distance": "2.5 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "BDO Corporate Center Ortigas",
+            "distance": "1.0 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "University of Asia and the Pacific",
+            "distance": "350 m",
+            "category": "Schools"
+          },
+          {
+            "name": "St. Paul College Pasig",
+            "distance": "1.6 km",
+            "category": "Schools"
+          },
+          {
+            "name": "Saint Pedro Poveda College",
+            "distance": "1.9 km",
+            "category": "Schools"
+          },
+          {
+            "name": "Lourdes School of Mandaluyong",
+            "distance": "500 m",
+            "category": "Schools"
+          },
+          {
+            "name": "Ateneo School of Medicine and Public Health",
+            "distance": "2.6 km",
+            "category": "Schools"
+          },
+          {
+            "name": "La Salle Greenhills",
+            "distance": "2.5 km",
+            "category": "Schools"
+          },
+          {
+            "name": "The Medical City",
+            "distance": "2.5 km",
+            "category": "Hospitals"
+          },
+          {
+            "name": "Medical Plaza Ortigas",
+            "distance": "150 m",
+            "category": "Hospitals"
+          },
+          {
+            "name": "Healthway Medical",
+            "distance": "750 m",
+            "category": "Hospitals"
+          },
+          {
+            "name": "MyHealth Clinic",
+            "distance": "900 m",
+            "category": "Hospitals"
+          },
+          {
+            "name": "Clinica Medica",
+            "distance": "4.9 km",
+            "category": "Hospitals"
+          },
+          {
+            "name": "SM Megamall Transport Terminal",
+            "distance": "1.1 km",
+            "category": "Transportation"
+          },
+          {
+            "name": "MRT Shaw Boulevard Station",
+            "distance": "900 m",
+            "category": "Transportation"
+          },
+          {
+            "name": "MRT Ortigas Avenue Station",
+            "distance": "1.4 km",
+            "category": "Transportation"
+          },
+          {
+            "name": "The Westin Manila",
+            "distance": "59 m",
+            "category": "Hotels resorts"
+          },
+          {
+            "name": "Marco Polo Ortigas",
+            "distance": "1.6 km",
+            "category": "Hotels resorts"
+          },
+          {
+            "name": "Oakwood Joy Nostalg",
+            "distance": "950 m",
+            "category": "Hotels resorts"
+          },
+          {
+            "name": "Holiday Inn Manila Galleria",
+            "distance": "1.4 km",
+            "category": "Hotels resorts"
+          },
+          {
+            "name": "Edsa Shangri-La Hotel",
+            "distance": "1.2 km",
+            "category": "Hotels/resorts"
+          },
+          {
+            "name": "Discovery Suites Ortigas",
+            "distance": "800 m",
+            "category": "Hotels/resorts"
+          },
+          {
+            "name": "Astoria Plaza",
+            "distance": "600 m",
+            "category": "Hotels/resorts"
+          },
+          {
+            "name": "Richmonde Hotel Ortigas",
+            "distance": "1.1 km",
+            "category": "Hotels/resorts"
+          },
+          {
+            "name": "Department of Education",
+            "distance": "1.4 km",
+            "category": "Government offices"
+          },
+          {
+            "name": "PhilHealth",
+            "distance": "1.2 km",
+            "category": "Government offices"
+          },
+          {
+            "name": "National Economic and Development Authority",
+            "distance": "800 m",
+            "category": "Government offices"
+          },
+          {
+            "name": "Energy Regulatory Commission",
+            "distance": "800 m",
+            "category": "Government offices"
+          },
+          {
+            "name": "Commission on Audit",
+            "distance": "140 m",
+            "category": "Government offices"
+          },
+          {
+            "name": "DFA NCR East",
+            "distance": "1.5 km",
+            "category": "Government offices"
+          },
+          {
+            "name": "Department of Agrarian Reform",
+            "distance": "1.0 km",
+            "category": "Government offices"
+          },
+          {
+            "name": "Hewlett-Packard",
+            "distance": "4.9 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Metrobank Center BGC",
+            "distance": "3.9 km",
+            "category": "Commercial areas"
+          }
+        ],
+        "why_invest": [
+          "The Residences at The Westin Manila is in Ortigas Center, Mandaluyong City.",
+          "The official project page lists nearby places including Shangri-la Plaza (850 m); SM Megamall (900 m); The Podium (750 m); Robinsons Galleria (1.9 km).",
+          "The developer currently lists this project as: ready for occupancy: 1 tower.",
+          "The official project page lists this recognition: 2025 Winner - Best Completed Condo Development.",
+          "Published amenities include Business Lounge, Dance Studio, Executive Club Lounge, Fitness Center and others."
+        ],
+        "units": [
+          {
+            "type": "1BR"
+          },
+          {
+            "type": "2BR"
+          },
+          {
+            "type": "3BR"
+          }
+        ],
+        "price_range": "PHP 16.6M - 94.0M",
+        "awards": [
+          "2025 Winner - Best Completed Condo Development",
+          "2025 Winner - Best Completed Luxury Condo Development Asia",
+          "2024 Best Condominium Architectural Design",
+          "2024 WINNER - Best Branded Residential Development Philippines",
+          "2024 WINNER - Best Wellness Residential Development Philippines",
+          "2024 WINNER - Best Lifestyle Condo Development Philippines",
+          "2024 Grand Winner - Best Luxury Condo of the Year (Luzon)",
+          "2024 Winner - Best Lifestyle Condo Development"
+        ],
+        "map": {
+          "lat": 14.580809151904159,
+          "lng": 121.05879873908783,
+          "query": "The Residences at The Westin Manila, Ortigas Center, Mandaluyong City"
+        },
+        "sources": [
+          {
+            "label": "RLC Residences project page",
+            "url": "https://rlcresidences.com/properties/the-residences-at-the-westin-manila"
+          },
+          {
+            "label": "RLC Residences amenities page",
+            "url": "https://rlcresidences.com/properties/the-residences-at-the-westin-manila/amenities"
+          }
+        ],
+        "retrieved": "25 November 2026",
+        "unsourced": [
+          "unit or lot size range not published on the official pages retrieved",
+          "per-type prices not published on the official pages retrieved"
+        ]
+      }
     },
     {
       "name": "The Sapphire Bloc",
@@ -1949,9 +5376,9 @@
       "location": "Ortigas Center, Pasig City",
       "city": "Pasig City",
       "type": "condo",
-      "status": null,
-      "is_rfo": false,
-      "is_preselling": false,
+      "status": "Pre-selling: 1 tower; Ready for occupancy: 3 towers",
+      "is_rfo": true,
+      "is_preselling": true,
       "facts": {
         "unit_types": [
           "Executive 1BR",
@@ -1959,15 +5386,15 @@
           "Studio"
         ],
         "price": "PHP 7.4M - 14.2M",
-        "as_shown_on": "rlcresidences.com listing and/or project page, retrieved 14 November 2026"
+        "as_shown_on": "rlcresidences.com project page, retrieved 25 November 2026"
       },
       "source_url": "https://www.rlcresidences.com/properties/the-sapphire-bloc",
       "hero": {
         "file": "the-sapphire-bloc/hero.webp",
         "role": "hero",
-        "width": 524,
-        "height": 508,
-        "bytes": 62440,
+        "width": 1600,
+        "height": 1200,
+        "bytes": 387542,
         "alt": "The Sapphire Bloc — hero"
       },
       "gallery": [
@@ -2017,9 +5444,9 @@
         {
           "file": "the-sapphire-bloc/hero.webp",
           "role": "hero",
-          "width": 524,
-          "height": 508,
-          "bytes": 62440,
+          "width": 1600,
+          "height": 1200,
+          "bytes": 387542,
           "alt": "The Sapphire Bloc — hero"
         },
         {
@@ -2062,7 +5489,210 @@
           "bytes": 48180,
           "alt": "The Sapphire Bloc — gallery or amenity"
         }
-      ]
+      ],
+      "details": {
+        "developer": "RLC Residences, Residential Division of Robinsons Land Corporation",
+        "address": "Ortigas Center, Pasig City",
+        "project_type": "Condominium",
+        "towers_or_floors": "4 towers on site",
+        "turnover_status": "Pre-selling: 1 tower; Ready for occupancy: 3 towers",
+        "unit_size_range": null,
+        "overview": "A gem of opportunities awaits at The Sapphire Bloc! Located in the heart of Ortigas, it offers modern spaces, vibrant amenities, and easy access to business hubs, shopping, and top dining spots—all within reach for dynamic professionals.",
+        "amenities": [
+          "Game Room",
+          "Gym",
+          "Kid's Indoor Play Area",
+          "Kids Play Area",
+          "Massage / Sauna",
+          "Private Theatre"
+        ],
+        "landmarks": [
+          {
+            "name": "St. Paul College, Pasig",
+            "distance": "1.4 km",
+            "category": "Schools"
+          },
+          {
+            "name": "University of Asia and the Pacific",
+            "distance": "1.2 km",
+            "category": "Schools"
+          },
+          {
+            "name": "Saint Pedro Poveda College",
+            "distance": "1.2 km",
+            "category": "Schools"
+          },
+          {
+            "name": "Lourdes School of Mandaluyong",
+            "distance": "1.5 km",
+            "category": "Schools"
+          },
+          {
+            "name": "La Salle Greenhills",
+            "distance": "1.8 km",
+            "category": "Schools"
+          },
+          {
+            "name": "Domuschola International School",
+            "distance": "2.9 km",
+            "category": "Schools"
+          },
+          {
+            "name": "Reedley International School",
+            "distance": "3 km",
+            "category": "Schools"
+          },
+          {
+            "name": "ADMU School of Medicine and Public Health",
+            "distance": "2.1 km",
+            "category": "Schools"
+          },
+          {
+            "name": "Robinsons Galleria",
+            "distance": "450 m",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "The Podium",
+            "distance": "750 m",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Metrowalk",
+            "distance": "750 m",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "SM Megamall",
+            "distance": "900 m",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Ayala Malls The 30th",
+            "distance": "1.2 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Robinsons Equitable Tower",
+            "distance": "500 m",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "One San Miguel Building",
+            "distance": "2.0 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Meralco Corporate Office",
+            "distance": "1.3 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Rockwell Business Center",
+            "distance": "1.0 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Union Bank Plaza",
+            "distance": "200 m",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Philippine Stock Exchange Towers",
+            "distance": "950 m",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "San Miguel Corporate Office",
+            "distance": "750 m",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Holiday Inn Manila Galleria",
+            "distance": "450 m",
+            "category": "Hotels resorts"
+          },
+          {
+            "name": "Crowne Plaza Manila Galleria",
+            "distance": "1.7 km",
+            "category": "Hotels resorts"
+          },
+          {
+            "name": "Marco Polo Hotel",
+            "distance": "250 m",
+            "category": "Hotels resorts"
+          },
+          {
+            "name": "EDSA Shangri-La",
+            "distance": "1.2 km",
+            "category": "Hotels resorts"
+          },
+          {
+            "name": "Discovery Suites Ortigas",
+            "distance": "600 m",
+            "category": "Hotels resorts"
+          },
+          {
+            "name": "Joy-Nostalg Center",
+            "distance": "450 m",
+            "category": "Hotels resorts"
+          },
+          {
+            "name": "The Medical City",
+            "distance": "1.0 km",
+            "category": "Hospitals"
+          },
+          {
+            "name": "Integrated Bar of the Philippines Building",
+            "distance": "1.0 km",
+            "category": "Government offices"
+          }
+        ],
+        "why_invest": [
+          "The Sapphire Bloc is in Ortigas Center, Pasig City.",
+          "Located in the heart of Ortigas, it offers modern spaces, vibrant amenities, and easy access to business hubs, shopping, and top dining spots—all within reach for dynamic professionals.",
+          "The official project page lists nearby places including St. Paul College, Pasig (1.4 km); University of Asia and the Pacific (1.2 km); Saint Pedro Poveda College (1.2 km); Lourdes School of Mandaluyong (1.5 km).",
+          "The developer currently lists this project as: pre-selling: 1 tower; ready for occupancy: 3 towers.",
+          "The official project page lists this recognition: 2022 Best Condominium Architectural Design."
+        ],
+        "units": [
+          {
+            "type": "Executive 1BR"
+          },
+          {
+            "type": "1BR"
+          },
+          {
+            "type": "Studio"
+          }
+        ],
+        "price_range": "PHP 7.4M - 14.2M",
+        "awards": [
+          "2022 Best Condominium Architectural Design",
+          "2022 SILVER AWARD for High Rise Buildings Category",
+          "2021 Highly Commended | Best High-End Condo Development (Metro Manila)"
+        ],
+        "map": {
+          "lat": 14.58791689411556,
+          "lng": 121.06257386792338,
+          "query": "The Sapphire Bloc, Ortigas Center, Pasig City"
+        },
+        "sources": [
+          {
+            "label": "RLC Residences project page",
+            "url": "https://rlcresidences.com/properties/the-sapphire-bloc"
+          },
+          {
+            "label": "RLC Residences amenities page",
+            "url": "https://rlcresidences.com/properties/the-sapphire-bloc/amenities"
+          }
+        ],
+        "retrieved": "25 November 2026",
+        "unsourced": [
+          "unit or lot size range not published on the official pages retrieved",
+          "per-type prices not published on the official pages retrieved"
+        ]
+      }
     },
     {
       "name": "The Trion Towers",
@@ -2070,7 +5700,7 @@
       "location": "BGC, Taguig City",
       "city": "Taguig City",
       "type": "condo",
-      "status": "Taguig City Tower 1 — Ready for Occupancy",
+      "status": "Ready for occupancy: 3 towers",
       "is_rfo": true,
       "is_preselling": false,
       "facts": {
@@ -2080,15 +5710,15 @@
           "3BR"
         ],
         "price": "PHP 13.2M - 61.8M",
-        "as_shown_on": "rlcresidences.com listing and/or project page, retrieved 14 November 2026"
+        "as_shown_on": "rlcresidences.com project page, retrieved 25 November 2026"
       },
       "source_url": "https://www.rlcresidences.com/properties/the-trion-towers",
       "hero": {
         "file": "the-trion-towers/hero.webp",
         "role": "hero",
-        "width": 524,
-        "height": 508,
-        "bytes": 54076,
+        "width": 1600,
+        "height": 1064,
+        "bytes": 86834,
         "alt": "The Trion Towers — hero"
       },
       "gallery": [
@@ -2131,6 +5761,46 @@
           "height": 1008,
           "bytes": 188452,
           "alt": "The Trion Towers — gallery or amenity"
+        },
+        {
+          "file": "the-trion-towers/official-TTT-Trion-building-lobby-min.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 1064,
+          "bytes": 98420,
+          "alt": "The Trion Towers — official photo"
+        },
+        {
+          "file": "the-trion-towers/official-_RMO3518.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 1064,
+          "bytes": 119092,
+          "alt": "The Trion Towers — official photo"
+        },
+        {
+          "file": "the-trion-towers/official-Trion-outdoor-playground-1.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 1064,
+          "bytes": 201444,
+          "alt": "The Trion Towers — official photo"
+        },
+        {
+          "file": "the-trion-towers/official-TRION_08-1.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 1066,
+          "bytes": 125692,
+          "alt": "The Trion Towers — official photo"
+        },
+        {
+          "file": "the-trion-towers/official-_RMO3518.JPG.webp",
+          "role": "gallery_or_amenity",
+          "width": 1064,
+          "height": 708,
+          "bytes": 80484,
+          "alt": "The Trion Towers — official photo"
         }
       ],
       "plans": [],
@@ -2138,9 +5808,9 @@
         {
           "file": "the-trion-towers/hero.webp",
           "role": "hero",
-          "width": 524,
-          "height": 508,
-          "bytes": 54076,
+          "width": 1600,
+          "height": 1064,
+          "bytes": 86834,
           "alt": "The Trion Towers — hero"
         },
         {
@@ -2182,8 +5852,236 @@
           "height": 1008,
           "bytes": 188452,
           "alt": "The Trion Towers — gallery or amenity"
+        },
+        {
+          "file": "the-trion-towers/official-TTT-Trion-building-lobby-min.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 1064,
+          "bytes": 98420,
+          "alt": "The Trion Towers — official photo",
+          "source": "https://rlcresidences.com/properties/the-trion-towers"
+        },
+        {
+          "file": "the-trion-towers/official-_RMO3518.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 1064,
+          "bytes": 119092,
+          "alt": "The Trion Towers — official photo",
+          "source": "https://rlcresidences.com/properties/the-trion-towers"
+        },
+        {
+          "file": "the-trion-towers/official-Trion-outdoor-playground-1.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 1064,
+          "bytes": 201444,
+          "alt": "The Trion Towers — official photo",
+          "source": "https://rlcresidences.com/properties/the-trion-towers"
+        },
+        {
+          "file": "the-trion-towers/official-TRION_08-1.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 1066,
+          "bytes": 125692,
+          "alt": "The Trion Towers — official photo",
+          "source": "https://rlcresidences.com/properties/the-trion-towers"
+        },
+        {
+          "file": "the-trion-towers/official-_RMO3518.JPG.webp",
+          "role": "gallery_or_amenity",
+          "width": 1064,
+          "height": 708,
+          "bytes": 80484,
+          "alt": "The Trion Towers — official photo",
+          "source": "https://rlcresidences.com/properties/the-trion-towers"
         }
-      ]
+      ],
+      "details": {
+        "developer": "RLC Residences, Residential Division of Robinsons Land Corporation",
+        "address": "BGC, Taguig City",
+        "project_type": "Condominium",
+        "towers_or_floors": "3 towers on site",
+        "turnover_status": "Ready for occupancy: 3 towers",
+        "unit_size_range": null,
+        "overview": "Step up your game in BGC with The Trion Towers! Live near offices, malls, and dining hubs. Enjoy a home that connects you to career growth, modern conveniences, and vibrant city life—while securing a premium investment in a prime location.",
+        "amenities": [
+          "Fitness Center",
+          "Lobby",
+          "Lounge Area",
+          "Playscape",
+          "Swimming Pool",
+          "Yoga Room"
+        ],
+        "landmarks": [
+          {
+            "name": "British School Manila",
+            "distance": "1.4 km",
+            "category": "Schools"
+          },
+          {
+            "name": "International School Manila",
+            "distance": "1.6 km",
+            "category": "Schools"
+          },
+          {
+            "name": "Manila Japanese School",
+            "distance": "1.8 km",
+            "category": "Schools"
+          },
+          {
+            "name": "Korean International School Philippines",
+            "distance": "1.3 km",
+            "category": "Schools"
+          },
+          {
+            "name": "Chinese International School Manila",
+            "distance": "2.3 km",
+            "category": "Schools"
+          },
+          {
+            "name": "Bonifacio High Street",
+            "distance": "850 m",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Burgos Circle",
+            "distance": "1.5 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Market! Market!",
+            "distance": "850 m",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Shops at Serendra",
+            "distance": "1.0 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "SM Aura Premier",
+            "distance": "500 m",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Venice Grand Canal Mall",
+            "distance": "1.9 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "S&R BGC",
+            "distance": "1.3 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "BGC Arts Center",
+            "distance": "700 m",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Bonifacio Arts Foundation, Inc. (BAFI)",
+            "distance": "1.1 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Del Monte Pacific Ltd.",
+            "distance": "650 m",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Fort Bonifacio Development Corp.",
+            "distance": "1.6 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Hanjin Phil. Headquarters",
+            "distance": "2.2 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "HSBC Center",
+            "distance": "1.2 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Sunlife Financial",
+            "distance": "450 m",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "JPMorgan Chase Philippines",
+            "distance": "3.7 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Samsung Electronics",
+            "distance": "2.4 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "St. Luke's Medical Center",
+            "distance": "1.5 km",
+            "category": "Hospitals"
+          },
+          {
+            "name": "The Mind Museum",
+            "distance": "1.2 km",
+            "category": "Cultural sites"
+          },
+          {
+            "name": "Department of Energy",
+            "distance": "1.6 km",
+            "category": "Government offices"
+          },
+          {
+            "name": "Embassy of the Republic of Singapore, Manila",
+            "distance": "500 m",
+            "category": "Government offices"
+          }
+        ],
+        "why_invest": [
+          "The Trion Towers is in BGC, Taguig City.",
+          "The official project page lists nearby places including British School Manila (1.4 km); International School Manila (1.6 km); Manila Japanese School (1.8 km); Korean International School Philippines (1.3 km).",
+          "The developer currently lists this project as: ready for occupancy: 3 towers.",
+          "Published amenities include Fitness Center, Lobby, Lounge Area, Playscape and others."
+        ],
+        "units": [
+          {
+            "type": "1BR"
+          },
+          {
+            "type": "2BR"
+          },
+          {
+            "type": "3BR"
+          }
+        ],
+        "price_range": "PHP 13.2M - 61.8M",
+        "awards": [],
+        "map": {
+          "lat": 14.54632515427261,
+          "lng": 121.04957763724038,
+          "query": "The Trion Towers, BGC, Taguig City"
+        },
+        "sources": [
+          {
+            "label": "RLC Residences project page",
+            "url": "https://rlcresidences.com/properties/the-trion-towers"
+          },
+          {
+            "label": "RLC Residences amenities page",
+            "url": "https://rlcresidences.com/properties/the-trion-towers/amenities"
+          }
+        ],
+        "retrieved": "25 November 2026",
+        "unsourced": [
+          "unit or lot size range not published on the official pages retrieved",
+          "per-type prices not published on the official pages retrieved"
+        ]
+      }
     },
     {
       "name": "Woodsville Crest",
@@ -2191,7 +6089,7 @@
       "location": "Merville, Parañaque City",
       "city": "Parañaque City",
       "type": "condo",
-      "status": "Parañaque City Phase 1 — Pre-selling",
+      "status": "Pre-selling: 3 towers",
       "is_rfo": false,
       "is_preselling": true,
       "facts": {
@@ -2201,15 +6099,15 @@
           "Studio"
         ],
         "price": "PHP 5.3M - 18.6M",
-        "as_shown_on": "rlcresidences.com listing and/or project page, retrieved 14 November 2026"
+        "as_shown_on": "rlcresidences.com project page, retrieved 25 November 2026"
       },
       "source_url": "https://www.rlcresidences.com/properties/woodsville-crest",
       "hero": {
         "file": "woodsville-crest/hero.webp",
         "role": "hero",
-        "width": 524,
-        "height": 508,
-        "bytes": 56632,
+        "width": 1600,
+        "height": 988,
+        "bytes": 583732,
         "alt": "Woodsville Crest — hero"
       },
       "gallery": [
@@ -2252,6 +6150,62 @@
           "height": 787,
           "bytes": 295432,
           "alt": "Woodsville Crest — gallery or amenity"
+        },
+        {
+          "file": "woodsville-crest/official-WVC_PH2_PALM-AND-MAPLE---POOL---VIEW-1.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 410714,
+          "alt": "Woodsville Crest — official photo"
+        },
+        {
+          "file": "woodsville-crest/official-WVC_PH2_OLIVE---LOBBY-RECEPTION-AREA.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 151908,
+          "alt": "Woodsville Crest — official photo"
+        },
+        {
+          "file": "woodsville-crest/official-WVC_PH2_OLIVE---OPEN-LANDSCAPED-AREA.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 988,
+          "bytes": 590912,
+          "alt": "Woodsville Crest — official photo"
+        },
+        {
+          "file": "woodsville-crest/official-WVC_PH2_PALM-AND-MAPLE---POOL---VIEW-2.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 425026,
+          "alt": "Woodsville Crest — official photo"
+        },
+        {
+          "file": "woodsville-crest/official-WVC_PH2_MAPLE---COMMERCIAL-AREA---VIEW-1.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 304374,
+          "alt": "Woodsville Crest — official photo"
+        },
+        {
+          "file": "woodsville-crest/official-WVC_PH2_PALM-AND-MAPLE---WELLNESS-TRAIL.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 455382,
+          "alt": "Woodsville Crest — official photo"
+        },
+        {
+          "file": "woodsville-crest/official-WVC_PH2_PALM-AND-MAPLE---PICNIC-GROVES.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 419502,
+          "alt": "Woodsville Crest — official photo"
         }
       ],
       "plans": [
@@ -2268,9 +6222,9 @@
         {
           "file": "woodsville-crest/hero.webp",
           "role": "hero",
-          "width": 524,
-          "height": 508,
-          "bytes": 56632,
+          "width": 1600,
+          "height": 988,
+          "bytes": 583732,
           "alt": "Woodsville Crest — hero"
         },
         {
@@ -2320,8 +6274,223 @@
           "height": 2179,
           "bytes": 121468,
           "alt": "Woodsville Crest — plan"
+        },
+        {
+          "file": "woodsville-crest/official-WVC_PH2_PALM-AND-MAPLE---POOL---VIEW-1.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 410714,
+          "alt": "Woodsville Crest — official photo",
+          "source": "https://rlcresidences.com/properties/woodsville-crest"
+        },
+        {
+          "file": "woodsville-crest/official-WVC_PH2_OLIVE---LOBBY-RECEPTION-AREA.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 151908,
+          "alt": "Woodsville Crest — official photo",
+          "source": "https://rlcresidences.com/properties/woodsville-crest"
+        },
+        {
+          "file": "woodsville-crest/official-WVC_PH2_OLIVE---OPEN-LANDSCAPED-AREA.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 988,
+          "bytes": 590912,
+          "alt": "Woodsville Crest — official photo",
+          "source": "https://rlcresidences.com/properties/woodsville-crest"
+        },
+        {
+          "file": "woodsville-crest/official-WVC_PH2_PALM-AND-MAPLE---POOL---VIEW-2.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 425026,
+          "alt": "Woodsville Crest — official photo",
+          "source": "https://rlcresidences.com/properties/woodsville-crest"
+        },
+        {
+          "file": "woodsville-crest/official-WVC_PH2_MAPLE---COMMERCIAL-AREA---VIEW-1.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 304374,
+          "alt": "Woodsville Crest — official photo",
+          "source": "https://rlcresidences.com/properties/woodsville-crest"
+        },
+        {
+          "file": "woodsville-crest/official-WVC_PH2_PALM-AND-MAPLE---WELLNESS-TRAIL.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 455382,
+          "alt": "Woodsville Crest — official photo",
+          "source": "https://rlcresidences.com/properties/woodsville-crest"
+        },
+        {
+          "file": "woodsville-crest/official-WVC_PH2_PALM-AND-MAPLE---PICNIC-GROVES.webp",
+          "role": "gallery_or_amenity",
+          "width": 1600,
+          "height": 900,
+          "bytes": 419502,
+          "alt": "Woodsville Crest — official photo",
+          "source": "https://rlcresidences.com/properties/woodsville-crest"
         }
-      ]
+      ],
+      "details": {
+        "developer": "RLC Residences, Residential Division of Robinsons Land Corporation",
+        "address": "Merville, Parañaque City",
+        "project_type": "Condominium",
+        "towers_or_floors": "3 towers on site",
+        "turnover_status": "Pre-selling: 3 towers",
+        "unit_size_range": null,
+        "overview": "Live in a smart suburban home with nature-inspired spaces, spacious units, and easy access to key destinations both in the North and South of Metro Manila—only at Woodsville Crest.",
+        "amenities": [
+          "Commercial Area",
+          "Lobby Reception Area",
+          "Open Landscaped Area",
+          "Picnic Grove",
+          "Pool",
+          "Wellness Trail"
+        ],
+        "landmarks": [
+          {
+            "name": "Robinsons Supermarket Woodsville Village Mall",
+            "distance": "350 m",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "SM City Bicutan",
+            "distance": "1.8 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Newport World Resorts",
+            "distance": "4.3 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "S&R Sucat",
+            "distance": "6.9 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Bonifacio Global City (BGC)",
+            "distance": "8.1 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Alabang Town Center",
+            "distance": "10.5 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Festival Supermall",
+            "distance": "10.3 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Solaire Resort & Casino",
+            "distance": "9.5 km",
+            "category": "Commercial areas"
+          },
+          {
+            "name": "Asia Pacific College",
+            "distance": "6.7 km",
+            "category": "Schools"
+          },
+          {
+            "name": "Don Bosco Technical Institute Makati City",
+            "distance": "7 km",
+            "category": "Schools"
+          },
+          {
+            "name": "PATTS College of Aeronautics",
+            "distance": "10.5 km",
+            "category": "Schools"
+          },
+          {
+            "name": "Enderun Colleges",
+            "distance": "7.8 km",
+            "category": "Schools"
+          },
+          {
+            "name": "Colegio San Agustin Makati",
+            "distance": "9.6 km",
+            "category": "Schools"
+          },
+          {
+            "name": "St. Paul College of Paranaque",
+            "distance": "11.4 km",
+            "category": "Schools"
+          },
+          {
+            "name": "De La Salle Santiago Zobel School",
+            "distance": "13.2 km",
+            "category": "Schools"
+          },
+          {
+            "name": "Paranaque Doctors Hospital",
+            "distance": "3.8 km",
+            "category": "Hospitals"
+          },
+          {
+            "name": "Asian Hospital and Medical Center",
+            "distance": "11.4 km",
+            "category": "Hospitals"
+          }
+        ],
+        "why_invest": [
+          "Woodsville Crest is in Merville, Parañaque City.",
+          "Live in a smart suburban home with nature-inspired spaces, spacious units, and easy access to key destinations both in the North and South of Metro Manila—only at Woodsville Crest.",
+          "The official project page lists nearby places including Robinsons Supermarket Woodsville Village Mall (350 m); SM City Bicutan (1.8 km); Newport World Resorts (4.3 km); S&R Sucat (6.9 km).",
+          "The developer currently lists this project as: pre-selling: 3 towers.",
+          "The official project page lists this recognition: 2024 Highly Commended - Best Condo Development Luzon."
+        ],
+        "units": [
+          {
+            "type": "1BR",
+            "size": "41.00 sqm"
+          },
+          {
+            "type": "2BR"
+          },
+          {
+            "type": "Studio"
+          }
+        ],
+        "price_range": "PHP 5.3M - 18.6M",
+        "awards": [
+          "2024 Highly Commended - Best Condo Development Luzon",
+          "2023 Winner - Best Smart Home Development (Luzon)",
+          "2023 GRAND WINNER - Best Smart Home Development Asia",
+          "2023 Winner - Apartment/Condominium Development Category",
+          "2022 Best Low Rise Condominium",
+          "2022 Best Smart Development"
+        ],
+        "map": {
+          "lat": 14.50043582754682,
+          "lng": 121.03809031025098,
+          "query": "Woodsville Crest, Merville, Parañaque City"
+        },
+        "sources": [
+          {
+            "label": "RLC Residences project page",
+            "url": "https://rlcresidences.com/properties/woodsville-crest"
+          },
+          {
+            "label": "RLC Residences amenities page",
+            "url": "https://rlcresidences.com/properties/woodsville-crest/amenities"
+          }
+        ],
+        "retrieved": "25 November 2026",
+        "unsourced": [
+          "unit or lot size range not published on the official pages retrieved",
+          "per-type prices not published on the official pages retrieved"
+        ]
+      }
     }
   ],
   "errors": [],

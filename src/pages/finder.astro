@@ -1,0 +1,200 @@
+---
+import Base from "../layouts/Base.astro";
+import LeadForm from "../components/LeadForm.astro";
+import { projects, regionOf, finderTags, parsePriceRange } from "../data/catalog.js";
+import { withBase } from "../utils/paths.js";
+
+const finderProjects = projects.map((p) => {
+  const details = p.details || {};
+  const price = details.price_range || p.facts?.price || "";
+  const { min, max } = parsePriceRange(price);
+  return {
+    name: p.name,
+    slug: p.slug,
+    city: p.city,
+    location: p.location,
+    type: p.type,
+    isRfo: Boolean(p.is_rfo),
+    isPreselling: Boolean(p.is_preselling),
+    price,
+    priceMin: min,
+    priceMax: max,
+    region: regionOf(p),
+    tags: finderTags(p),
+    hero: p.hero ? { file: p.hero.file, width: p.hero.width, height: p.hero.height } : null,
+  };
+});
+
+const countries = [
+  "Philippines",
+  "United Arab Emirates",
+  "Saudi Arabia",
+  "Qatar",
+  "Singapore",
+  "Hong Kong",
+  "United States",
+  "Canada",
+  "United Kingdom",
+  "Australia",
+  "Japan",
+  "South Korea",
+  "Other",
+];
+---
+<Base title="Find your project" description="A short guide to RLC Residences projects from CRF Amazing Group, an authorized seller. For buyers in the Philippines and abroad.">
+  <section class="page-intro">
+    <div class="wrap">
+      <p class="kicker">A short guide, not a sales pitch</p>
+      <h1>Find your project</h1>
+      <p class="lede">
+        Answer a few questions and we’ll rank the projects on this site that fit. Results appear here — you do not need to leave your contact details to see them.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap finder">
+      <p class="kicker" id="finder-progress">Step 1 of 7</p>
+      <form id="finder-form" class="finder-form" action="#" method="get">
+        <fieldset class="finder-step" data-step="1">
+          <legend>Where are you based now?</legend>
+          <div class="choice-grid">
+            {countries.map((c) => (
+              <label class="choice"><input type="radio" name="base" value={c} /> {c}</label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset class="finder-step" data-step="2" hidden>
+          <legend>What is the main purpose?</legend>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="purpose" value="live" /> To live in myself</label>
+            <label class="choice"><input type="radio" name="purpose" value="family" /> For family</label>
+            <label class="choice"><input type="radio" name="purpose" value="rental" /> Rental income</label>
+            <label class="choice"><input type="radio" name="purpose" value="retirement" /> Retirement</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="finder-step" data-step="3" hidden>
+          <legend>Preferred region or city</legend>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="region" value="metro-manila" /> Metro Manila</label>
+            <label class="choice"><input type="radio" name="region" value="cebu" /> Cebu</label>
+            <label class="choice"><input type="radio" name="region" value="mindanao" /> Mindanao</label>
+            <label class="choice"><input type="radio" name="region" value="north-luzon" /> North / Central Luzon</label>
+            <label class="choice"><input type="radio" name="region" value="south-luzon" /> South Luzon</label>
+            <label class="choice"><input type="radio" name="region" value="open" /> Open to any region</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="finder-step" data-step="4" hidden>
+          <legend>Property type</legend>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="type" value="condo" /> Condominium</label>
+            <label class="choice"><input type="radio" name="type" value="house-and-lot" /> House and lot</label>
+            <label class="choice"><input type="radio" name="type" value="open" /> Either is fine</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="finder-step" data-step="5" hidden>
+          <legend>Budget range in Philippine pesos</legend>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="budget" value="under5" /> Under ₱5M</label>
+            <label class="choice"><input type="radio" name="budget" value="5to10" /> ₱5M–₱10M</label>
+            <label class="choice"><input type="radio" name="budget" value="10to20" /> ₱10M–₱20M</label>
+            <label class="choice"><input type="radio" name="budget" value="20to40" /> ₱20M–₱40M</label>
+            <label class="choice"><input type="radio" name="budget" value="over40" /> ₱40M and above</label>
+            <label class="choice"><input type="radio" name="budget" value="open" /> No set budget</label>
+          </div>
+          <div class="fx-helper">
+            <p class="kicker">Currency helper (optional)</p>
+            <p>See a rough peso value of an amount in another currency. These are fixed approximate rates, labelled as estimates — not a live foreign-exchange quote.</p>
+            <div class="fx-row">
+              <label>
+                Amount
+                <input id="fx-amount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 100000" />
+              </label>
+              <label>
+                Currency
+                <select id="fx-currency">
+                  <option value="AED">AED</option>
+                  <option value="USD" selected>USD</option>
+                  <option value="CAD">CAD</option>
+                  <option value="EUR">EUR</option>
+                  <option value="SGD">SGD</option>
+                </select>
+              </label>
+            </div>
+            <p id="fx-result" class="kicker"></p>
+          </div>
+        </fieldset>
+
+        <fieldset class="finder-step" data-step="6" hidden>
+          <legend>Ready for occupancy now, or is pre-selling okay?</legend>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="timing" value="rfo" /> Ready for occupancy now</label>
+            <label class="choice"><input type="radio" name="timing" value="preok" /> Pre-selling is okay</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="finder-step" data-step="7" hidden>
+          <legend>What matters most? (choose any)</legend>
+          <div class="choice-grid">
+            <label class="choice"><input type="checkbox" name="priority" value="schools" /> Near schools</label>
+            <label class="choice"><input type="checkbox" name="priority" value="hospitals" /> Near hospitals</label>
+            <label class="choice"><input type="checkbox" name="priority" value="malls" /> Near malls</label>
+            <label class="choice"><input type="checkbox" name="priority" value="airport" /> Near the airport</label>
+            <label class="choice"><input type="checkbox" name="priority" value="hotspot" /> A well-known district or estate</label>
+          </div>
+        </fieldset>
+
+        <div class="finder-actions">
+          <button type="button" class="btn btn-line finder-nav-btn" data-action="back" hidden>Back</button>
+          <button type="button" class="btn btn-navy finder-nav-btn" data-action="next">Next</button>
+          <button type="button" class="btn btn-navy finder-nav-btn" data-action="see" hidden>See matching projects</button>
+        </div>
+      </form>
+
+      <div id="finder-results-wrap" hidden>
+        <h2 id="finder-count">Your shortlist</h2>
+        <div id="finder-results" class="finder-results"></div>
+        <p id="finder-empty" hidden>No projects matched these answers. <a href={withBase("/projects")}>Browse all properties</a>.</p>
+
+        <div class="form-panel" style="margin-top:2rem;">
+          <LeadForm
+            compact={true}
+            id="finder-lead-form"
+            heading="Send me this shortlist"
+            intro="Optional. We’ll email or message you the projects that came up, and can help you compare what’s available."
+          />
+        </div>
+      </div>
+
+      <aside class="buying-guide" aria-labelledby="guide-title">
+        <h2 id="guide-title">Buying guide</h2>
+        <p>A typical purchase with a licensed developer in the Philippines often includes these general steps. Details vary by project, and this is information only — not legal, tax, or financing advice.</p>
+        <ol>
+          <li>Inquire and, when you can, view the project or walk through a unit or model house.</li>
+          <li>Reserve a unit or lot once you have chosen one, usually with a reservation fee and a reservation agreement.</li>
+          <li>Prepare documents the developer or bank may ask for, such as valid identification and proof of income or funds.</li>
+          <li>Agree a payment path: spot cash, a deferred in-house term, or bank financing, as offered for that project.</li>
+          <li>Sign the contract to sell or deed of sale, then complete payments through to turnover or title transfer as scheduled.</li>
+        </ol>
+        <h3>If you’re buying from abroad</h3>
+        <p>
+          Buyers who are not in the Philippines often appoint a representative here through a Special Power of Attorney (SPA), so documents can be signed and received on their behalf. An SPA and supporting papers may need notarization and, depending on the country, an apostille or consular authentication. Plan for how funds will be remitted, and keep copies of identification and proof of funds ready. Ask us, or a lawyer in your country and in the Philippines, about the steps that apply to you.
+        </p>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script define:vars={{ finderProjects, base: withBase("").replace(/\/$/, "") || "" }}>
+  window.__FINDER_PROJECTS__ = finderProjects;
+  window.__FINDER_BASE__ = base;
+</script>
+<script>
+  import { initFinder } from "../scripts/finder.js";
+  const root = document.querySelector(".finder");
+  if (root) initFinder(root, window.__FINDER_PROJECTS__ || [], window.__FINDER_BASE__ || "");
+</script>

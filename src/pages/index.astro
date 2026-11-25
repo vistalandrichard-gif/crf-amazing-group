@@ -148,6 +148,19 @@ const newsTeaser = publishedOnly(await getCollection("news")).sort(byDateThenTit
     </div>
   </section>
 
+
+  <section aria-labelledby="finder-teaser-title" style="border-top:1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="finder-teaser-title">Find your project</h2>
+        <a href={withBase("/finder")}>Start the guide</a>
+      </div>
+      <p class="lede">
+        A short, step-by-step guide for buyers in the Philippines and abroad. See a ranked shortlist first — you can message us afterwards if you want to.
+      </p>
+    </div>
+  </section>
+
   <section aria-labelledby="about-teaser" style="border-top:1px solid var(--line);">
     <div class="wrap">
       <h2 id="about-teaser">About Crystal</h2>
@@ -182,12 +195,7 @@ const newsTeaser = publishedOnly(await getCollection("news")).sort(byDateThenTit
       <h2 id="cta-title" style="color:var(--ivory);">Talk to Crystal</h2>
       <p style="color:var(--gold-light);">Call, Viber, WhatsApp, or email. I will answer as myself.</p>
       <a class="phone" style="color:var(--gold-light);" href="tel:+639776821438">0977 682 1438</a>
-      <div class="hero-actions">
-        <a class="btn" href="tel:+639776821438">Call</a>
-        <a class="btn btn-ghost" href="viber://chat?number=%2B639776821438">Viber</a>
-        <a class="btn btn-ghost" href="https://wa.me/639776821438">WhatsApp</a>
-        <a class="btn btn-ghost" href={withBase("/contact")}>Contact page</a>
-      </div>
+      <p style="margin-top:1rem;"><a class="btn" href={withBase("/contact")}>Contact page</a></p>
     </div>
   </section>
 
