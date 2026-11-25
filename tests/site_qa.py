@@ -58,20 +58,29 @@ def run():
         rfo = page.locator(".release-card")
         count = rfo.count()
         print(f"Handover cards: {count}")
-        if count != 0:
-            ISSUES.append(f"Home: handover should be empty until Crystal sends the list, got {count} cards")
+        if count != 1:
+            ISSUES.append(f"Home: expected one sample handover card, got {count}")
         handover = page.locator("#handover-title").locator("xpath=ancestor::section[1]")
         htext = handover.inner_text()
-        if "coming soon" not in htext.lower():
-            ISSUES.append("Home: missing handover placeholder copy")
+        if "Sample" not in htext or "Sample Project" not in htext:
+            ISSUES.append("Home: sample handover is missing the Sample badge or sample project name")
+        if "Sample entry" not in htext and "replace with your first handover" not in htext.lower():
+            ISSUES.append("Home: sample handover missing the replace-with-your-first note")
         if "AmiSa" in htext or "Aurora Escalades" in htext or "Trion" in htext:
             ISSUES.append("Home: auto-filled project names still appear in Handover Releases")
-        if "invented" in htext.lower() or "as published" in htext.lower():
+        if "invented" in htext.lower() or "as published" in htext.lower() or "[to complete]" in htext.lower():
             ISSUES.append("Home: internal wording still in handover section")
         viber = handover.get_by_role("link", name="Viber")
         wa = handover.get_by_role("link", name="WhatsApp")
         if viber.count() < 1 or wa.count() < 1:
-            ISSUES.append("Home: placeholder missing Viber/WhatsApp")
+            ISSUES.append("Home: handover sample missing Viber/WhatsApp")
+        # News teaser + nav
+        if page.locator("nav[aria-label='Primary'] a", has_text="News").count() < 1:
+            ISSUES.append("Home: missing News & Events nav item")
+        if page.get_by_role("heading", name="News & Events").count() < 1:
+            ISSUES.append("Home: missing News & Events teaser")
+        if page.get_by_role("link", name="Singapore Exclusive Property Preview").count() < 1:
+            ISSUES.append("Home: news teaser missing the Singapore preview article")
         check_contacts(page, "Home")
         collect_a11y_issues(page, "Home desktop")
         shot(page, "home-desktop.png")
@@ -121,9 +130,36 @@ def run():
 
         # About / Careers / Contact
         page.goto(f"{BASE}/about", wait_until="networkidle")
-        expect(page.get_by_text("fourteen years", exact=False)).to_be_visible()
-        expect(page.get_by_text("Registered Nurse", exact=False)).to_be_visible()
+        expect(page.get_by_text("fourteen years", exact=False).first).to_be_visible()
+        expect(page.get_by_text("Registered Nurse", exact=False).first).to_be_visible()
+        team = page.locator("#team")
+        if team.count() < 1 or "Crystal Flores" not in team.inner_text():
+            ISSUES.append("About: published team section should include Crystal Flores")
+        elif "well-deserved promotion" in team.inner_text().lower() or "[to complete]" in team.inner_text().lower():
+            ISSUES.append("About: unpublished draft text leaked into the team section")
         shot(page, "about-desktop.png")
+        page.goto(f"{BASE}/team", wait_until="networkidle")
+        expect(page.get_by_role("heading", name="Team")).to_be_visible()
+        expect(page.get_by_role("heading", name="Crystal Flores")).to_be_visible()
+        if "to complete" in page.content().lower():
+            ISSUES.append("Team: unpublished [to complete] draft leaked onto the live page")
+        shot(page, "team-desktop.png")
+
+        page.goto(f"{BASE}/news", wait_until="networkidle")
+        expect(page.get_by_role("heading", name="News & Events")).to_be_visible()
+        expect(page.get_by_role("link", name="Singapore Exclusive Property Preview")).to_be_visible()
+        expect(page.get_by_role("link", name="Thank you, Las Vegas")).to_be_visible()
+        expect(page.get_by_role("link", name="Bay Area partner milestone")).to_be_visible()
+        expect(page.get_by_role("link", name="Mam Susan Navarro")).to_be_visible()
+        expect(page.get_by_role("link", name="Ready for Occupancy unit in Pasig")).to_be_visible()
+        html = page.content()
+        if "Good Morning USA" in html or "well-deserved promotion" in html.lower() or "[to complete]" in html.lower():
+            ISSUES.append("News: unpublished draft appeared on the listing")
+        shot(page, "news-desktop.png")
+        page.goto(f"{BASE}/news/singapore-exclusive-property-preview", wait_until="networkidle")
+        expect(page.get_by_role("heading", name="Singapore Exclusive Property Preview")).to_be_visible()
+        expect(page.get_by_text("VOCO Orchard").first).to_be_visible()
+        expect(page.get_by_text("Le Pont Residences", exact=False).first).to_be_visible()
 
         page.goto(f"{BASE}/careers", wait_until="networkidle")
         expect(page.get_by_role("heading", name="Join Global CRF Amazing")).to_be_visible()
@@ -202,6 +238,14 @@ def run():
             ISSUES.append(f"Careers: _cc unexpected: {(posted.get('data') or {}).get('_cc')}")
         else:
             print("careers form mock ok", (posted.get("data") or {}).get("_subject"))
+
+        page.goto(f"{BASE}/admin/index.html", wait_until="networkidle")
+        expect(page.get_by_role("heading", name="Site editor")).to_be_visible()
+        expect(page.locator("#username")).to_be_visible()
+        expect(page.locator("#password")).to_be_visible()
+        expect(page.get_by_role("button", name="Sign in", exact=True)).to_be_visible()
+        expect(page.get_by_role("button", name="Sign in with GitHub")).to_be_visible()
+        shot(page, "admin-login-desktop.png")
         desktop.close()
 
         # Mobile Home + sticky
@@ -227,6 +271,14 @@ def run():
         shot(m, "contact-mobile.png")
         m.goto(f"{BASE}/careers", wait_until="networkidle")
         shot(m, "careers-mobile.png")
+        m.goto(f"{BASE}/news", wait_until="networkidle")
+        shot(m, "news-mobile.png")
+        m.goto(f"{BASE}/team", wait_until="networkidle")
+        shot(m, "team-mobile.png")
+        m.goto(f"{BASE}/admin/index.html", wait_until="networkidle")
+        if m.locator("#password-form").count() < 1:
+            ISSUES.append("Admin mobile: missing password login form")
+        shot(m, "admin-login-mobile.png")
 
         m.goto(f"{BASE}/projects", wait_until="networkidle")
         shot(m, "projects-mobile.png")

@@ -4,3 +4,7 @@ dist/
 screenshots/
 test-results/
 .env
+.wrangler/
+.dev.vars
+cms-auth/.dev.vars
+*.pem

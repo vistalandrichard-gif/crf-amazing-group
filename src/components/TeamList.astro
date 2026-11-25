@@ -1,0 +1,25 @@
+---
+import { imgSrc } from "../data/catalog.js";
+const { members } = Astro.props;
+---
+<div class="team-grid">
+  {members.map((m) => (
+    <article class="team-card">
+      {m.data.photo ? (
+        <img class="team-photo" src={imgSrc(m.data.photo)} alt="" width="640" height="640" />
+      ) : (
+        <div class="team-photo team-photo-empty" aria-hidden="true"></div>
+      )}
+      <div>
+        <h3 class="team-name">{m.data.name}</h3>
+        {m.data.role && <p class="team-role">{m.data.role}</p>}
+        {m.data.location && <p class="team-meta">{m.data.location}</p>}
+        {m.Content && (
+          <div class="team-bio">
+            <m.Content />
+          </div>
+        )}
+      </div>
+    </article>
+  ))}
+</div>

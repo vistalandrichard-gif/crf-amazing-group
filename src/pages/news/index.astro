@@ -1,0 +1,28 @@
+---
+import Base from "../../layouts/Base.astro";
+import NewsCard from "../../components/NewsCard.astro";
+import { getCollection } from "astro:content";
+import { byDateThenTitle, publishedOnly } from "../../utils/content.js";
+
+const articles = publishedOnly(await getCollection("news")).sort(byDateThenTitle);
+---
+<Base title="News & Events" description="News and events from Crystal Flores and CRF Amazing Group — property previews, roadshows, and partner stories.">
+  <section class="page-intro">
+    <div class="wrap">
+      <p class="kicker">CRF Amazing Group</p>
+      <h1>News &amp; Events</h1>
+      <p class="lede">Property previews, roadshows, and notes from Crystal’s work with buyers and partners.</p>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      {articles.length === 0 ? (
+        <p>News and events will appear here.</p>
+      ) : (
+        <div class="news-grid news-grid-list">
+          {articles.map((entry) => <NewsCard entry={entry} />)}
+        </div>
+      )}
+    </div>
+  </section>
+</Base>

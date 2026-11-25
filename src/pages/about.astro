@@ -1,6 +1,15 @@
 ---
 import Base from "../layouts/Base.astro";
+import TeamList from "../components/TeamList.astro";
+import { getCollection, render } from "astro:content";
+import { publishedOnly, sortTeam } from "../utils/content.js";
 import { withBase } from "../utils/paths.js";
+
+const members = sortTeam(publishedOnly(await getCollection("team")));
+const withBio = await Promise.all(members.map(async (entry) => {
+  const { Content } = await render(entry);
+  return { ...entry, Content };
+}));
 ---
 <Base title="About Us" description="Crystal Flores, founder of CRF Amazing Group. International Marketing Associate Director, Robinsons Land Corporation International Marketing.">
   <section class="page-intro">
@@ -25,6 +34,18 @@ import { withBase } from "../utils/paths.js";
       </p>
     </div>
   </section>
+
+  {withBio.length > 0 && (
+    <section id="team" style="border-top:1px solid var(--line);" aria-labelledby="team-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="team-title">Team</h2>
+          <a href={withBase("/team")}>View the team</a>
+        </div>
+        <TeamList members={withBio} />
+      </div>
+    </section>
+  )}
 
   <section style="border-top:1px solid var(--line);">
     <div class="wrap">

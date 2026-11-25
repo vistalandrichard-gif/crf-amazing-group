@@ -45,25 +45,29 @@ export function rfoLabel(status) {
 
 export function handoverEntries() {
   const list = handoverData.releases || [];
-  return list.map((entry) => {
-    const project = entry.slug ? projects.find((p) => p.slug === entry.slug) : null;
-    const photo = entry.photo
-      ? imgSrc(entry.photo)
-      : project?.hero?.file
-        ? imgSrc(project.hero.file)
-        : "";
-    return {
-      project: entry.project || project?.name || "",
-      slug: entry.slug || project?.slug || "",
-      tower_or_unit: entry.tower_or_unit || "",
-      location: entry.location || project?.city || project?.location || "",
-      release_date: entry.release_date || "",
-      photo,
-      photoWidth: project?.hero?.width,
-      photoHeight: project?.hero?.height,
-      note: entry.note || "",
-    };
-  });
+  return list
+    .filter((entry) => entry && (entry.published === true || entry.sample === true))
+    .map((entry) => {
+      const project = entry.slug ? projects.find((p) => p.slug === entry.slug) : null;
+      const photo = entry.photo
+        ? imgSrc(entry.photo)
+        : project?.hero?.file
+          ? imgSrc(project.hero.file)
+          : "";
+      return {
+        project: entry.project || project?.name || "",
+        slug: entry.slug || project?.slug || "",
+        tower_or_unit: entry.tower_or_unit || "",
+        location: entry.location || project?.city || project?.location || "",
+        release_date: entry.release_date || "",
+        photo,
+        photoWidth: project?.hero?.width,
+        photoHeight: project?.hero?.height,
+        note: entry.note || "",
+        sample: Boolean(entry.sample),
+        published: entry.published !== false,
+      };
+    });
 }
 
 export function rfoReleases() {

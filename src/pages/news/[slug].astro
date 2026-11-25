@@ -1,0 +1,41 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection, render } from "astro:content";
+import { imgSrc } from "../../data/catalog.js";
+import { formatDate, publishedOnly } from "../../utils/content.js";
+import { withBase } from "../../utils/paths.js";
+
+export async function getStaticPaths() {
+  const articles = publishedOnly(await getCollection("news"));
+  return articles.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const date = formatDate(entry.data.date);
+---
+<Base title={entry.data.title} description={entry.data.excerpt || entry.data.title}>
+  <article class="article-page">
+    <div class="wrap article-wrap">
+      <p class="kicker"><a href={withBase("/news")}>News &amp; Events</a></p>
+      <h1>{entry.data.title}</h1>
+      {date && <p class="news-date">{date}</p>}
+      {entry.data.cover && (
+        <img class="article-cover" src={imgSrc(entry.data.cover)} alt="" width="1600" height="900" />
+      )}
+      <div class="article-body">
+        <Content />
+      </div>
+      {entry.data.tags?.length > 0 && (
+        <p class="article-tags">{entry.data.tags.join(" · ")}</p>
+      )}
+      <p style="margin-top:2rem;">
+        <a class="btn btn-line" href={withBase("/news")}>Back to News &amp; Events</a>
+        <a class="btn btn-navy" href={withBase("/contact")}>Talk to Crystal</a>
+      </p>
+    </div>
+  </article>
+</Base>

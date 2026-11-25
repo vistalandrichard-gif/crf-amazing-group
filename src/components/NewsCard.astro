@@ -1,0 +1,20 @@
+---
+import { imgSrc } from "../data/catalog.js";
+import { formatDate } from "../utils/content.js";
+import { withBase } from "../utils/paths.js";
+
+const { entry } = Astro.props;
+const href = withBase(`/news/${entry.id}`);
+const date = formatDate(entry.data.date);
+---
+<a class="news-card" href={href}>
+  {entry.data.cover && (
+    <img src={imgSrc(entry.data.cover)} alt="" width="1200" height="800" loading="lazy" />
+  )}
+  <div>
+    {date && <p class="news-date">{date}</p>}
+    <h3 class="news-title">{entry.data.title}</h3>
+    {entry.data.excerpt && <p class="news-excerpt">{entry.data.excerpt}</p>}
+    <span class="news-more">Read</span>
+  </div>
+</a>

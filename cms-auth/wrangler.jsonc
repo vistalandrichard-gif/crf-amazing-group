@@ -1,0 +1,16 @@
+{
+  "$schema": "https://unpkg.com/wrangler@4.168.0/config-schema.json",
+  "name": "crf-cms-auth",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-25",
+  "account_id": "6a8b7b86ff277f3f8426f67afed521b9",
+  "workers_dev": true,
+  "observability": {
+    "enabled": true,
+    "traces": { "enabled": true }
+  },
+  "vars": {
+    "ALLOWED_ORIGINS": "https://richardcuagdan20-lgtm.github.io,http://127.0.0.1:4321,http://localhost:4321",
+    "ALLOWED_DOMAINS": "richardcuagdan20-lgtm.github.io,localhost,127.0.0.1,cms.netlify.com"
+  }
+}

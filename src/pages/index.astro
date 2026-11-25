@@ -2,10 +2,15 @@
 import Base from "../layouts/Base.astro";
 import { featured, handoverEntries, heroSlides, imgSrc, inquireHref, typeLabel } from "../data/catalog.js";
 import LeadForm from "../components/LeadForm.astro";
+import NewsCard from "../components/NewsCard.astro";
 import { withBase } from "../utils/paths.js";
+import { getCollection } from "astro:content";
+import { byDateThenTitle, publishedOnly } from "../utils/content.js";
 
 const releases = handoverEntries();
+const realReleases = releases.filter((r) => !r.sample);
 const picks = featured();
+const newsTeaser = publishedOnly(await getCollection("news")).sort(byDateThenTitle).slice(0, 3);
 ---
 <Base
   description="CRF Amazing Group, led by Crystal Flores. Homes with RLC Residences, handover releases, and a direct line on Viber, WhatsApp, or a call."
@@ -58,39 +63,67 @@ const picks = featured();
           </div>
         </div>
       ) : (
-        <div class="release-grid">
-          {releases.map((r) => (
-            <article class="release-card">
-              {r.photo && (
-                r.slug ? (
-                  <a href={withBase(`/projects/${r.slug}`)}>
+        <>
+          {realReleases.length === 0 && (
+            <p class="lede handover-sample-note">This is a sample of how handover releases will appear. Confirmed units will be listed here. Message Crystal for ready-for-occupancy units.</p>
+          )}
+          <div class="release-grid">
+            {releases.map((r) => (
+              <article class:list={["release-card", r.sample && "is-sample"]}>
+                {r.photo && (
+                  r.slug && !r.sample ? (
+                    <a href={withBase(`/projects/${r.slug}`)}>
+                      <img src={r.photo} alt="" width={r.photoWidth} height={r.photoHeight} />
+                    </a>
+                  ) : (
                     <img src={r.photo} alt="" width={r.photoWidth} height={r.photoHeight} />
-                  </a>
-                ) : (
-                  <img src={r.photo} alt="" width={r.photoWidth} height={r.photoHeight} />
-                )
-              )}
-              <div>
-                {r.slug ? (
-                  <a class="release-name" href={withBase(`/projects/${r.slug}`)}>{r.project}</a>
-                ) : (
-                  <p class="release-name">{r.project}</p>
+                  )
                 )}
-                <p class="release-meta">
-                  {[r.location, r.tower_or_unit, r.release_date].filter(Boolean).join(", ")}
-                  {r.note ? <><br />{r.note}</> : null}
-                </p>
-                <div class="release-actions">
-                  <a class="btn" href={inquireHref(r.project || "a handover release", "whatsapp")}>WhatsApp</a>
-                  {r.slug && <a class="btn btn-line" href={withBase(`/projects/${r.slug}`)}>View</a>}
+                <div>
+                  <div class="release-heading">
+                    {r.slug && !r.sample ? (
+                      <a class="release-name" href={withBase(`/projects/${r.slug}`)}>{r.project}</a>
+                    ) : (
+                      <p class="release-name">{r.project}</p>
+                    )}
+                    {r.sample && <span class="badge-sample">Sample</span>}
+                  </div>
+                  <p class="release-meta">
+                    {[r.location, r.tower_or_unit, r.release_date].filter(Boolean).join(", ")}
+                    {r.note ? <><br />{r.note}</> : null}
+                  </p>
+                  <div class="release-actions">
+                    <a class="btn" href={inquireHref(r.sample ? "ready-for-occupancy units" : (r.project || "a handover release"), "whatsapp")}>WhatsApp</a>
+                    {r.slug && !r.sample && <a class="btn btn-line" href={withBase(`/projects/${r.slug}`)}>View</a>}
+                  </div>
                 </div>
-              </div>
-            </article>
-          ))}
-        </div>
+              </article>
+            ))}
+          </div>
+          {realReleases.length === 0 && (
+            <div class="hero-actions" style="margin-top:1.1rem;">
+              <a class="btn btn-navy" href="viber://chat?number=%2B639776821438">Viber</a>
+              <a class="btn btn-navy" href="https://wa.me/639776821438?text=Hi%20Crystal%2C%20I%27m%20asking%20about%20ready-for-occupancy%20units.">WhatsApp</a>
+            </div>
+          )}
+        </>
       )}
     </div>
   </section>
+
+  {newsTeaser.length > 0 && (
+    <section aria-labelledby="news-teaser-title" style="border-top:1px solid var(--line);">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="news-teaser-title">News &amp; Events</h2>
+          <a href={withBase("/news")}>View all</a>
+        </div>
+        <div class="news-grid">
+          {newsTeaser.map((entry) => <NewsCard entry={entry} />)}
+        </div>
+      </div>
+    </section>
+  )}
 
   <section aria-labelledby="featured-title" style="border-top:1px solid var(--line);">
     <div class="wrap">

@@ -1,0 +1,35 @@
+---
+import Base from "../layouts/Base.astro";
+import TeamList from "../components/TeamList.astro";
+import { getCollection, render } from "astro:content";
+import { publishedOnly, sortTeam } from "../utils/content.js";
+import { withBase } from "../utils/paths.js";
+
+const members = sortTeam(publishedOnly(await getCollection("team")));
+const withBio = await Promise.all(members.map(async (entry) => {
+  const { Content } = await render(entry);
+  return { ...entry, Content };
+}));
+---
+<Base title="Team" description="Meet Crystal Flores and the CRF Amazing Group team.">
+  <section class="page-intro">
+    <div class="wrap">
+      <p class="kicker">CRF Amazing Group</p>
+      <h1>Team</h1>
+      <p class="lede">The people Crystal has introduced in her own words. More teammates will be added as she confirms their roles.</p>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      {withBio.length === 0 ? (
+        <p>Team profiles will appear here.</p>
+      ) : (
+        <TeamList members={withBio} />
+      )}
+      <div class="hero-actions" style="margin-top:2rem;">
+        <a class="btn btn-navy" href={withBase("/careers")}>Join the team</a>
+        <a class="btn btn-line" href={withBase("/about")}>About Us</a>
+      </div>
+    </div>
+  </section>
+</Base>
