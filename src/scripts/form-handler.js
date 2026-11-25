@@ -172,7 +172,11 @@ export function enhanceForm(form, options) {
       subject = `New careers application – ${role}`;
     } else {
       const project = valueOf(form, "project") || "Not sure yet / Other";
-      subject = `New website inquiry – ${project}`;
+      const unit = valueOf(form, "unit_type");
+      subject =
+        unit && unit !== "Not sure yet"
+          ? `New website inquiry – ${project} – ${unit}`
+          : `New website inquiry – ${project}`;
     }
 
     const data = payloadFromForm(form, { subject });
@@ -211,5 +215,98 @@ export function enhanceForm(form, options) {
         submitBtn.textContent = submitBtn.dataset.label || "Send inquiry";
       }
     }
+  });
+}
+
+
+function composeInquiryMessage(project, location, unit) {
+  if (!project || project === "Not sure yet / Other") return "";
+  let text = location
+    ? `I would like to inquire about ${project} in ${location}.`
+    : `I would like to inquire about ${project}.`;
+  if (unit && unit !== "Not sure yet") {
+    text += ` I'm interested in the ${unit}.`;
+  }
+  return text;
+}
+
+export function setInquiryUnit(form, unit) {
+  if (!form) return;
+  const select = form.querySelector('select[name="unit_type"]');
+  if (!select) return;
+  if (unit && ![...select.options].some((o) => o.value === unit)) {
+    const opt = document.createElement("option");
+    opt.value = unit;
+    opt.textContent = unit;
+    select.appendChild(opt);
+  }
+  if (unit) select.value = unit;
+  else select.value = "Not sure yet";
+  select.dispatchEvent(new Event("change", { bubbles: true }));
+}
+
+export function initInquiryFields(form) {
+  if (!form) return;
+  const jsonEl = form.querySelector("[data-project-units]");
+  let data = {};
+  if (jsonEl) {
+    try {
+      data = JSON.parse(jsonEl.textContent || "{}");
+    } catch {
+      data = {};
+    }
+  }
+  const projectSelect = form.querySelector('select[name="project"]');
+  const unitSelect = form.querySelector('select[name="unit_type"]');
+  const unitField = form.querySelector(".unit-type-field");
+  const locInput = form.querySelector('input[name="project_location"]');
+  const message = form.querySelector('textarea[name="message"]');
+
+  const fillMessage = () => {
+    if (!message) return;
+    const auto = message.getAttribute("data-autotext") === "true";
+    const project = projectSelect?.value || "";
+    const loc = locInput?.value || data[project]?.location || "";
+    const unit = unitSelect?.value || "";
+    const next = composeInquiryMessage(project, loc, unit);
+    if (auto || !String(message.value || "").trim()) {
+      message.value = next;
+      message.setAttribute("data-autotext", "true");
+    }
+  };
+
+  const syncUnits = () => {
+    if (!unitSelect) return;
+    const project = projectSelect?.value || "";
+    const info = data[project] || { units: [], location: "" };
+    if (locInput) locInput.value = info.location || "";
+    const current = unitSelect.value;
+    unitSelect.innerHTML = "";
+    const unsure = document.createElement("option");
+    unsure.value = "Not sure yet";
+    unsure.textContent = "Not sure yet";
+    unitSelect.appendChild(unsure);
+    for (const typ of info.units || []) {
+      const opt = document.createElement("option");
+      opt.value = typ;
+      opt.textContent = typ;
+      unitSelect.appendChild(opt);
+    }
+    if (current && [...unitSelect.options].some((o) => o.value === current)) {
+      unitSelect.value = current;
+    } else {
+      unitSelect.value = "Not sure yet";
+    }
+    if (unitField) unitField.hidden = (info.units || []).length === 0;
+    fillMessage();
+  };
+
+  projectSelect?.addEventListener("change", () => {
+    if (message) message.setAttribute("data-autotext", "true");
+    syncUnits();
+  });
+  unitSelect?.addEventListener("change", fillMessage);
+  message?.addEventListener("input", () => {
+    message.setAttribute("data-autotext", "false");
   });
 }

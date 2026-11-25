@@ -131,12 +131,35 @@ def run():
         desktop = browser.new_context(viewport={"width": 1440, "height": 900})
         page = desktop.new_page()
         page.goto(f"{BASE}/", wait_until="networkidle")
+        expect(page.get_by_role("heading", name="SYNC", exact=True)).to_be_visible()
         expect(page.get_by_role("heading", name="Crystal Flores")).to_be_visible()
-        expect(page.get_by_role("heading", name="Handover Releases")).to_be_visible()
-        expect(page.get_by_text("0977 682 1438").first).to_be_visible()
+        expect(page.get_by_text("Meet your agent")).to_be_visible()
+        expect(page.get_by_role("heading", name="Handover day at Gateway Regency Studios")).to_be_visible()
+        expect(page.get_by_role("heading", name="Projects by location")).to_be_visible()
         expect(page.get_by_role("link", name="Browse projects")).to_be_visible()
-        expect(page.get_by_role("heading", name="Global CRF teams")).to_be_visible()
-        expect(page.get_by_text("independent", exact=False)).to_be_visible()
+        hero = page.locator(".hero-showcase")
+        if hero.count() < 1:
+            ISSUES.append("Home: missing project showcase hero")
+        else:
+            htext_hero = hero.inner_text()
+            if "0977" in htext_hero or "682 1438" in htext_hero or "+63977" in htext_hero:
+                ISSUES.append("Home: phone number still appears in the hero")
+            for label in ("Call", "Viber", "WhatsApp", "Email"):
+                if hero.get_by_role("link", name=label, exact=True).count() > 0:
+                    ISSUES.append(f"Home: hero still has a {label} button")
+            if hero.get_by_role("link", name="Inquire this project").count() < 1:
+                ISSUES.append("Home: hero missing Inquire this project")
+            if hero.get_by_role("link", name="View details").count() < 1:
+                ISSUES.append("Home: hero missing View details")
+        if page.locator(".hero-showcase a[href*='tel:']").count() > 0:
+            ISSUES.append("Home: tel: link in the hero")
+        if page.get_by_role("heading", name="Global CRF teams").count() > 0:
+            ISSUES.append("Home: old Global CRF teams block should have been removed")
+        if page.locator("main").get_by_role("heading", name="Talk to Crystal").count() > 0:
+            ISSUES.append("Home: Talk to Crystal block should have been removed")
+        portrait = page.locator(".agent-portrait img")
+        if portrait.count() < 1 or "crystal-flores-portrait" not in (portrait.first.get_attribute("src") or ""):
+            ISSUES.append("Home: missing Crystal portrait in Meet your agent")
         logo = page.locator(".site-header .brand-logo")
         if logo.count() < 1:
             ISSUES.append("Home: header logo missing")
@@ -149,25 +172,34 @@ def run():
         if "not the official RLC website" not in page.locator("footer").inner_text():
             ISSUES.append("Home: footer missing authorized-seller disclaimer")
         page.screenshot(path=str(SHOTS / "home-desktop-fold.png"), full_page=False)
-        rfo = page.locator(".release-card")
+        rfo = page.locator(".handover-feature")
         count = rfo.count()
         print(f"Handover cards: {count}")
         if count != 1:
             ISSUES.append(f"Home: expected one sample handover card, got {count}")
-        handover = page.locator("#handover-title").locator("xpath=ancestor::section[1]")
+        handover = page.locator("section.handover-block")
         htext = handover.inner_text()
-        if "Sample" not in htext or "Sample Project" not in htext:
-            ISSUES.append("Home: sample handover is missing the Sample badge or sample project name")
-        if "Sample entry" not in htext and "replace with your first handover" not in htext.lower():
+        if "sample" not in htext.lower() or "Gateway Regency Studios" not in htext:
+            ISSUES.append("Home: sample handover is missing the Sample badge or Gateway Regency Studios")
+        note_ok = (
+            "sample entry" in htext.lower()
+            or "replace with your first handover" in htext.lower()
+            or "replace this entry with your first confirmed handover" in htext.lower()
+        )
+        if not note_ok:
             ISSUES.append("Home: sample handover missing the replace-with-your-first note")
         if "AmiSa" in htext or "Aurora Escalades" in htext or "Trion" in htext:
-            ISSUES.append("Home: auto-filled project names still appear in Handover Releases")
+            ISSUES.append("Home: auto-filled project names still appear in Handovers")
         if "invented" in htext.lower() or "as published" in htext.lower() or "[to complete]" in htext.lower():
             ISSUES.append("Home: internal wording still in handover section")
-        viber = handover.get_by_role("link", name="Viber")
-        wa = handover.get_by_role("link", name="WhatsApp")
-        if viber.count() < 1 or wa.count() < 1:
-            ISSUES.append("Home: handover sample missing Viber/WhatsApp")
+        if handover.get_by_role("link", name="Ask about your turnover").count() < 1:
+            ISSUES.append("Home: handover missing Ask about your turnover")
+        if handover.get_by_role("link", name="Viber").count() > 0 or handover.get_by_role("link", name="WhatsApp").count() > 0:
+            ISSUES.append("Home: handover should not use Viber/WhatsApp CTAs")
+        forbidden = ["irene jen", "domingo schiller"]
+        body_l = page.inner_text("body").lower()
+        if any(tok in body_l for tok in forbidden):
+            ISSUES.append("Home: buyer name from the easel photo is visible in the page text")
         # News teaser + nav
         if page.locator("nav[aria-label='Primary'] a", has_text="News").count() < 1:
             ISSUES.append("Home: missing News & Events nav item")
@@ -206,6 +238,7 @@ def run():
         if page.get_by_role("link", name="Inquire on WhatsApp").count() > 0:
             ISSUES.append("Project: large Inquire on WhatsApp button should have been removed")
         expect(page.get_by_role("link", name="Ask about this project")).to_be_visible()
+        expect(page.locator("#inquire")).to_be_visible()
         expect(page.get_by_role("heading", name="Why invest here")).to_be_visible()
         expect(page.get_by_role("heading", name="Location")).to_be_visible()
         if page.locator("iframe[title='Map of Aurora Escalades']").count() < 1:
@@ -220,12 +253,26 @@ def run():
             ISSUES.append(f"Project form preselect expected Aurora Escalades, got {selected!r}")
         else:
             print("project form preselect ok")
+        loc = page.locator("#project-lead-form-project-location").input_value()
+        if not loc:
+            ISSUES.append("Project form: project_location is empty")
+        msg = page.locator("#project-lead-form-message").input_value()
+        if "Aurora Escalades" not in msg:
+            ISSUES.append(f"Project form message not prefilled: {msg!r}")
         shot(page, "project-aurora-escalades-desktop.png")
 
         page.goto(f"{BASE}/projects/sync", wait_until="networkidle")
         expect(page.get_by_role("heading", name="SYNC", exact=True)).to_be_visible()
         expect(page.get_by_role("heading", name="Amenities")).to_be_visible()
+        amenity_icons = page.locator(".amenity-list .amenity-icon")
+        if amenity_icons.count() < 1:
+            ISSUES.append("Project: amenities missing icons")
+        page.locator("#amenities-title").scroll_into_view_if_needed()
+        page.locator(".amenity-list").screenshot(path=str(SHOTS / "project-sync-amenities-desktop.png"))
         shot(page, "project-sync-desktop.png")
+        fab = page.locator(".inquire-fab")
+        if fab.count() < 1:
+            ISSUES.append("Project desktop: missing Inquire this project floating button")
 
         # Finder
         page.goto(f"{BASE}/finder", wait_until="networkidle")
@@ -318,6 +365,12 @@ def run():
         page.fill("#lead-form-phone", "09171234567")
         page.get_by_role("radio", name="Both").check()
         page.select_option("#lead-form-project", "Aurora Escalades")
+        page.wait_for_timeout(200)
+        unit_field = page.locator("#lead-form-unit-field")
+        if unit_field.count() < 1 or unit_field.is_hidden():
+            ISSUES.append("Contact: unit type field should appear after a project is chosen")
+        else:
+            page.select_option("#lead-form-unit", "Not sure yet")
         page.fill("#lead-form-message", "I would like a unit walkthrough.")
         page.get_by_role("button", name="Send inquiry").click()
         page.wait_for_selector(".form-success.is-visible, .form-wrap.is-sent", timeout=5000)
@@ -387,13 +440,20 @@ def run():
         fab = m.get_by_role("link", name="Message Global CRF on Messenger")
         expect(fab).to_be_visible()
         href = fab.get_attribute("href") or ""
-        if "m.me/crystal.flores.12935" not in href:
+        if "m.me/61584395771310" not in href:
             ISSUES.append(f"Mobile: Messenger href unexpected: {href}")
         if m.locator(".header-actions").is_visible():
             ISSUES.append("Mobile: header-actions still visible (should hide under 720px)")
         collect_a11y_issues(m, "Home mobile")
+        m.evaluate("() => window.scrollTo(0, 0)")
+        m.wait_for_timeout(150)
         shot(m, "home-mobile.png")
         m.screenshot(path=str(SHOTS / "home-mobile-fold.png"), full_page=False)
+        handover = m.locator(".handover-feature")
+        if handover.count() > 0:
+            handover.first.scroll_into_view_if_needed()
+            m.wait_for_timeout(200)
+            m.locator(".handover-block").screenshot(path=str(SHOTS / "home-handover-mobile.png"))
 
         m.goto(f"{BASE}/contact", wait_until="networkidle")
         shot(m, "contact-mobile.png")
@@ -419,7 +479,56 @@ def run():
         m.goto(f"{BASE}/projects/aurora-escalades", wait_until="networkidle")
         shot(m, "project-aurora-escalades-mobile.png")
         m.goto(f"{BASE}/projects/sync", wait_until="networkidle")
+        inquire_fab = m.locator(".inquire-fab")
+        messenger = m.get_by_role("link", name="Message Global CRF on Messenger")
+        expect(inquire_fab).to_be_visible()
+        expect(messenger).to_be_visible()
+        fab_box = inquire_fab.bounding_box()
+        msg_box = messenger.bounding_box()
+        if fab_box and msg_box:
+            overlap = not (
+                fab_box["x"] + fab_box["width"] <= msg_box["x"]
+                or msg_box["x"] + msg_box["width"] <= fab_box["x"]
+                or fab_box["y"] + fab_box["height"] <= msg_box["y"]
+                or msg_box["y"] + msg_box["height"] <= fab_box["y"]
+            )
+            if overlap:
+                ISSUES.append("Mobile project: Inquire FAB overlaps Messenger FAB")
+        m.screenshot(path=str(SHOTS / "project-sync-mobile-fab.png"), full_page=False)
+        unit_link = m.locator(".inquire-unit").first
+        if unit_link.count() > 0:
+            unit_name = unit_link.get_attribute("data-unit") or ""
+            unit_link.scroll_into_view_if_needed()
+            unit_link.click()
+            try:
+                m.wait_for_function(
+                    "() => { const el = document.getElementById('inquire'); return el && el.getBoundingClientRect().top < 220; }",
+                    timeout=8000,
+                )
+            except Exception:
+                form_top = m.evaluate("() => document.getElementById('inquire')?.getBoundingClientRect().top")
+                ISSUES.append(f"Mobile project: did not smooth-scroll to #inquire (top={form_top})")
+            chosen = m.locator("#project-lead-form-unit").input_value()
+            if unit_name and chosen != unit_name:
+                ISSUES.append(f"Mobile project: unit prefill expected {unit_name!r}, got {chosen!r}")
+        else:
+            inquire_fab.click()
+            try:
+                m.wait_for_function(
+                    "() => { const el = document.getElementById('inquire'); return el && el.getBoundingClientRect().top < 220; }",
+                    timeout=8000,
+                )
+            except Exception:
+                form_top = m.evaluate("() => document.getElementById('inquire')?.getBoundingClientRect().top")
+                ISSUES.append(f"Mobile project: did not scroll to #inquire via FAB (top={form_top})")
+        prefill = m.locator("#project-lead-form-message").input_value()
+        if "SYNC" not in prefill:
+            ISSUES.append(f"Mobile project: inquiry message not prefilled with SYNC: {prefill!r}")
+        loc = m.locator("#project-lead-form-project-location").input_value()
+        if not loc:
+            ISSUES.append("Mobile project: project_location empty")
         shot(m, "project-sync-mobile.png")
+        m.locator("#inquire").screenshot(path=str(SHOTS / "project-sync-mobile-form.png"))
         m.goto(f"{BASE}/finder", wait_until="networkidle")
         expect(m.get_by_role("heading", name="Find your project")).to_be_visible()
         shot(m, "finder-mobile.png")

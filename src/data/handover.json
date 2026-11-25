@@ -1,13 +1,16 @@
 {
-  "notes": "Add one object to releases for each handover Crystal confirms. Fields: project, slug (optional, matches projects.json), tower_or_unit, location, release_date (only if she supplies one), photo (optional path under /images/; leave blank to use the project hero when slug matches), note (optional short buyer-facing line), published (set true to show on the site), sample (true only for layout placeholders). Do not invent dates or inventory. The sample entry is only there so the layout can be reviewed; replace or unpublish it when the first real handover is ready.",
+  "notes": "Add one object to releases for each handover Crystal confirms. Fields: project, slug (optional, matches projects.json), tower_or_unit, location, release_date (only if she supplies one), photo (optional path under /images/; leave blank to use the project hero when slug matches), caption (optional short grey line under the photo), headline (optional; defaults to “Handover day at {project}”), body (optional two short paragraphs, separated by a blank line), note (optional short buyer-facing line, used if body is empty), published (set true to show on the site), sample (true only for layout placeholders). Do not invent dates or inventory. The sample entry is only there so the layout can be reviewed; replace or unpublish it when the first real handover is ready. Do not publish a buyer’s name on the easel or in the copy.",
   "releases": [
     {
-      "project": "Sample Project – Tower A",
-      "slug": "",
-      "tower_or_unit": "Tower A",
-      "location": "",
+      "project": "Gateway Regency Studios",
+      "slug": "gateway-regency-studios",
+      "tower_or_unit": "",
+      "location": "Pioneer St., Mandaluyong City",
       "release_date": "",
-      "photo": "/images/handover/sample-placeholder.png",
+      "photo": "/images/handover/gateway-regency-welcome-easel.webp",
+      "caption": "A welcome-home easel at Gateway Regency Studios.",
+      "headline": "Handover day at Gateway Regency Studios",
+      "body": "This is a sample of how handover releases will appear. Replace this entry with your first confirmed handover.\n\nWhen a unit is confirmed, a photo and a short note will be published here. Ask us about your turnover or ready-for-occupancy options.",
       "note": "Sample entry – replace with your first handover",
       "sample": true,
       "published": true

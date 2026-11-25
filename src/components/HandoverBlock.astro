@@ -1,0 +1,50 @@
+---
+import { withBase } from "../utils/paths.js";
+
+const { releases = [], ctaHref = withBase("/contact") + "#inquire" } = Astro.props;
+---
+<section class="handover-block" aria-labelledby="handover-title">
+  <div class="wrap">
+    {releases.length === 0 ? (
+      <div class="handover-placeholder">
+        <p class="handover-eyebrow">Recent handovers</p>
+        <h2 id="handover-title">Handover releases</h2>
+        <p>Latest handover releases coming soon. Message us about ready-for-occupancy units or your turnover.</p>
+        <a class="btn btn-pill" href={ctaHref}>Ask about your turnover</a>
+      </div>
+    ) : (
+      <div class="handover-list">
+        {releases.map((r, i) => {
+          const headline = r.headline || (r.project ? `Handover day at ${r.project}` : "Handover day");
+          const paragraphs = (r.paragraphs && r.paragraphs.length ? r.paragraphs : [r.note].filter(Boolean));
+          const caption = r.caption || [r.location, r.tower_or_unit, r.release_date].filter(Boolean).join(" · ");
+          return (
+            <article class:list={["handover-feature", r.sample && "is-sample"]}>
+              {r.photo && (
+                <figure class="handover-photo">
+                  {r.slug && !r.sample ? (
+                    <a href={withBase(`/projects/${r.slug}`)}>
+                      <img class="handover-photo-img" src={r.photo} alt="" width={r.photoWidth} height={r.photoHeight} />
+                    </a>
+                  ) : (
+                    <img class="handover-photo-img" src={r.photo} alt="" width={r.photoWidth} height={r.photoHeight} />
+                  )}
+                  {caption && <figcaption class="handover-caption">{caption}</figcaption>}
+                </figure>
+              )}
+              <div class="handover-body">
+                <p class="handover-eyebrow">{i === 0 ? "Recent handovers" : "Handover"}</p>
+                <div class="handover-heading">
+                  <h2 id={i === 0 ? "handover-title" : undefined}>{headline}</h2>
+                  {r.sample && <span class="badge-sample">Sample</span>}
+                </div>
+                {paragraphs.map((para) => <p class="handover-copy">{para}</p>)}
+                <a class="btn btn-pill" href={ctaHref}>Ask about your turnover</a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    )}
+  </div>
+</section>

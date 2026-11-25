@@ -1,0 +1,119 @@
+---
+import { imgSrc, typeLabel, startsAtLabel, statusLabel } from "../data/catalog.js";
+import { withBase } from "../utils/paths.js";
+
+const { projects = [] } = Astro.props;
+const PRICE_DISCLAIMER =
+  "Prices are estimates for reference only, may change without notice, and are not official. Message us for the latest price list.";
+---
+<section class="hero-showcase" aria-label="Featured projects" data-hero-showcase>
+  <div class="wrap hero-showcase-grid">
+    {projects.map((p, i) => {
+      const starts = startsAtLabel(p);
+      const status = statusLabel(p);
+      const inquire = `${withBase(`/projects/${p.slug}`)}#inquire`;
+      const details = withBase(`/projects/${p.slug}`);
+      return (
+        <article class="hero-feature" data-hero-panel hidden={i !== 0} data-index={i}>
+          {p.hero && (
+            <div class="hero-feature-photo">
+              <img
+                src={imgSrc(p.hero.file)}
+                alt={`${p.name} at ${p.location}`}
+                width={p.hero.width}
+                height={p.hero.height}
+                fetchpriority={i === 0 ? "high" : "low"}
+                loading={i === 0 ? "eager" : "lazy"}
+              />
+            </div>
+          )}
+          <div class="hero-feature-copy">
+            <p class="kicker">Latest and available projects</p>
+            <h1>{p.name}</h1>
+            <p class="hero-feature-meta">
+              {p.location} · {typeLabel(p.type)}
+              {status ? ` · ${status}` : ""}
+            </p>
+            {starts && (
+              <>
+                <p class="hero-feature-price">{starts}</p>
+                <p class="price-disclaimer">{PRICE_DISCLAIMER}</p>
+              </>
+            )}
+            <div class="hero-feature-actions">
+              <a class="btn" href={inquire}>Inquire this project</a>
+              <a class="btn btn-line" href={details}>View details</a>
+            </div>
+          </div>
+        </article>
+      );
+    })}
+
+    <div class="hero-side" role="tablist" aria-label="Featured project list">
+      {projects.map((p, i) => (
+        <button
+          type="button"
+          class="hero-side-card"
+          role="tab"
+          aria-selected={i === 0 ? "true" : "false"}
+          data-hero-tab={i}
+        >
+          {p.hero && (
+            <img src={imgSrc(p.hero.file)} alt="" width={p.hero.width} height={p.hero.height} loading="lazy" />
+          )}
+          <span>
+            <span class="hero-side-name">{p.name}</span>
+            <span class="hero-side-meta">{p.location}</span>
+          </span>
+        </button>
+      ))}
+    </div>
+  </div>
+  {projects.length > 1 && (
+    <div class="wrap hero-showcase-nav">
+      <button type="button" class="hero-nav-btn" data-hero-prev aria-label="Previous project">Previous</button>
+      <div class="hero-dots" aria-hidden="true">
+        {projects.map((_, i) => (
+          <button type="button" class="hero-dot" data-hero-dot={i} aria-label={`Show project ${i + 1}`}></button>
+        ))}
+      </div>
+      <button type="button" class="hero-nav-btn" data-hero-next aria-label="Next project">Next</button>
+    </div>
+  )}
+</section>
+
+<script>
+  const root = document.querySelector("[data-hero-showcase]");
+  if (root) {
+    const panels = [...root.querySelectorAll("[data-hero-panel]")];
+    const tabs = [...root.querySelectorAll("[data-hero-tab]")];
+    const dots = [...root.querySelectorAll("[data-hero-dot]")];
+    let index = 0;
+    let timer;
+    const show = (n) => {
+      index = (n + panels.length) % panels.length;
+      panels.forEach((el, i) => {
+        el.hidden = i !== index;
+      });
+      tabs.forEach((el, i) => el.setAttribute("aria-selected", i === index ? "true" : "false"));
+      dots.forEach((el, i) => el.classList.toggle("is-active", i === index));
+    };
+    const play = () => {
+      stop();
+      timer = window.setInterval(() => show(index + 1), 7000);
+    };
+    const stop = () => {
+      if (timer) window.clearInterval(timer);
+    };
+    tabs.forEach((tab) => tab.addEventListener("click", () => { show(Number(tab.getAttribute("data-hero-tab"))); play(); }));
+    dots.forEach((dot) => dot.addEventListener("click", () => { show(Number(dot.getAttribute("data-hero-dot"))); play(); }));
+    root.querySelector("[data-hero-prev]")?.addEventListener("click", () => { show(index - 1); play(); });
+    root.querySelector("[data-hero-next]")?.addEventListener("click", () => { show(index + 1); play(); });
+    root.addEventListener("mouseenter", stop);
+    root.addEventListener("mouseleave", play);
+    root.addEventListener("focusin", stop);
+    root.addEventListener("focusout", play);
+    show(0);
+    play();
+  }
+</script>

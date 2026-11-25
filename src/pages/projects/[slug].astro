@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import { projects, imgSrc, typeLabel, bySlug, rfoLabel, mapEmbedSrc, mapOpenHref } from "../../data/catalog.js";
 import LeadForm from "../../components/LeadForm.astro";
+import AmenityIcon from "../../components/AmenityIcon.astro";
 import { withBase } from "../../utils/paths.js";
 
 export function getStaticPaths() {
@@ -28,7 +29,8 @@ const sizeRange = details.unit_size_range && !/^[0-9]+(?:\.[0-9]+)?$/.test(Strin
     ? facts.sizes
     : details.unit_size_range;
 
-const inquiryHref = `${withBase("/projects/" + p.slug)}#project-inquire`;
+const inquireHref = "#inquire";
+const projectLocation = details.address || p.location || "";
 const PRICE_DISCLAIMER =
   "Prices are estimates for reference only, may change without notice, and are not official. Message us for the latest price list.";
 
@@ -67,7 +69,7 @@ const overview = details.overview;
           </>
         )}
         {overview && <p class="lede proj-overview">{overview}</p>}
-        <a class="inquire-subtle" href={inquiryHref}>Ask about this project</a>
+        <a class="inquire-subtle" href={inquireHref}>Ask about this project</a>
         {p.source_url && (
           <p class="kicker" style="margin-top:1rem;">
             Official developer listing: <a href={p.source_url} rel="noopener noreferrer">{p.name} on rlcresidences.com</a>
@@ -142,7 +144,12 @@ const overview = details.overview;
         <div class="wrap">
           <h2 id="amenities-title">Amenities</h2>
           <ul class="amenity-list">
-            {amenities.map((a) => <li>{a}</li>)}
+            {amenities.map((a) => (
+              <li>
+                <AmenityIcon name={a} />
+                <span>{a}</span>
+              </li>
+            ))}
           </ul>
         </div>
       </section>
@@ -182,6 +189,7 @@ const overview = details.overview;
                 <th scope="col">Type</th>
                 <th scope="col">Size</th>
                 <th scope="col">Estimated price</th>
+                <th scope="col"><span class="visually-hidden">Inquire</span></th>
               </tr>
             </thead>
             <tbody>
@@ -190,6 +198,9 @@ const overview = details.overview;
                   <td>{u.type}{u.bedrooms ? ` · ${u.bedrooms} bedrooms` : ""}</td>
                   <td>{u.size || "—"}</td>
                   <td>{u.price || "Ask for the latest price list"}</td>
+                  <td>
+                    <a class="inquire-unit" href="#inquire" data-unit={u.type}>Inquire about this unit</a>
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -249,15 +260,16 @@ const overview = details.overview;
       </section>
     )}
 
-    <section id="project-inquire" class="proj-section proj-inquire" style="background:var(--ivory);">
+    <section id="inquire" class="proj-section proj-inquire" style="background:var(--ivory);">
       <div class="wrap">
-        <h2>Ask about {p.name}</h2>
-        <p class="lede">Send a short note and how we can reach you. This project is already selected.</p>
+        <h2>Inquire about {p.name}</h2>
+        <p class="lede">This project and location are already filled in. Choose a unit type if you have one in mind.</p>
         <div class="form-panel" style="margin-top:1rem;">
           <LeadForm
             compact={true}
             id="project-lead-form"
             project={p.name}
+            location={projectLocation}
             heading=""
             intro=""
           />
@@ -276,4 +288,26 @@ const overview = details.overview;
       </div>
     </section>
   </article>
+  <a class="inquire-fab" href="#inquire">Inquire this project</a>
+  <script>
+  import { setInquiryUnit } from "../../scripts/form-handler.js";
+  const form = document.getElementById("project-lead-form");
+  const dest = document.getElementById("inquire");
+  function goToInquire(unit) {
+    if (form && unit) setInquiryUnit(form, unit);
+    dest?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  }
+  document.querySelectorAll(".inquire-unit, .inquire-fab, .inquire-subtle").forEach((el) => {
+    el.addEventListener("click", (e) => {
+      const href = el.getAttribute("href") || "";
+      if (!href.includes("#inquire")) return;
+      e.preventDefault();
+      goToInquire(el.getAttribute("data-unit") || "");
+      history.replaceState(null, "", "#inquire");
+    });
+  });
+  if (location.hash === "#inquire") {
+    requestAnimationFrame(() => dest?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }));
+  }
+  </script>
 </Base>

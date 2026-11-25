@@ -1,0 +1,11 @@
+---
+import Base from "../layouts/Base.astro";
+import HandoverBlock from "../components/HandoverBlock.astro";
+import { handoverEntries } from "../data/catalog.js";
+import { withBase } from "../utils/paths.js";
+
+const releases = handoverEntries();
+---
+<Base title="Handover releases" description="Recent handover releases from CRF Amazing Group, an authorized seller of RLC Residences. This is not the official RLC Residences website.">
+  <HandoverBlock releases={releases} ctaHref={`${withBase("/contact")}#inquire`} />
+</Base>

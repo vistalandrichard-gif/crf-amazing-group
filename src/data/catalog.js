@@ -54,6 +54,10 @@ export function handoverEntries() {
         : project?.hero?.file
           ? imgSrc(project.hero.file)
           : "";
+      const body = (entry.body || "").trim();
+      const paragraphs = body
+        ? body.split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean)
+        : [entry.note].filter(Boolean);
       return {
         project: entry.project || project?.name || "",
         slug: entry.slug || project?.slug || "",
@@ -61,8 +65,11 @@ export function handoverEntries() {
         location: entry.location || project?.city || project?.location || "",
         release_date: entry.release_date || "",
         photo,
-        photoWidth: project?.hero?.width,
-        photoHeight: project?.hero?.height,
+        photoWidth: entry.photo ? undefined : project?.hero?.width,
+        photoHeight: entry.photo ? undefined : project?.hero?.height,
+        caption: entry.caption || "",
+        headline: entry.headline || "",
+        paragraphs,
         note: entry.note || "",
         sample: Boolean(entry.sample),
         published: entry.published !== false,
@@ -191,4 +198,65 @@ export function finderTags(project) {
     tags.add("hotspot");
   }
   return [...tags];
+}
+
+
+export function unitTypesFor(project) {
+  const fromDetails = (project?.details?.units || []).map((u) => u?.type).filter(Boolean);
+  const fromFacts = project?.facts?.unit_types || [];
+  const seen = new Set();
+  const out = [];
+  for (const typ of [...fromDetails, ...fromFacts]) {
+    const key = String(typ).toLowerCase();
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    out.push(typ);
+  }
+  return out;
+}
+
+export function inquiryProjectData() {
+  return Object.fromEntries(
+    projects.map((p) => [
+      p.name,
+      {
+        location: p.details?.address || p.location || "",
+        units: unitTypesFor(p),
+      },
+    ])
+  );
+}
+
+
+/** Latest launches and available projects for the home hero. SYNC first, then other official pre-selling or mixed-status projects. */
+export const HERO_PROJECT_SLUGS = [
+  "sync",
+  "le-pont-residences",
+  "mira",
+  "the-sapphire-bloc",
+  "woodsville-crest",
+  "amisa-private-residences",
+  "sierra-valley-gardens",
+];
+
+export function heroProjects() {
+  const map = Object.fromEntries(projects.map((p) => [p.slug, p]));
+  return HERO_PROJECT_SLUGS.map((s) => map[s]).filter(Boolean);
+}
+
+export function statusLabel(project) {
+  if (project?.details?.turnover_status) return project.details.turnover_status;
+  if (project?.is_rfo && project?.is_preselling) return "Ready for occupancy and pre-selling";
+  if (project?.is_rfo) return "Ready for occupancy";
+  if (project?.is_preselling) return "Pre-selling";
+  return "";
+}
+
+export function startsAtLabel(project) {
+  const price = project?.details?.price_range || project?.facts?.price || "";
+  const { min } = parsePriceRange(price);
+  if (min == null) return null;
+  const m = min / 1_000_000;
+  const num = Number.isInteger(m) ? String(m) : (Math.round(m * 10) / 10).toString();
+  return `Starts at ₱${num}M`;
 }

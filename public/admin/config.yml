@@ -96,6 +96,9 @@ collections:
               - { name: location, label: Location, widget: string, required: false }
               - { name: release_date, label: Release date, widget: string, required: false, hint: "Only if Crystal has confirmed a date. Leave blank otherwise." }
               - { name: photo, label: Photo, widget: image, required: false }
-              - { name: note, label: Note, widget: string, required: false }
+              - { name: caption, label: Caption, widget: string, required: false, hint: "Short grey line under the photo, e.g. a one-line description of the picture. Do not include a buyer’s name." }
+              - { name: headline, label: Headline, widget: string, required: false, hint: "Optional. Defaults to “Handover day at {project}”." }
+              - { name: body, label: Body, widget: text, required: false, hint: "Two short paragraphs, separated by a blank line. Do not invent facts or publish a buyer’s name." }
+              - { name: note, label: Note, widget: string, required: false, hint: "Fallback short line if body is empty." }
               - { name: sample, label: Sample entry, widget: boolean, default: false, hint: "Turn this on only for layout placeholders. A Sample badge will show on the site." }
               - { name: published, label: Published, widget: boolean, default: false }
