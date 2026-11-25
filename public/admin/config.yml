@@ -42,7 +42,7 @@ collections:
     editor:
       preview: true
     preview_path: news/{{slug}}
-    summary: "{{title}}{{#if published}}{{else}} (unpublished){{/if}}"
+    summary: "{{title}}"
     sortable_fields: [title, date, published]
     view_filters:
       - { label: Published, field: published, pattern: true }
@@ -65,7 +65,7 @@ collections:
     extension: md
     format: yaml-frontmatter
     preview_path: team
-    summary: "{{name}} — {{role}}{{#if published}}{{else}} (unpublished){{/if}}"
+    summary: "{{name}} — {{role}}"
     sortable_fields: [order, name, published]
     fields:
       - { name: name, label: Name, widget: string }
@@ -88,7 +88,7 @@ collections:
           - name: releases
             label: Releases
             widget: list
-            summary: "{{project}}{{#if sample}} (sample){{/if}}{{#if published}}{{else}} (unpublished){{/if}}"
+            summary: "{{project}}"
             fields:
               - { name: project, label: Project name, widget: string }
               - { name: slug, label: Project slug, widget: string, required: false, hint: "Optional. Must match a slug in projects.json if you want the project photo and link." }
