@@ -1,8 +1,8 @@
 :root {
-  --navy: #0b1c3a;
-  --navy-deep: #07101f;
-  --gold: #c6a24a;
-  --gold-light: #e8d7a2;
+  --navy: #002868;
+  --navy-deep: #00143f;
+  --gold: #d9a91d;
+  --gold-light: #f3d36a;
   --ivory: #f5f2ea;
   --ink: #12161c;
   --muted: #4a5248;
@@ -101,7 +101,21 @@ p:last-child { margin-bottom: 0; }
   gap: 0.6rem;
   flex-shrink: 0;
 }
-.brand img, .brand svg { height: 46px; width: auto; }
+.logo-badge {
+  display: inline-flex;
+  align-items: center;
+  background: #fff;
+  padding: 0.2rem 0.28rem;
+}
+.logo-badge img, .logo-badge picture, .logo-badge .logo-img {
+  height: 64px;
+  width: auto;
+  display: block;
+}
+.logo-badge-footer img, .logo-badge-footer .logo-img {
+  height: 96px;
+  width: auto;
+}
 .nav-toggle {
   display: none;
   background: transparent;
@@ -422,17 +436,73 @@ section { padding: clamp(2rem, 5vw, 3.75rem) 0; }
 
 /* Forms */
 form { max-width: 36rem; }
+.form-panel {
+  background: #fff;
+  color: var(--ink);
+  padding: 1.25rem 1.2rem 1.4rem;
+  max-width: 36rem;
+}
+.form-panel h2, .form-panel h3 { color: var(--navy); }
 label { display: block; font-size: 0.95rem; margin: 0 0 0.3rem; }
+.field { margin: 0 0 0.95rem; }
+.field input, .field select, .field textarea,
 input, select, textarea {
   width: 100%;
   font: inherit;
-  padding: 0.55rem 0.65rem;
+  font-size: 1rem;
+  padding: 0.6rem 0.7rem;
   border: 1px solid color-mix(in srgb, var(--navy) 28%, var(--ivory));
   background: white;
   color: var(--ink);
-  margin-bottom: 0.9rem;
+  margin-bottom: 0;
+  border-radius: 0;
 }
-.form-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.field input[aria-invalid="true"],
+.field select[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
+  border-color: #8a1f1f;
+}
+.field-error {
+  display: none;
+  color: #8a1f1f;
+  font-size: 0.88rem;
+  margin: 0.3rem 0 0;
+}
+.field-error.is-visible { display: block; }
+.choice-set {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  margin: 0.2rem 0 0;
+  padding: 0;
+  border: 0;
+}
+.choice-set legend { font-size: 0.95rem; margin: 0 0 0.35rem; padding: 0; }
+.choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  font-weight: 400;
+}
+.choice input { width: auto; margin: 0; }
+.form-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.3rem; }
+.hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.form-success, .form-error {
+  display: none;
+  padding: 1rem 0 0.2rem;
+  max-width: 36rem;
+}
+.form-success.is-visible, .form-error.is-visible { display: block; }
+.form-success p { max-width: 36rem; }
+.form-wrap.is-sent form { display: none; }
+.form-intro { margin-bottom: 1rem; }
 
 /* Footer */
 .site-footer {
@@ -540,6 +610,7 @@ blockquote {
   }
   .header-inner { flex-wrap: wrap; }
   .header-actions { display: none; }
+  .logo-badge img, .logo-badge .logo-img { height: 56px; }
   .sticky-contact {
     display: flex;
     position: fixed;

@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { featured, handoverEntries, heroSlides, imgSrc, inquireHref, typeLabel } from "../data/catalog.js";
+import LeadForm from "../components/LeadForm.astro";
 import { withBase } from "../utils/paths.js";
 
 const releases = handoverEntries();
@@ -154,6 +155,12 @@ const picks = featured();
         <a class="btn btn-ghost" href="https://wa.me/639776821438">WhatsApp</a>
         <a class="btn btn-ghost" href={withBase("/contact")}>Contact page</a>
       </div>
+    </div>
+  </section>
+
+  <section aria-label="Send an inquiry">
+    <div class="wrap">
+      <LeadForm compact={true} id="home-lead-form" heading="Send an inquiry" intro="Leave your name, email, and Viber or WhatsApp number, and a short note about the home you want. We’ll follow up with you." />
     </div>
   </section>
 </Base>

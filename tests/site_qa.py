@@ -2,7 +2,7 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
-BASE = "http://127.0.0.1:4321"
+BASE = "http://127.0.0.1:4321/crf-amazing-group"
 SHOTS = Path("/workspace/mamcris-site/site/screenshots")
 SHOTS.mkdir(parents=True, exist_ok=True)
 ISSUES = []
@@ -47,6 +47,13 @@ def run():
         expect(page.get_by_role("link", name="Browse projects")).to_be_visible()
         expect(page.get_by_role("heading", name="Global CRF teams")).to_be_visible()
         expect(page.get_by_text("independent", exact=False)).to_be_visible()
+        logo = page.locator(".site-header .logo-img")
+        if logo.count() < 1:
+            ISSUES.append("Home: header logo missing")
+        else:
+            src = logo.first.get_attribute("src") or logo.first.get_attribute("srcset") or ""
+            if "logo-header" not in src and "logo-full" not in src and "/brand/logo" not in src:
+                ISSUES.append(f"Home: unexpected header logo src {src}")
         page.screenshot(path=str(SHOTS / "home-desktop-fold.png"), full_page=False)
         rfo = page.locator(".release-card")
         count = rfo.count()
@@ -105,6 +112,11 @@ def run():
         if "wa.me/639776821438" not in wa or "Aurora" not in wa:
             ISSUES.append(f"Project inquire WhatsApp href unexpected: {wa}")
         check_contacts(page, "Project")
+        selected = page.locator("#project-lead-form-project").input_value()
+        if selected != "Aurora Escalades":
+            ISSUES.append(f"Project form preselect expected Aurora Escalades, got {selected!r}")
+        else:
+            print("project form preselect ok")
         shot(page, "project-aurora-escalades-desktop.png")
 
         # About / Careers / Contact
@@ -115,45 +127,81 @@ def run():
 
         page.goto(f"{BASE}/careers", wait_until="networkidle")
         expect(page.get_by_role("heading", name="Join Global CRF Amazing")).to_be_visible()
+        expect(page.get_by_role("heading", name="Apply to join")).to_be_visible()
         shot(page, "careers-desktop.png")
 
         page.goto(f"{BASE}/contact", wait_until="networkidle")
         expect(page.get_by_role("heading", name="Contact Crystal")).to_be_visible()
-        page.fill("#name", "Test Buyer")
-        page.fill("#reach", "09171234567")
-        page.select_option("#project", "Aurora Escalades")
-        page.fill("#message", "I would like a unit walkthrough.")
-        hrefs = page.evaluate("""() => {
-          const form = document.getElementById("inquiry-form");
-          const fd = new FormData(form);
-          const name = String(fd.get("name") || "").trim();
-          const reach = String(fd.get("reach") || "").trim();
-          const country = String(fd.get("country") || "").trim();
-          const project = String(fd.get("project") || "").trim();
-          const message = String(fd.get("message") || "").trim();
-          const lines = [
-            `Hi Crystal, my name is ${name || "(name)"}.`,
-            reach ? `You can reach me at ${reach}.` : "",
-            country ? `I am based in ${country}.` : "",
-            project ? `I am inquiring about ${project}.` : "I would like to inquire about a home.",
-            message,
-          ].filter(Boolean);
-          const body = lines.join(" ");
-          const subject = encodeURIComponent(project ? `Inquiry: ${project}` : "Inquiry from the CRF Amazing Group website");
-          return {
-            email: `mailto:crystalflores.rpmmc@gmail.com?subject=${subject}&body=${encodeURIComponent(body)}`,
-            whatsapp: `https://wa.me/639776821438?text=${encodeURIComponent(body)}`,
-          };
-        }""")
-        if "mailto:crystalflores.rpmmc@gmail.com" not in hrefs["email"] or "Aurora" not in hrefs["email"]:
-            ISSUES.append(f"Contact form email payload unexpected: {hrefs['email'][:200]}")
+        expect(page.get_by_role("heading", name="Send an inquiry")).to_be_visible()
+
+        # Inline validation, no network
+        page.get_by_role("button", name="Send inquiry").click()
+        if page.locator("#lead-form [aria-invalid='true']").count() < 1:
+            ISSUES.append("Contact: expected validation errors on empty submit")
+
+        posted = {}
+        def handle_formsubmit(route):
+            posted["url"] = route.request.url
+            posted["data"] = route.request.post_data_json or {}
+            route.fulfill(
+                status=200,
+                content_type="application/json",
+                body='{"success":"true","message":"Email sent"}',
+            )
+        page.route("https://formsubmit.co/ajax/**", handle_formsubmit)
+
+        page.fill("#lead-form-name", "Test Buyer")
+        page.fill("#lead-form-email", "testbuyer@example.com")
+        page.fill("#lead-form-phone", "09171234567")
+        page.get_by_role("radio", name="Both").check()
+        page.select_option("#lead-form-project", "Aurora Escalades")
+        page.fill("#lead-form-message", "I would like a unit walkthrough.")
+        page.get_by_role("button", name="Send inquiry").click()
+        page.wait_for_selector(".form-success.is-visible, .form-wrap.is-sent", timeout=5000)
+        if "formsubmit.co/ajax/cuagdanchad@gmail.com" not in posted.get("url", ""):
+            ISSUES.append(f"Contact: FormSubmit endpoint unexpected: {posted.get('url')}")
+        data = posted.get("data") or {}
+        if data.get("_cc") != "crystalflores.rpmmc@gmail.com":
+            ISSUES.append(f"Contact: _cc unexpected: {data.get('_cc')}")
+        if data.get("_replyto") != "testbuyer@example.com":
+            ISSUES.append(f"Contact: _replyto unexpected: {data.get('_replyto')}")
+        if data.get("_subject") != "New website inquiry – Aurora Escalades":
+            ISSUES.append(f"Contact: _subject unexpected: {data.get('_subject')}")
+        if data.get("_template") != "table" or str(data.get("_captcha")) != "false":
+            ISSUES.append(f"Contact: template/captcha unexpected: {data}")
+        if "Thank you" not in page.locator(".form-success").inner_text():
+            ISSUES.append("Contact: missing success state")
         else:
-            print("mailto payload ok")
-        if "wa.me/639776821438" not in hrefs["whatsapp"] or "Aurora" not in hrefs["whatsapp"]:
-            ISSUES.append(f"Contact form WhatsApp payload unexpected: {hrefs['whatsapp'][:200]}")
-        else:
-            print("whatsapp payload ok")
+            print("contact form mock ok", data.get("_subject"))
         shot(page, "contact-desktop.png")
+
+        # Careers application, mocked — error then success
+        page.goto(f"{BASE}/careers", wait_until="networkidle")
+        posted.clear()
+        def handle_careers(route):
+            posted["url"] = route.request.url
+            posted["data"] = route.request.post_data_json or {}
+            route.fulfill(
+                status=200,
+                content_type="application/json",
+                body='{"success":"true","message":"Email sent"}',
+            )
+        page.route("https://formsubmit.co/ajax/**", handle_careers)
+        page.fill("#careers-form-name", "Ana Santos")
+        page.fill("#careers-form-email", "ana@example.com")
+        page.fill("#careers-form-phone", "+971501234567")
+        page.fill("#careers-form-location", "Dubai")
+        page.select_option("#careers-form-role", "Global Marketing Partner")
+        page.select_option("#careers-form-experience", "1–3 years")
+        page.fill("#careers-form-message", "I have been helping OFW buyers from the UAE.")
+        page.get_by_role("button", name="Send application").click()
+        page.wait_for_selector(".form-success.is-visible, .form-wrap.is-sent", timeout=5000)
+        if (posted.get("data") or {}).get("_subject") != "New careers application – Global Marketing Partner":
+            ISSUES.append(f"Careers: _subject unexpected: {(posted.get('data') or {}).get('_subject')}")
+        if (posted.get("data") or {}).get("_cc") != "crystalflores.rpmmc@gmail.com":
+            ISSUES.append(f"Careers: _cc unexpected: {(posted.get('data') or {}).get('_cc')}")
+        else:
+            print("careers form mock ok", (posted.get("data") or {}).get("_subject"))
         desktop.close()
 
         # Mobile Home + sticky
@@ -173,6 +221,12 @@ def run():
         expect(m.locator("#sticky-panel").get_by_role("link", name="Viber")).to_be_visible()
         collect_a11y_issues(m, "Home mobile")
         shot(m, "home-mobile.png")
+        m.screenshot(path=str(SHOTS / "home-mobile-fold.png"), full_page=False)
+
+        m.goto(f"{BASE}/contact", wait_until="networkidle")
+        shot(m, "contact-mobile.png")
+        m.goto(f"{BASE}/careers", wait_until="networkidle")
+        shot(m, "careers-mobile.png")
 
         m.goto(f"{BASE}/projects", wait_until="networkidle")
         shot(m, "projects-mobile.png")

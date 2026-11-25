@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import CareersForm from "../components/CareersForm.astro";
 
 const subject = encodeURIComponent("Application: Global CRF Amazing ambassador or marketing partner");
 const body = encodeURIComponent("Hi Crystal, I would like to join Global CRF Amazing as an ambassador or marketing partner. I am based in:");
@@ -32,6 +33,12 @@ const wa = `https://wa.me/639776821438?text=${encodeURIComponent("Hi Crystal, I 
         Email: <a href="mailto:crystalflores.rpmmc@gmail.com">crystalflores.rpmmc@gmail.com</a> ·
         Mobile: <a href="tel:+639776821438">0977 682 1438</a>
       </p>
+    </div>
+  </section>
+
+  <section style="padding-top:0;">
+    <div class="wrap">
+      <CareersForm />
     </div>
   </section>
 </Base>

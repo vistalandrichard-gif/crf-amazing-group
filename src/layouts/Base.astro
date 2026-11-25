@@ -10,6 +10,8 @@ const {
   description = "CRF Amazing Group, led by Crystal Flores — homes with RLC Residences, and a direct line on Viber, WhatsApp, or a call.",
 } = Astro.props;
 const pageTitle = title ? `${title} · CRF Amazing Group` : "CRF Amazing Group · Crystal Flores";
+const ogImage = new URL(withBase("/brand/og-image.jpg"), Astro.site).href;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 <!doctype html>
 <html lang="en">
@@ -17,9 +19,21 @@ const pageTitle = title ? `${title} · CRF Amazing Group` : "CRF Amazing Group �
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0B1C3A" />
+    <meta name="theme-color" content="#002868" />
     <title>{pageTitle}</title>
-    <link rel="icon" href={withBase("/favicon.svg")} type="image/svg+xml" />
+    <link rel="icon" href={withBase("/favicon.ico")} sizes="any" />
+    <link rel="icon" href={withBase("/favicon-32.png")} type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href={withBase("/apple-touch-icon.png")} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

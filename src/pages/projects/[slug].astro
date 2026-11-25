@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { projects, imgSrc, inquireHref, typeLabel, bySlug, rfoLabel } from "../../data/catalog.js";
+import LeadForm from "../../components/LeadForm.astro";
 
 export function getStaticPaths() {
   return projects.map((p) => ({ params: { slug: p.slug } }));
@@ -91,6 +92,15 @@ const plans = p.plans || [];
           <a class="btn btn-ghost" href="viber://chat?number=%2B639776821438">Viber</a>
           <a class="btn btn-ghost" href="tel:+639776821438">Call 0977 682 1438</a>
           <a class="btn btn-ghost" href={inquireHref(p.name, "email")}>Email</a>
+        </div>
+        <div class="form-panel" style="margin-top:1.5rem;">
+          <LeadForm
+            compact={true}
+            id="project-lead-form"
+            project={p.name}
+            heading=""
+            intro="Leave your details and a short note. This project is already selected."
+          />
         </div>
       </div>
     </section>

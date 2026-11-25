@@ -1,10 +1,11 @@
 # Logo slot
 
-Replace `logo.svg` with the official CRF Amazing Group mark (SVG preferred, or `logo.png`).
+Official CRF Amazing Group mark (web versions):
 
-`src/components/Logo.astro` is the single swap point. Today it uses:
+- `logo-full.png` / `logo-full.webp` — trimmed full logo on white
+- `logo-header.png` / `logo-header.webp` — compact header crop (plane, CRF, Amazing Group) on white
+- `logo-transparent.png` / `logo-transparent.webp` — white background removed; use on ivory or light grounds only (navy artwork disappears on navy)
+- `logo.png` / `logo.webp` — same as the full logo, the default swap slot
+- `og-image.jpg` — 1200×630 share image
 
-- `/brand/logo.svg` on navy backgrounds (header and footer). If the official file is a dark-on-light mark, also add a light-on-navy version and point the header/footer to it in `Logo.astro`.
-- `/brand/wordmark.svg` (gold + navy) if a light-background variant is needed.
-
-The typographic SVGs in this folder are placeholders only. Do not treat them as the official logo.
+The header and footer place the mark on a white badge so it stays readable on navy. The typographic SVG wordmarks (`wordmark.svg`, `wordmark-on-navy.svg`) are kept only as a fallback.

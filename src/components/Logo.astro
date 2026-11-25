@@ -1,10 +1,23 @@
 ---
 /**
- * Logo slot: replace public/brand/logo.svg (or logo.png) with the official mark.
- * Until then this typographic wordmark is used.
+ * Official CRF Amazing Group mark.
+ * Header and footer use the logo on a white badge so navy artwork stays visible on navy grounds.
+ * Transparent assets live in public/brand/ for ivory sections if needed.
+ * SVG wordmarks remain in public/brand/ as a fallback only.
  */
 import { withBase } from "../utils/paths.js";
-const { invert = false } = Astro.props;
-const src = invert ? withBase("/brand/logo.svg") : withBase("/brand/wordmark.svg");
+
+const { variant = "header" } = Astro.props;
+const isFooter = variant === "footer";
+const file = isFooter ? "logo-full" : "logo-header";
+const webp = withBase(`/brand/${file}.webp`);
+const png = withBase(`/brand/${file}.png`);
+const width = isFooter ? 856 : 656;
+const height = isFooter ? 856 : 592;
 ---
-<img src={src} alt="CRF Amazing Group" width="262" height="48" class="logo-img" />
+<span class:list={["logo-badge", isFooter && "logo-badge-footer"]}>
+  <picture>
+    <source type="image/webp" srcset={webp} />
+    <img src={png} alt="CRF Amazing Group" width={width} height={height} class="logo-img" />
+  </picture>
+</span>
