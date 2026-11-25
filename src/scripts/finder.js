@@ -166,7 +166,10 @@ function renderResults(root, ranked, answers, base) {
       <p class="dir-meta">${p.location} · ${p.type === "house-and-lot" ? "House and lot" : "Condominium"}${p.price ? ` · ${p.price}` : ""}</p>
       <p class="finder-why-label">Why it matches</p>
       <ul class="finder-why">${reasons}</ul>
-      <p><a class="btn btn-line" href="${href}">View project</a></p>
+      <p class="finder-card-actions">
+        <a class="btn btn-line" href="${href}">View details</a>
+        <a class="btn" href="${href}#inquire">Inquire this project</a>
+      </p>
     </article>`;
   };
 
@@ -213,7 +216,7 @@ function showStep(root, step) {
   root.querySelectorAll(".finder-nav-btn").forEach((btn) => {
     const action = btn.getAttribute("data-action");
     if (action === "back") btn.hidden = step <= 1;
-    if (action === "next") btn.hidden = step >= 8;
+    if (action === "next") btn.hidden = step >= 7;
     if (action === "see") btn.hidden = step !== 7;
   });
   const resultsWrap = root.querySelector("#finder-results-wrap");

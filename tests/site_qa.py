@@ -151,6 +151,24 @@ def run():
                 ISSUES.append("Home: hero missing Inquire this project")
             if hero.get_by_role("link", name="View details").count() < 1:
                 ISSUES.append("Home: hero missing View details")
+            if page.locator(".hero-side, .hero-side-card, .hero-dots, .hero-dot").count() > 0:
+                ISSUES.append("Home: hero should not show a side-card or thumbnail list")
+            if hero.get_by_role("button", name="Previous project").count() < 1 or hero.get_by_role("button", name="Next project").count() < 1:
+                ISSUES.append("Home: hero missing Previous/Next arrow buttons")
+            visible_slides = page.locator(".hero-feature:not([hidden])")
+            if visible_slides.count() != 1:
+                ISSUES.append(f"Home: expected one visible hero slide, got {visible_slides.count()}")
+            first_name = visible_slides.locator("h1").inner_text().strip()
+            hero.get_by_role("button", name="Next project").click()
+            page.wait_for_timeout(250)
+            after = page.locator(".hero-feature:not([hidden]) h1").inner_text().strip()
+            if after == first_name:
+                ISSUES.append("Home: Next arrow did not change the hero slide")
+            hero.get_by_role("button", name="Previous project").click()
+            page.wait_for_timeout(250)
+            back = page.locator(".hero-feature:not([hidden]) h1").inner_text().strip()
+            if back != first_name:
+                ISSUES.append(f"Home: Previous arrow did not return to {first_name!r}, got {back!r}")
         if page.locator(".hero-showcase a[href*='tel:']").count() > 0:
             ISSUES.append("Home: tel: link in the hero")
         if page.get_by_role("heading", name="Global CRF teams").count() > 0:
@@ -171,7 +189,20 @@ def run():
             ISSUES.append("Home: missing authorized-seller subtitle in the header")
         if "not the official RLC website" not in page.locator("footer").inner_text():
             ISSUES.append("Home: footer missing authorized-seller disclaimer")
+        editor = page.locator("footer").get_by_role("link", name="Editor login")
+        if editor.count() < 1:
+            ISSUES.append("Home: footer missing Editor login link")
+        else:
+            href = editor.first.get_attribute("href") or ""
+            if "/crf-amazing-group/admin" not in href:
+                ISSUES.append(f"Home: Editor login href unexpected: {href}")
         page.screenshot(path=str(SHOTS / "home-desktop-fold.png"), full_page=False)
+        page.locator(".hero-showcase").screenshot(path=str(SHOTS / "home-hero-desktop.png"))
+        page.locator("footer").scroll_into_view_if_needed()
+        page.wait_for_timeout(150)
+        page.locator("footer").screenshot(path=str(SHOTS / "footer-desktop.png"))
+        page.evaluate("() => window.scrollTo(0, 0)")
+        page.wait_for_timeout(150)
         rfo = page.locator(".handover-feature")
         count = rfo.count()
         print(f"Handover cards: {count}")
@@ -281,26 +312,73 @@ def run():
             ISSUES.append("Finder: contains the word OFW")
         expect(page.get_by_text("Where are you based now?", exact=False)).to_be_visible()
         expect(page.get_by_text("Philippines", exact=True).first).to_be_visible()
+        def finder_step_visible(n):
+            step = page.locator(f'.finder-step[data-step="{n}"]')
+            if step.count() < 1 or not step.first.is_visible():
+                ISSUES.append(f"Finder: step {n} is not visible")
+                return False
+            return True
+
+        def click_next():
+            nxt = page.get_by_role("button", name="Next")
+            if nxt.count() < 1 or not nxt.first.is_visible():
+                ISSUES.append("Finder: Next button missing or hidden before the last step")
+                return
+            nxt.click()
+            page.wait_for_timeout(80)
+
         page.locator('input[name="base"][value="Philippines"]').check()
-        page.get_by_role("button", name="Next").click()
+        click_next()
+        finder_step_visible(2)
+        # Back from step 2 should return to step 1
+        page.get_by_role("button", name="Back").click()
+        page.wait_for_timeout(80)
+        finder_step_visible(1)
+        click_next()
         page.locator('input[name="purpose"][value="live"]').check()
-        page.get_by_role("button", name="Next").click()
+        click_next()
+        finder_step_visible(3)
         page.locator('input[name="region"][value="metro-manila"]').check()
-        page.get_by_role("button", name="Next").click()
+        click_next()
+        finder_step_visible(4)
         page.locator('input[name="type"][value="condo"]').check()
-        page.get_by_role("button", name="Next").click()
+        click_next()
+        finder_step_visible(5)
         page.locator('input[name="budget"][value="5to10"]').check()
-        page.get_by_role("button", name="Next").click()
+        click_next()
+        finder_step_visible(6)
         page.locator('input[name="timing"][value="preok"]').check()
-        page.get_by_role("button", name="Next").click()
+        click_next()
+        finder_step_visible(7)
+        if page.get_by_role("button", name="Next").count() and page.get_by_role("button", name="Next").first.is_visible():
+            ISSUES.append("Finder: last step should not show a Next button")
+        see = page.get_by_role("button", name="See matching projects")
+        if see.count() < 1 or not see.first.is_visible():
+            ISSUES.append("Finder: last step missing See matching projects")
         page.locator('input[name="priority"][value="malls"]').check()
-        page.get_by_role("button", name="See matching projects").click()
-        page.wait_for_timeout(300)
-        if page.locator(".finder-card").count() < 1:
+        see.click()
+        page.wait_for_timeout(400)
+        results = page.locator("#finder-results-wrap")
+        if results.count() < 1 or results.is_hidden() or page.locator(".finder-card").count() < 1:
             ISSUES.append("Finder: no result cards after completing the quiz")
+        else:
+            if results.get_by_role("link", name="View details").count() < 1:
+                ISSUES.append("Finder: results missing View details")
+            inquire = results.get_by_role("link", name="Inquire this project")
+            if inquire.count() < 1:
+                ISSUES.append("Finder: results missing Inquire this project")
+            else:
+                href = inquire.first.get_attribute("href") or ""
+                if "#inquire" not in href:
+                    ISSUES.append(f"Finder: inquire link should target #inquire, got {href}")
+            top = page.evaluate("() => document.getElementById('finder-results-wrap')?.getBoundingClientRect().top")
+            if top is not None and top > 240:
+                ISSUES.append(f"Finder: results did not scroll into view (top={top})")
         expect(page.get_by_role("heading", name="Buying guide")).to_be_visible()
         expect(page.get_by_role("heading", name="If you’re buying from abroad")).to_be_visible()
         shot(page, "finder-desktop.png")
+        if page.locator("#finder-results-wrap").count():
+            page.locator("#finder-results-wrap").screenshot(path=str(SHOTS / "finder-results-desktop.png"))
 
         # About / Careers / Contact
         page.goto(f"{BASE}/about", wait_until="networkidle")
@@ -449,6 +527,8 @@ def run():
         m.wait_for_timeout(150)
         shot(m, "home-mobile.png")
         m.screenshot(path=str(SHOTS / "home-mobile-fold.png"), full_page=False)
+        if m.locator(".hero-showcase").count():
+            m.locator(".hero-showcase").screenshot(path=str(SHOTS / "home-hero-mobile.png"))
         handover = m.locator(".handover-feature")
         if handover.count() > 0:
             handover.first.scroll_into_view_if_needed()
@@ -531,7 +611,40 @@ def run():
         m.locator("#inquire").screenshot(path=str(SHOTS / "project-sync-mobile-form.png"))
         m.goto(f"{BASE}/finder", wait_until="networkidle")
         expect(m.get_by_role("heading", name="Find your project")).to_be_visible()
+        m.locator('input[name="base"][value="Philippines"]').check()
+        m.get_by_role("button", name="Next").click()
+        m.locator('input[name="purpose"][value="live"]').check()
+        m.get_by_role("button", name="Next").click()
+        m.locator('input[name="region"][value="metro-manila"]').check()
+        m.get_by_role("button", name="Next").click()
+        m.locator('input[name="type"][value="condo"]').check()
+        m.get_by_role("button", name="Next").click()
+        m.locator('input[name="budget"][value="5to10"]').check()
+        m.get_by_role("button", name="Next").click()
+        m.locator('input[name="timing"][value="preok"]').check()
+        m.get_by_role("button", name="Next").click()
+        if m.get_by_role("button", name="Next").count() and m.get_by_role("button", name="Next").first.is_visible():
+            ISSUES.append("Finder mobile: last step should not show a Next button")
+        m.locator('input[name="priority"][value="malls"]').check()
+        m.get_by_role("button", name="See matching projects").click()
+        m.wait_for_timeout(400)
+        if m.locator(".finder-card").count() < 1:
+            ISSUES.append("Finder mobile: no result cards after completing the quiz")
+        if m.locator("#finder-results-wrap").get_by_role("link", name="View details").count() < 1:
+            ISSUES.append("Finder mobile: results missing View details")
+        if m.locator("#finder-results-wrap").get_by_role("link", name="Inquire this project").count() < 1:
+            ISSUES.append("Finder mobile: results missing Inquire this project")
         shot(m, "finder-mobile.png")
+        if m.locator("#finder-results-wrap").count():
+            m.locator("#finder-results-wrap").scroll_into_view_if_needed()
+            m.wait_for_timeout(150)
+            m.locator("#finder-results-wrap").screenshot(path=str(SHOTS / "finder-results-mobile.png"))
+        m.goto(f"{BASE}/", wait_until="networkidle")
+        m.locator("footer").scroll_into_view_if_needed()
+        m.wait_for_timeout(150)
+        if m.locator("footer").get_by_role("link", name="Editor login").count() < 1:
+            ISSUES.append("Mobile: footer missing Editor login")
+        m.locator("footer").screenshot(path=str(SHOTS / "footer-mobile.png"))
         mobile.close()
         browser.close()
 
