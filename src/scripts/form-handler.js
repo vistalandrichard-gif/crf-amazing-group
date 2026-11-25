@@ -1,4 +1,4 @@
-const ENDPOINT = "https://formsubmit.co/ajax/cuagdanchad@gmail.com";
+const ENDPOINT = "https://formsubmit.co/ajax/vistaland.richard@gmail.com";
 const CC = "crystalflores.rpmmc@gmail.com";
 
 export function isValidEmail(value) {
