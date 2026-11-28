@@ -1,5 +1,5 @@
 /**
- * Prefix an internal path with the Astro base (e.g. /crf-amazing-group).
+ * Prefix an internal path with the Astro base (root on the custom domain).
  * Leave external, tel, mailto, viber, and WhatsApp links unchanged.
  */
 export function withBase(path = "/") {

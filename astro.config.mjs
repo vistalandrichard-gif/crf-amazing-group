@@ -1,8 +1,7 @@
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  site: "https://richardcuagdan20-lgtm.github.io",
-  base: "/crf-amazing-group",
+  site: "https://rlcresidencesglobalcrf.com",
   output: "static",
   compressHTML: true,
   trailingSlash: "never",
