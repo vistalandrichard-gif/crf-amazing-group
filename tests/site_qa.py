@@ -2,7 +2,7 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
-BASE = "http://127.0.0.1:4321/crf-amazing-group"
+BASE = "http://127.0.0.1:4321"
 SHOTS = Path("/workspace/mamcris-site/site/screenshots")
 SHOTS.mkdir(parents=True, exist_ok=True)
 ISSUES = []
@@ -194,7 +194,7 @@ def run():
             ISSUES.append("Home: footer missing Editor login link")
         else:
             href = editor.first.get_attribute("href") or ""
-            if "/crf-amazing-group/admin" not in href:
+            if not href.rstrip("/").endswith("/admin"):
                 ISSUES.append(f"Home: Editor login href unexpected: {href}")
         page.screenshot(path=str(SHOTS / "home-desktop-fold.png"), full_page=False)
         page.locator(".hero-showcase").screenshot(path=str(SHOTS / "home-hero-desktop.png"))

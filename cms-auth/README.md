@@ -25,7 +25,7 @@ GitHub does not let this be created through the API. In a browser:
 
 1. Open [GitHub Developer settings → OAuth Apps](https://github.com/settings/developers) and click **New OAuth App**.
 2. Application name: `CRF Amazing Group CMS`
-3. Homepage URL: `https://richardcuagdan20-lgtm.github.io/crf-amazing-group/`
+3. Homepage URL: `https://rlcresidencesglobalcrf.com/` (the GitHub Pages URL `https://richardcuagdan20-lgtm.github.io/crf-amazing-group/` remains valid until the custom domain is live)
 4. Authorization callback URL: `https://crf-cms-auth.<workers-subdomain>.workers.dev/callback`
 5. Register the application, create a client secret, and add `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` as Worker secrets. Deploy or save.
 

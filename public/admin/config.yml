@@ -7,7 +7,7 @@ backend:
   repo: richardcuagdan20-lgtm/crf-amazing-group
   branch: main
   base_url: https://crf-cms-auth.crfamazinggroup.workers.dev
-  site_domain: richardcuagdan20-lgtm.github.io
+  site_domain: rlcresidencesglobalcrf.com
   commit_messages:
     create: "content: create {{collection}} “{{slug}}”"
     update: "content: update {{collection}} “{{slug}}”"
@@ -15,12 +15,12 @@ backend:
     uploadMedia: "content: upload {{path}}"
     deleteMedia: "content: delete {{path}}"
 
-site_url: https://richardcuagdan20-lgtm.github.io/crf-amazing-group
-display_url: https://richardcuagdan20-lgtm.github.io/crf-amazing-group
-logo_url: https://richardcuagdan20-lgtm.github.io/crf-amazing-group/brand/logo-header.png
+site_url: https://rlcresidencesglobalcrf.com
+display_url: https://rlcresidencesglobalcrf.com
+logo_url: https://rlcresidencesglobalcrf.com/brand/logo-header.png
 
 media_folder: public/images/uploads
-public_folder: /crf-amazing-group/images/uploads
+public_folder: /images/uploads
 
 slug:
   encoding: ascii
