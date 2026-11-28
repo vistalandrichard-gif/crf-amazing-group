@@ -5,9 +5,9 @@ This Worker is the sign-in backend for the Sveltia editor at `/admin`.
 ## Sign-in methods
 
 1. **Username and password** — for Crystal. The Worker checks the stored password hash and, if it matches, hands the CMS a GitHub token that lives only as a Worker secret. The password is never written to the repository or to client JavaScript.
-2. **GitHub OAuth** — for Richard’s account `richardcuagdan20-lgtm`. This needs a GitHub OAuth App (or GitHub App) whose callback is `https://<this-worker>/callback`. Until those credentials are set as Worker secrets, the GitHub button will explain the remaining step.
+2. **GitHub OAuth** — for Richard’s account `vistalandrichard-gif`. This needs a GitHub OAuth App (or GitHub App) whose callback is `https://<this-worker>/callback`. Until those credentials are set as Worker secrets, the GitHub button will explain the remaining step.
 
-Saves are committed to `richardcuagdan20-lgtm/crf-amazing-group` on `main`, which triggers the GitHub Pages workflow.
+Saves are committed to `vistalandrichard-gif/crf-amazing-group` on `main`. The site is hosted on Cloudflare, so a saved edit goes live only after the site is rebuilt and redeployed.
 
 ## Secrets (never commit these)
 
@@ -25,7 +25,7 @@ GitHub does not let this be created through the API. In a browser:
 
 1. Open [GitHub Developer settings → OAuth Apps](https://github.com/settings/developers) and click **New OAuth App**.
 2. Application name: `CRF Amazing Group CMS`
-3. Homepage URL: `https://rlcresidencesglobalcrf.com/` (the GitHub Pages URL `https://richardcuagdan20-lgtm.github.io/crf-amazing-group/` remains valid until the custom domain is live)
+3. Homepage URL: `https://rlcresidencesglobalcrf.com/`
 4. Authorization callback URL: `https://crf-cms-auth.<workers-subdomain>.workers.dev/callback`
 5. Register the application, create a client secret, and add `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` as Worker secrets. Deploy or save.
 
@@ -43,7 +43,7 @@ Create a **fine-grained personal access token** (preferred over a classic or acc
 1. Open [Fine-grained personal access tokens](https://github.com/settings/personal-access-tokens) and click **Generate new token**.
 2. Name it `CRF Amazing Group CMS`.
 3. Set an expiry (90 days is a reasonable start).
-4. Resource owner: `richardcuagdan20-lgtm`.
+4. Resource owner: `vistalandrichard-gif`.
 5. Under **Repository access**, choose **Only select repositories** and pick `crf-amazing-group`.
 6. Under **Permissions** → **Repository permissions**:
    - Contents: **Read and write**

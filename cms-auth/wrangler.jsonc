@@ -10,7 +10,7 @@
     "traces": { "enabled": true }
   },
   "vars": {
-    "ALLOWED_ORIGINS": "https://richardcuagdan20-lgtm.github.io,https://rlcresidencesglobalcrf.com,https://www.rlcresidencesglobalcrf.com,http://127.0.0.1:4321,http://localhost:4321",
-    "ALLOWED_DOMAINS": "richardcuagdan20-lgtm.github.io,rlcresidencesglobalcrf.com,www.rlcresidencesglobalcrf.com,localhost,127.0.0.1,cms.netlify.com"
+    "ALLOWED_ORIGINS": "https://rlcresidencesglobalcrf.com,https://www.rlcresidencesglobalcrf.com,https://crf-amazing-group.crfamazinggroup.workers.dev,http://127.0.0.1:4321,http://localhost:4321",
+    "ALLOWED_DOMAINS": "rlcresidencesglobalcrf.com,www.rlcresidencesglobalcrf.com,crf-amazing-group.crfamazinggroup.workers.dev,localhost,127.0.0.1,cms.netlify.com"
   }
 }

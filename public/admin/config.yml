@@ -4,7 +4,7 @@
 
 backend:
   name: github
-  repo: richardcuagdan20-lgtm/crf-amazing-group
+  repo: vistalandrichard-gif/crf-amazing-group
   branch: main
   base_url: https://crf-cms-auth.crfamazinggroup.workers.dev
   site_domain: rlcresidencesglobalcrf.com
